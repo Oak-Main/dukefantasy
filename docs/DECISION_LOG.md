@@ -303,3 +303,6 @@ Three rules keep it inside AGENTS.md:
 
 Evidence: against the live feed (fetched 2026-11-26T02:43Z) and the shipping dataset, all 35 games in TheSportsDB's past and next feeds mapped uniquely, with kickoffs equal to the minute. The 14 finals emitted agree exactly with the ESPN-built scores. Five unit tests cover reconciliation, the in-progress drop, malformed rows, ambiguity and overtime labelling. Kill switch: `DISABLE_TSDB_FALLBACK=true`. The provider row is recorded in `docs/DATA_PROVIDER_MATRIX.md`.
 
+## December 1, 2026 · Week 13 fantasy and scores
+
+Use the existing weekly Fantasy Desk notes and card styles for two editorial waiver candidates. Use the ESPN schedule with NFL.com cross-checks for completed scores in the initial HTML.

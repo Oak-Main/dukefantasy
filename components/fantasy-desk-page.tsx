@@ -182,11 +182,13 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
       />
       {weeklyDesk && <section className="db-section" aria-label="Weekly lineup notes">
         <p>Desk review · {weeklyDesk.asOf}</p>
-        {weeklyDesk.sections.map(section => <article key={section.title}>
-          <h2 className="font-display">{section.title}</h2>
-          <p>{section.text}</p>
-          <ul>{section.sources.map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
-        </article>)}
+        <div className="db-ledger-grid">
+          {weeklyDesk.sections.map(section => <article className="db-mover-card" key={section.title}>
+            <h2 className="font-display">{section.title}</h2>
+            <p>{section.text}</p>
+            <ul>{section.sources.map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
+          </article>)}
+        </div>
       </section>}
       <p>The desk uses a 12-team, one-QB half-PPR redraft format. Waiver candidates require a dated ESPN rostered percentage below 55%. Individual boards below show their publication status.</p>
       <DataBoardSummary

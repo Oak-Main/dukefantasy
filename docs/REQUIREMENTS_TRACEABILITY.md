@@ -186,3 +186,7 @@ Policy reconciliation adds cookies/contact routes, pauses application GA4 and re
 ## November 6, 2026 · Deployment credential gate
 
 The release requirement is a verified credential before any production upload: two read-only issuer requests, active status, provable expiry at least 90 minutes ahead, exact account match, readable existing deployment, fail-closed on an absent ownership kind and on TLS, clock, size or malformed-response failures. Evidence is the 38 isolated checker tests running inside the acceptance gates plus a sanitized live result recorded at provisioning time; the live pass never substitutes for the authorized deployment that follows it.
+
+## December 1, 2026 · Week 12 finals and Week 13 slate
+
+The [Dec. 1 review](../data/content-refresh/2026-12-01/review.json) records all 16 Week 12 finals, including 11 newly completed games since Nov. 28, and 179 season finals. Baltimore, Indianapolis, Las Vegas and the New York Jets have Week 13 byes. The rendered game and scoreboard tests cover Carolina 38–Tampa Bay 20, Denver 5–Pittsburgh 27 and a scheduled game.
