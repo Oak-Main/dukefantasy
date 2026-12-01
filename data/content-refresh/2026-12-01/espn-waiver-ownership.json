@@ -1,0 +1,26 @@
+{
+    "retrievedAt":  "2026-12-01T08:58:30.2503523Z",
+    "url":  "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leaguedefaults/3?view=kona_player_info\u0026scoringPeriodId=13",
+    "filter":  {
+                   "players":  {
+                                   "filterIds":  {
+                                                     "value":  [
+                                                                   4710855,
+                                                                   4688380
+                                                               ]
+                                                 }
+                               }
+               },
+    "players":  [
+                    {
+                        "id":  4688380,
+                        "name":  "Cam Ward",
+                        "percentOwned":  26.19
+                    },
+                    {
+                        "id":  4710855,
+                        "name":  "Konata Mumpfield",
+                        "percentOwned":  16.47
+                    }
+                ]
+}

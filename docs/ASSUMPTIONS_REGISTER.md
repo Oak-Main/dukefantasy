@@ -188,4 +188,4 @@ The minted credential `dukefantasy-deploy-2026-11` is user-owned because it was 
 
 ## December 1, 2026 · Week 13 waiver notes
 
-The editorial notes use 12-team, one-QB half-PPR redraft. The Nov. 30 percentages are attributed to NFL Fantasy. A Dec. 1 check of ESPN Fantasy’s own player pool returned 16.47% for Mumpfield (4710855) and 26.19% for Ward (4688380). These dated observations can differ as managers make claims.
+The editorial notes use 12-team, one-QB half-PPR redraft. The Nov. 30 percentages are attributed to NFL Fantasy. A Dec. 1 check of ESPN Fantasy’s own player pool returned 16.47% for Mumpfield (4710855) and 26.19% for Ward (4688380). See the [timestamped ESPN player-pool capture](../data/content-refresh/2026-12-01/espn-waiver-ownership.json). These dated observations can differ as managers make claims.
