@@ -6,7 +6,7 @@ Refreshed schedule, results and standings for the 2026 NFL season. This is a dra
 - Weeks published by this edition: 11, 12, 13
 - Later-week kickoffs re-timed from ESPN (flexed since the compile): none
 - Season finals now published: 179
-- Week 12 finals backfilled: 16
+- Week 12 finals: 16, including 11 added since the Nov. 28 snapshot
 - Byes in Week 13: baltimore-ravens, indianapolis-colts, las-vegas-raiders, new-york-jets
 
 ### Sources read (URL and UTC retrieval time)

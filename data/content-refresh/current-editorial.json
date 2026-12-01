@@ -8938,21 +8938,37 @@
     "sections": [
       {
         "title": "Konata Mumpfield \u00b7 Rams WR",
-        "text": "Consider Mumpfield for a bench spot if you need receiver depth. He caught four of five targets for 69 yards against Green Bay. Watch Davante Adams\u2019 availability before starting him. NFL Fantasy reported Mumpfield was rostered in 17% of ESPN leagues on Nov. 30, 2026.",
+        "text": "Consider Mumpfield for a bench spot if you need receiver depth. He caught four of five targets for 69 yards against Green Bay. Watch Davante Adams\u2019 availability before starting him. NFL Fantasy reported Mumpfield was rostered in 17% of ESPN leagues on Nov. 30, 2026. ESPN\u2019s Dec. 1 update showed 16.47%.",
         "sources": [
           {
             "label": "Matt Okada, NFL Fantasy \u00b7 Nov. 30, 2026",
             "url": "https://fantasy-www.nfl.com/news/2026-nfl-fantasy-football-waiver-wire-week-13-wr-konata-mumpfield-qb-cam-ward-among-top-targets"
+          },
+          {
+            "label": "ESPN player record",
+            "url": "https://www.espn.com/nfl/player/_/id/4710855/konata-mumpfield"
+          },
+          {
+            "label": "ESPN Fantasy rostership data",
+            "url": "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leaguedefaults/3?view=kona_player_info&scoringPeriodId=13"
           }
         ]
       },
       {
         "title": "Cam Ward \u00b7 Titans QB",
-        "text": "If your starting quarterback is on bye, Ward is a Week 13 streaming option against Washington. A manager with a healthy starter can keep the bench spot. NFL Fantasy reported Ward was rostered in 26% of ESPN leagues on Nov. 30, 2026.",
+        "text": "If your starting quarterback is on bye, Ward is a Week 13 streaming option against Washington. A manager with a healthy starter can keep the bench spot. NFL Fantasy reported Ward was rostered in 26% of ESPN leagues on Nov. 30, 2026. ESPN\u2019s Dec. 1 update showed 26.19%.",
         "sources": [
           {
             "label": "Matt Okada, NFL Fantasy \u00b7 Nov. 30, 2026",
             "url": "https://fantasy-www.nfl.com/news/2026-nfl-fantasy-football-waiver-wire-week-13-wr-konata-mumpfield-qb-cam-ward-among-top-targets"
+          },
+          {
+            "label": "ESPN player record",
+            "url": "https://www.espn.com/nfl/player/_/id/4688380/cam-ward"
+          },
+          {
+            "label": "ESPN Fantasy rostership data",
+            "url": "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leaguedefaults/3?view=kona_player_info&scoringPeriodId=13"
           }
         ]
       }

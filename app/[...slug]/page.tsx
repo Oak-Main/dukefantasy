@@ -80,6 +80,10 @@ async function existingRouteMetadata({
     if (game) {
       const away = getTeam(game.awayTeamId);
       const home = getTeam(game.homeTeamId);
+      if (game.status === "final" && game.provenance.verificationStatus !== "corroborated") {
+        return { title: `${away.name} at ${home.name} | Game result`,
+          description: `See the reported score and source details for ${away.name} at ${home.name}.` };
+      }
       const result = game.status === "final";
       const title = result
         ? `${away.name} ${game.awayScore}, ${home.name} ${game.homeScore} | Final score`
