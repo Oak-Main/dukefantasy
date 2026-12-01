@@ -225,6 +225,9 @@ test("injury tables server-render complete mobile labels and scoped column relat
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
+  assert.match(html, /Injury desk · Week 8 archive/);
+  assert.match(html, /October 28, 2026 Week 8 Thursday watch/);
+  assert.doesNotMatch(html, /Injury desk · Verified weekly/);
   const structures = [
     ["inj-ledger-title", ["Player", "Team", "Pos", "Status", "Weeks out", "Detail", "Sources"]],
     ["inj-watch-title", ["Player", "Team", "Pos", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Likelihood", "Note"]],

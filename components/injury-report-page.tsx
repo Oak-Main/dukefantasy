@@ -175,12 +175,12 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
   return (
     <div className="db-page inj-page">
       <DataBoardHero
-        eyebrow="Injury desk · Verified weekly"
+        eyebrow="Injury desk · Week 8 archive"
         title="The injury report, on the record."
-        description="Week 8 Thursday watch: Carolina and Green Bay only. The carried long-term ledger retains its October 20 full-review date; other teams are not recertified. Blank practice cells mean no verified report."
+        description="The October 28, 2026 Week 8 Thursday watch covered Carolina and Green Bay. The full long-term ledger was reviewed October 20. Each designation describes the player on its source date. Blank practice cells mean no verified report."
         action={
           <a className="db-hero-link" href="#inj-cadence">
-            Publishing schedule
+            Week 8 review schedule
             <CalendarClock size={16} aria-hidden="true" />
           </a>
         }
@@ -202,7 +202,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
         <div className="section-heading">
           <div>
             <span className="eyebrow">PUBLISHING CADENCE</span>
-            <h2 id="inj-cadence-title">When this board updates</h2>
+            <h2 id="inj-cadence-title">Week 8 review schedule</h2>
           </div>
         </div>
         <div className="inj-cadence-next">
@@ -232,7 +232,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
 
       <section className="apex-container db-section" id="inactives" aria-labelledby="inactives-title">
         <h2 id="inactives-title">Verified Week 7 game-day inactives</h2>
-        <p>Historical Week 7 lists remain available. Week 8 inactives are not published yet. Only team lists confirmed through two sources appear; a player missing from a list is not automatically confirmed active.</p>
+        <p>Historical Week 7 lists remain available. This archive contains no Week 8 game-day inactive lists. Each published list was confirmed through two sources. A player omitted from a list was not automatically confirmed active.</p>
         {inactiveReports.length ? <div className="research-card-grid">{inactiveReports.filter(report => !teamFilter || report.teamSlug === teamFilter).map(report => <article className="research-card" key={report.gameId + report.teamSlug}>
           <h3>{teamBySlug.get(report.teamSlug)?.name ?? report.teamSlug}</h3>
           <p>Week {report.week} · Published <time dateTime={report.publishedAt}>{report.publishedAt}</time> · {report.complete ? "Complete team list" : "Partial list"}</p>

@@ -99,9 +99,11 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.length).toBeGreaterThan(0);
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
-    expect(text).toMatch(/Week 8 Thursday watch/); expect(text).toMatch(/October 20/);
+    expect(text).toMatch(/Injury desk · Week 8 archive/i);
+    expect(text).toMatch(/October 28, 2026 Week 8 Thursday watch/); expect(text).toMatch(/October 20/);
+    expect(text).not.toMatch(/Verified weekly/i);
     expect(text).toMatch(/Official Week 8 designation: QUESTIONABLE/);
-    expect(text).toMatch(/Week 8 inactives are not published/);
+    expect(text).toMatch(/no Week 8 game-day inactive lists/);
   } else if (path === "/fantasy-desk") {
     expect(text).toMatch(new RegExp(`Week ${editionWeek} waiver board not published`, "i"));
     expect(text).toMatch(new RegExp(`Week ${completedWeek} rookie usage not published`, "i"));
