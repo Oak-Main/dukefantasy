@@ -185,3 +185,5 @@ The kind selector (`user` or `account`) is set from the credential's issuer meta
 ## November 6, 2026 · dukefantasy credential classification
 
 The minted credential `dukefantasy-deploy-2026-11` is user-owned because it was created under My Profile — the minting context is the kind evidence, confirmed live by the user-token verifier. The Codex destination receives the identical value rather than a second token; rotating it affects both destinations at once, which is accepted because they serve the same release function. The GitHub deploy token handed to the Codex environment is the vault's existing fine-grained `GITHUB_DEPLOY_TOKEN` (org-wide, no Secrets/Variables write) per owner instruction; it must only be used for dukefantasy repository work and should be narrowed or rotated once this integration stabilizes.
+
+2026-12-01 — Week 13 waiver analysis uses the desk’s 12-team, one-QB half-PPR format. ESPN rostership figures are the Nov. 30 snapshot reported by NFL Fantasy.

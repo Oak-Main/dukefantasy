@@ -119,7 +119,11 @@ test("Black Friday final and upcoming controls use the right score and status la
   );
   const upcoming = snapshot.schedule.find(game => game.week >= final.week && game.status === "scheduled");
 
-  for (const game of upcoming ? [final, upcoming] : [final]) {
+  const monday = snapshot.schedule.find(game => game.id === "401873094");
+  assert.ok(monday);
+  assert.deepEqual([monday.status, monday.awaySlug, monday.awayScore, monday.homeSlug, monday.homeScore],
+    ["final", "carolina-panthers", 38, "tampa-bay-buccaneers", 20]);
+  for (const game of upcoming ? [final, monday, upcoming] : [final, monday]) {
     const detail = await fetchRoute(`/games/${game.id}`);
     assert.equal(detail.status, 200);
     const detailHtml = await detail.text();
@@ -141,7 +145,8 @@ test("Black Friday final and upcoming controls use the right score and status la
       assert.doesNotMatch(hero, /game preview<\/h1>/);
       assert.match(card, /Final score<\/a>/);
       assert.doesNotMatch(card, /Preview<\/a>/);
-      for (const html of [hero, card]) assert.match(html, /<b>5<\/b>[\s\S]*?<b>27<\/b>/);
+      assert.match(detailHtml, /<title>[^<]*Final score/i);
+      for (const html of [hero, card]) assert.match(html, new RegExp(`<b>${game.awayScore}</b>[\\s\\S]*?<b>${game.homeScore}</b>`));
     } else {
       assert.match(detailHtml, /class="status status--scheduled"/);
       assert.match(hero, /game preview<\/h1>/);

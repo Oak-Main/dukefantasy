@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EditionStructuredData } from "@/components/edition-structured-data";
 import { HubApp } from "@/components/HubApp";
-import { coaches, fantasyNotes, games, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
+import { coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
 import { routeSearchCopy } from "@/lib/route-metadata";
 import { brand } from "@/lib/config";
@@ -75,6 +75,21 @@ async function existingRouteMetadata({
 }: RoutePageProps): Promise<Metadata> {
   const { slug } = await params;
   const [root, detail] = slug;
+  if (root === "games" && detail) {
+    const game = getGame(detail);
+    if (game) {
+      const away = getTeam(game.awayTeamId);
+      const home = getTeam(game.homeTeamId);
+      const result = game.status === "final";
+      const title = result
+        ? `${away.name} ${game.awayScore}, ${home.name} ${game.homeScore} | Final score`
+        : `${away.name} at ${home.name} | Game preview`;
+      const description = result
+        ? `Final score from ${game.venue}: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}.`
+        : `${away.name} visit ${home.name} at ${game.venue}. Kickoff: ${game.kickoffLabel}.`;
+      return { title, description };
+    }
+  }
   if (root === "stadiums") {
     const stadium = detail ? stadiums.find((candidate) => candidate.slug === detail) : undefined;
     const team = stadium ? teams.find((candidate) => candidate.id === stadium.teamId) : undefined;

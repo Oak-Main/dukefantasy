@@ -1,8 +1,13 @@
 {
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-01",
   "fetchedAt": null,
-  "week": 12,
-  "byes": [],
+  "week": 13,
+  "byes": [
+    "baltimore-ravens",
+    "indianapolis-colts",
+    "las-vegas-raiders",
+    "new-york-jets"
+  ],
   "transactions": {
     "window_start": "2026-10-14",
     "window_end": "2026-10-20",
@@ -7316,7 +7321,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-11-28T10:47:16.789Z",
+  "compiledAt": "2026-12-01T08:43:25.133Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7779,9 +7784,9 @@
   ],
   "moduleSources": {
     "schedule": {
-      "sourceAsOf": "2026-11-28",
-      "fetchedAt": "2026-11-28T10:47:16.789Z",
-      "compiledAt": "2026-11-28T10:47:16.789Z"
+      "sourceAsOf": "2026-12-01",
+      "fetchedAt": "2026-12-01T08:43:25.133Z",
+      "compiledAt": "2026-12-01T08:43:25.133Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -8927,53 +8932,27 @@
     }
   ],
   "deskNote": {
-    "week": 10,
-    "asOf": "2026-11-06",
-    "lead": "Chicago, Denver, Philadelphia and Tampa Bay are on bye in Week 10. Set a Thursday replacement for any Commander or Giant you plan to start, and move a Sunday or Monday player into your flex spot to keep a late swap available.",
+    "week": 13,
+    "asOf": "2026-12-01",
+    "lead": "Two Week 13 waiver options for 12-team, one-QB half-PPR redraft leagues. Check your league settings for the claim deadline and processing time.",
     "sections": [
       {
-        "title": "What Week 8 settled",
-        "text": "All 14 games are final. Buffalo beat Baltimore 36\u201310 and Detroit beat Minnesota 19\u201315. The Bills and Vikings both enter their Monday, November 9 meeting at 6\u20131. Those scores count in the standings. Their Week 9 matchup is still ahead as of this review.",
+        "title": "Konata Mumpfield \u00b7 Rams WR",
+        "text": "Consider Mumpfield for a bench spot if you need receiver depth. He caught four of five targets for 69 yards against Green Bay. Watch Davante Adams\u2019 availability before starting him. NFL Fantasy reported Mumpfield was rostered in 17% of ESPN leagues on Nov. 30, 2026.",
         "sources": [
           {
-            "label": "NFL Week 8 results",
-            "url": "https://www.nfl.com/schedules/2026/by-week/week-8"
-          },
-          {
-            "label": "NFL Week 9 schedule",
-            "url": "https://www.nfl.com/schedules/2026/by-week/week-9"
+            "label": "Matt Okada, NFL Fantasy \u00b7 Nov. 30, 2026",
+            "url": "https://fantasy-www.nfl.com/news/2026-nfl-fantasy-football-waiver-wire-week-13-wr-konata-mumpfield-qb-cam-ward-among-top-targets"
           }
         ]
       },
       {
-        "title": "Jacksonville\u2013Baltimore is a completed Week 9 game",
-        "text": "Jacksonville beat Baltimore 33\u201310 on Thursday, November 5, moving the Jaguars to 6\u20132 and the Ravens to 4\u20135. Before that Week 9 game, Baltimore ruled out quarterbacks Lamar Jackson and Tyler Huntley, and Jacksonville listed running back Bhayshul Tuten as questionable. Those were pregame designations for the completed game, not Week 10 availability reports. Week 10 availability remains unverified pending next week\u2019s official reports.",
+        "title": "Cam Ward \u00b7 Titans QB",
+        "text": "If your starting quarterback is on bye, Ward is a Week 13 streaming option against Washington. A manager with a healthy starter can keep the bench spot. NFL Fantasy reported Ward was rostered in 26% of ESPN leagues on Nov. 30, 2026.",
         "sources": [
           {
-            "label": "NFL Jacksonville\u2013Baltimore final and box score",
-            "url": "https://www.nfl.com/games/jaguars-at-ravens-2026-reg-9"
-          },
-          {
-            "label": "ESPN Jacksonville\u2013Baltimore final",
-            "url": "https://www.espn.com/nfl/game/_/gameId/401873037/jaguars-ravens"
-          },
-          {
-            "label": "NFL Week 9 designations",
-            "url": "https://www.nfl.com/news/nfl-week-9-injury-report-2026-season"
-          },
-          {
-            "label": "Baltimore\u2019s injury report",
-            "url": "https://www.baltimoreravens.com/team/injury-report/index-app"
-          }
-        ]
-      },
-      {
-        "title": "Three Week 10 lineup deadlines",
-        "text": "Washington at the Giants opens Thursday, November 12 at 8:15 p.m. ET. New England and Detroit play in Munich on Sunday, November 15 at 9:30 a.m. ET (6:30 a.m. Pacific), so review those starters Saturday night. The Chargers visit Baltimore on Monday, November 16 at 8:15 p.m. ET. If you wait on a Monday injury decision, reserve an eligible backup from that game.",
-        "sources": [
-          {
-            "label": "NFL Week 10 schedule",
-            "url": "https://www.nfl.com/schedules/2026/by-week/week-10"
+            "label": "Matt Okada, NFL Fantasy \u00b7 Nov. 30, 2026",
+            "url": "https://fantasy-www.nfl.com/news/2026-nfl-fantasy-football-waiver-wire-week-13-wr-konata-mumpfield-qb-cam-ward-among-top-targets"
           }
         ]
       }
