@@ -37,7 +37,7 @@ export const homepageData: HomepageData = {
   preseasonRatings,
   stadiums: stadiums.map((stadium) => ({
     ...stadium,
-    image: "/images/saturday-lights.png",
+    image: "/images/saturday-lights.webp",
     imageIsIllustration: true,
   })),
   referenceDate: datasetAsOf,
