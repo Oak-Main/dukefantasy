@@ -306,3 +306,13 @@ Evidence: against the live feed (fetched 2026-11-26T02:43Z) and the shipping dat
 ## December 1, 2026 · Week 13 fantasy and scores
 
 Use the existing weekly Fantasy Desk notes and card styles for two editorial waiver candidates. Use the ESPN schedule with NFL.com cross-checks for completed scores in the initial HTML.
+
+## December 3, 2026 · Chiefs at Rams feature cover
+
+`/games/401873096` is upgraded in place as the Week 13 Thursday Night Football feature page. The route, the existing score and status pipeline, site navigation and Clean Mode are unchanged; the scope is this fixture and its assets.
+
+Three decisions shape the implementation. The editorial module lives in `lib/feature-editions.ts`, not `lib/fixtures.ts`, because it is sourced editorial copy with a stated verification time — like `lib/fantasy-desk.ts`, `lib/injury-report.ts` and `lib/x-and-ys.ts` — rather than synthetic `R0_FIXTURE` data. The existing `game-hero` DOM is kept and the cover is layered around it, because `tests/rendered-html.test.mjs` resolves its "upcoming" game to this fixture; the primary action is inserted between the matchup block and the action row so it sits above the mobile fold. State behaviour is four pure functions (`featurePhase`, `featurePrimaryAction`, `featureCallsLabel`, `featureFeedNote`) so scheduled, live, final and feed-unavailable are testable without a DOM, and the feed note never infers an outcome from the clock.
+
+Two deviations from the brief are recorded rather than silently fixed. The portrait hero is an art-directed re-composition, not a mechanical crop of the 16:9 master: a straight crop loses the royal-blue side, so the mobile crop was generated separately at 4:5 (3648×4576) and the phone cover bounds the art to a 4:5 band, with the rest of the cover falling back to `--ink`. Separately, two Next Gen-style metrics were removed from the Kansas City matchup note before release — yards before contact and a play-action success rate — because they could not be re-verified at publish time and `AGENTS.md` prohibits proprietary metrics; the note now explains the protection and workload question with the sourced, non-proprietary facts from the Chiefs' own game preview.
+
+The v0 polish pass was not used: the fold, the mobile crop, the headline break and measured contrast were all fixed with CSS in this change.

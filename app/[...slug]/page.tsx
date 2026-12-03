@@ -5,6 +5,7 @@ import { HubApp } from "@/components/HubApp";
 import { coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
 import { routeSearchCopy } from "@/lib/route-metadata";
+import { getFeatureEdition } from "@/lib/feature-editions";
 import { brand } from "@/lib/config";
 
 const staticRoots = new Set([
@@ -85,12 +86,13 @@ async function existingRouteMetadata({
           description: `See the reported score and source details for ${away.name} at ${home.name}.` };
       }
       const result = game.status === "final";
+      const feature = getFeatureEdition(detail);
       const title = result
         ? `${away.name} ${game.awayScore}, ${home.name} ${game.homeScore} | Final score`
         : `${away.name} at ${home.name} | Game preview`;
       const description = result
         ? `Final score from ${game.venue}: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}.`
-        : `${away.name} visit ${home.name} at ${game.venue}. Kickoff: ${game.kickoffLabel}.`;
+        : `${away.name} visit ${home.name} at ${game.venue}. Kickoff: ${feature?.kickoffLine ?? game.kickoffLabel}.`;
       return { title, description };
     }
   }
@@ -199,10 +201,21 @@ export async function generateMetadata(props: RoutePageProps): Promise<Metadata>
   const existing = await existingRouteMetadata(props);
   const title = copy?.title ?? existing.title ?? `${slug[0].replaceAll("-", " ")} — NFL`;
   const description = copy?.description ?? existing.description ?? brand.description;
+  const feature = slug[0] === "games" && slug[1] ? getFeatureEdition(slug[1]) : null;
+  const shareImage = feature
+    ? [
+        {
+          url: `${brand.siteUrl}${feature.art.shareImage}`,
+          width: 1200,
+          height: 630,
+          alt: `${title} — ${feature.art.caption}`,
+        },
+      ]
+    : undefined;
   return { ...existing, title, description,
     alternates: { canonical: `${brand.siteUrl}${path}` },
-    openGraph: { title, description, url: `${brand.siteUrl}${path}` },
-    twitter: { title, description },
+    openGraph: { title, description, url: `${brand.siteUrl}${path}`, ...(shareImage ? { images: shareImage } : {}) },
+    twitter: { title, description, ...(shareImage ? { images: shareImage.map((image) => image.url) } : {}) },
   };
 }
 

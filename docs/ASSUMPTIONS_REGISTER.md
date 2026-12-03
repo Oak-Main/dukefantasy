@@ -189,3 +189,11 @@ The minted credential `dukefantasy-deploy-2026-11` is user-owned because it was 
 ## December 1, 2026 · Week 13 waiver notes
 
 The editorial notes use 12-team, one-QB half-PPR redraft. The Nov. 30 percentages are attributed to NFL Fantasy. A Dec. 1 check of ESPN Fantasy’s own player pool returned 16.47% for Mumpfield (4710855) and 26.19% for Ward (4688380). See the [timestamped ESPN player-pool capture](../data/content-refresh/2026-12-01/espn-waiver-ownership.json). These dated observations can differ as managers make claims.
+
+## December 3, 2026 · Chiefs at Rams feature copy
+
+The availability evidence and the analysis figures on `/games/401873096` were re-read at publish time on Dec. 3, 2026 between 12:31 and 12:47 p.m. PT, cache-busted, against the therams.com transactions log, the Chiefs and Rams Week 13 injury reports, the NFL game center, the Chiefs' game preview, the NFL Week 13 capsules, the Chiefs' 2018 game report and the two NFL Fantasy columns. The page states the availability check as "Latest verified check: 12:34 p.m. PT, Dec 3, 2026".
+
+Three figures are carried from the owner's verified starting point rather than re-read in this session: Corum's 32 carries against Green Bay; Los Angeles's fifth straight win and the NFC's seventh seed position entering Week 13; and the Prime Video coverage start of 4:00 p.m. PT / 7:00 p.m. ET with its direct link. Everything else on the page was checked against a source opened during the session, including the stat strip, which matches the capsules' through-Week-12 figures.
+
+Three assumptions remain open. Game-day inactives had not been published at the check, so the page says so and lists none; if a release lands after the list is published, the evidence entry must be updated in the same change that adds the names. The AFC West framing is the brief's rather than a tiebreak claim: the NFL game center lists Denver above Kansas City at 8–3 (0.727), so the deck says Kansas City is "chasing the AFC West lead". Kickoff is the headline time; the Prime Video coverage start appears only as a note under the watch action.

@@ -190,3 +190,9 @@ The release requirement is a verified credential before any production upload: t
 ## December 1, 2026 · Week 12 finals and Week 13 slate
 
 The [Dec. 1 review](../data/content-refresh/2026-12-01/review.json) records all 16 Week 12 finals, including 11 newly completed games since Nov. 28, and 179 season finals. Baltimore, Indianapolis, Las Vegas and the New York Jets have Week 13 byes. The rendered game and scoreboard tests cover Carolina 38–Tampa Bay 20, Denver 5–Pittsburgh 27 and a scheduled game.
+
+## December 3, 2026 · Chiefs at Rams feature page
+
+The requirement is an in-place upgrade of `/games/401873096` that keeps the URL, the score and status pipeline, navigation and Clean Mode, and adds an editorial cover, a responsive hero, a sharing image and state-aware metadata.
+
+Acceptance evidence. `tests/feature-edition.test.ts` covers the three public game states, the pre-kickoff action for a game that is not on, pregame dating of the fantasy copy, the clock-independence of the feed note, single-fixture scope, and the absence of projections, odds, ownership and implied probabilities. `tests/rendered-html.test.mjs`, `tests/seo.test.mjs`, `tests/links.test.mjs` and `tests/a11y.test.mjs` run unchanged against the route. Preview captures at 390×844, 1440×900, 320×640, 360×640 and 414×736 record the primary action above the fold in every state, the selected art source per viewport, and zero measured contrast failures against WCAG thresholds. Production acceptance is separate: the merged commit, the Worker deployment and the live route must be read from GitHub Actions, `/api/health` and the public HTML. A passing build, PR merge or preview does not satisfy this requirement.

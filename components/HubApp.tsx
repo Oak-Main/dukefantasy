@@ -64,6 +64,17 @@ import {
 } from "./polish/game-actions";
 import { BoardSkeleton } from "./polish/skeletons";
 import GamedayPlannerCard from "./GamedayPlannerCard";
+import { getFeatureEdition } from "@/lib/feature-editions";
+import {
+  FeatureCalls,
+  FeatureCover,
+  FeatureCta,
+  FeatureDrives,
+  FeatureEvidence,
+  FeatureNotes,
+  FeatureResult,
+  FeatureStats,
+} from "./feature/game-feature";
 
 type Mode = "clean" | "analysis";
 type ScoreFilter = "All" | "AFC" | "NFC" | "Favorites";
@@ -587,6 +598,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   const away = teamFor(game.awayTeamId);
   const home = teamFor(game.homeTeamId);
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
+  const feature = getFeatureEdition(bakedGame.id);
   const metrics = [
     ["Play value / drive", away.strength - 65, home.strength - 65],
     ["Successful play rate", 47, 51],
@@ -595,42 +607,55 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
     ["Returning production", away.returningProduction, home.returningProduction],
   ] as const;
 
+  const hero = (
+    <div className="game-hero" id={feature ? "game-status" : undefined}>
+      <LiveScoreAnnouncer
+        games={[{ id: bakedGame.id, status: bakedGame.status, away: away.shortName, home: home.shortName }]}
+      />
+      <div className="game-hero__meta">
+        <span className={`status status--${game.status}`}>
+          {game.status === "live" ? <span className="sr-only">Live: </span> : null}
+          {game.statusDetail}
+        </span>
+        <span className="freshness-stack">
+          <Freshness provenance={game.provenance} />
+          <LiveFreshness ids={[bakedGame.id]} />
+        </span>
+      </div>
+      <div className="game-hero__matchup">
+        <TeamHero team={away} score={game.awayScore} />
+        <div className="game-hero__center">
+          <h1 className="sr-only">{away.name} at {home.name} {game.status === "final" ? "final score" : "game preview"}</h1>
+          <span>{game.kickoffLabel}</span>
+          <strong>{game.broadcast ?? "Broadcast provider not configured"}</strong>
+          <small>{game.venue} · {game.city}{game.country ? `, ${game.country}` : ""}{game.neutralSite ? ` · Neutral site; ${home.name} designated home` : ""}</small>
+        </div>
+        <TeamHero team={home} score={game.homeScore} />
+      </div>
+      {feature ? <FeatureCta edition={feature} game={game} /> : null}
+      <div className="game-action-row">
+        <a href="/watch">Watch status</a>
+        <a href="/watch#radio">Audio status</a>
+        <a href={game.venueSlug ? `/stadiums/${game.venueSlug}` : "/stadiums"}>Venue guide</a>
+        <a href="/playoff-bracket">Bracket</a>
+        <button type="button" onClick={() => onFavorite(home.id)} aria-pressed={favorites.has(home.id)}>
+          {favorites.has(home.id) ? "★ Favorited" : "☆ Favorite"}
+        </button>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <div className="game-hero">
-        <LiveScoreAnnouncer
-          games={[{ id: bakedGame.id, status: bakedGame.status, away: away.shortName, home: home.shortName }]}
-        />
-        <div className="game-hero__meta">
-          <span className={`status status--${game.status}`}>
-            {game.status === "live" ? <span className="sr-only">Live: </span> : null}
-            {game.statusDetail}
-          </span>
-          <span className="freshness-stack">
-            <Freshness provenance={game.provenance} />
-            <LiveFreshness ids={[bakedGame.id]} />
-          </span>
-        </div>
-        <div className="game-hero__matchup">
-          <TeamHero team={away} score={game.awayScore} />
-          <div className="game-hero__center">
-            <h1 className="sr-only">{away.name} at {home.name} {game.status === "final" ? "final score" : "game preview"}</h1>
-            <span>{game.kickoffLabel}</span>
-            <strong>{game.broadcast ?? "Broadcast provider not configured"}</strong>
-            <small>{game.venue} · {game.city}{game.country ? `, ${game.country}` : ""}{game.neutralSite ? ` · Neutral site; ${home.name} designated home` : ""}</small>
-          </div>
-          <TeamHero team={home} score={game.homeScore} />
-        </div>
-        <div className="game-action-row">
-          <a href="/watch">Watch status</a>
-          <a href="/watch#radio">Audio status</a>
-          <a href={game.venueSlug ? `/stadiums/${game.venueSlug}` : "/stadiums"}>Venue guide</a>
-          <a href="/playoff-bracket">Bracket</a>
-          <button type="button" onClick={() => onFavorite(home.id)} aria-pressed={favorites.has(home.id)}>
-            {favorites.has(home.id) ? "★ Favorited" : "☆ Favorite"}
-          </button>
-        </div>
-      </div>
+      {feature ? (
+        <FeatureCover edition={feature} game={game}>
+          {hero}
+        </FeatureCover>
+      ) : (
+        hero
+      )}
+      {feature ? <FeatureStats edition={feature} /> : null}
+      {feature ? <FeatureResult game={game} away={away} home={home} /> : null}
 
       <section className="content-section" style={{ paddingBottom: 0 }}>
         <GamedayPlannerCard
@@ -658,7 +683,11 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
 
       <section className="content-section game-layout">
         <div className="game-main">
-          {modelEstimatesAvailable ? (
+          {feature ? <FeatureNotes edition={feature} /> : null}
+          {feature ? <FeatureCalls edition={feature} game={game} /> : null}
+          {feature ? <FeatureDrives edition={feature} /> : null}
+          {feature ? <FeatureEvidence edition={feature} /> : null}
+          {!feature && modelEstimatesAvailable ? (
             <>
               <SectionHeading eyebrow="MODEL SNAPSHOT" title="Why the model leans this way" />
               <article className="win-model-card">
@@ -677,7 +706,9 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
                 </p>
               </article>
             </>
-          ) : (
+          ) : null}
+
+          {!feature && !modelEstimatesAvailable ? (
             <article className="win-model-card">
               <div>
                 <span className="eyebrow">MATCHUP MODEL</span>
@@ -688,9 +719,9 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
                 Schedules, results, and poll data below are live from the 2026 dataset.
               </p>
             </article>
-          )}
+          ) : null}
 
-          {modelEstimatesAvailable && (
+          {!feature && modelEstimatesAvailable && (
             <article className="metric-card">
               <div className="metric-card__header">
                 <div><Monogram team={away} size="sm" /><strong>{away.abbreviation}</strong></div>
@@ -715,7 +746,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
             </article>
           )}
 
-          {modelEstimatesAvailable && (
+          {!feature && modelEstimatesAvailable && (
             <article className="mismatch-card">
               <div>
                 <span className="eyebrow">POSITIONAL MATCHUPS</span>
