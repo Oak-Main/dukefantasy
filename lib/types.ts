@@ -220,3 +220,93 @@ export interface ProviderHealth {
   cadence: string;
   note: string;
 }
+
+/* ------------------------------------------------------------ feature editions */
+
+/** One through-Week-N team figure on the cover's stat row. */
+export interface FeatureStat {
+  value: string;
+  unit: string;
+  team: string;
+  rank: string;
+  /** Which side of the matchup the figure belongs to; drives the accent color. */
+  side: "away" | "home";
+}
+
+/** One of the two matchup notes. */
+export interface FeatureNote {
+  side: "away" | "home";
+  team: string;
+  question: string;
+  body: string;
+}
+
+/** One fantasy call. Decisions only: no projections, odds, ownership or probabilities. */
+export interface FeatureCall {
+  player: string;
+  team: string;
+  position: string;
+  verdict: string;
+  note: string;
+}
+
+/** One "first two drives" watch item. */
+export interface FeatureWatchItem {
+  title: string;
+  body: string;
+}
+
+/** One labelled class of evidence, with what it does and does not establish. */
+export interface FeatureEvidence {
+  label: string;
+  detail: string;
+}
+
+/** Responsive artwork for the cover, derived from one illustration. */
+export interface FeatureArt {
+  landscapeBase: string;
+  landscapeWidths: number[];
+  landscapeWidth: number;
+  landscapeHeight: number;
+  portraitBase: string;
+  portraitWidths: number[];
+  portraitWidth: number;
+  portraitHeight: number;
+  alt: string;
+  caption: string;
+  shareImage: string;
+}
+
+/**
+ * A published feature cover for one fixture. Editorial copy with a stated
+ * verification time; never a projection, an odds line, an ownership figure or
+ * an implied probability.
+ */
+export interface FeatureEdition {
+  gameId: string;
+  eyebrow: string;
+  kickoffLine: string;
+  venueLine: string;
+  deck: string;
+  watchLabel: string;
+  watchNote: string;
+  watchUrl: string;
+  statsLabel: string;
+  stats: FeatureStat[];
+  notesLabel: string;
+  notesTitle: string;
+  notes: FeatureNote[];
+  callsLabel: string;
+  callsScope: string;
+  calls: FeatureCall[];
+  fantasyDeskLabel: string;
+  fantasyDeskUrl: string;
+  drivesTitle: string;
+  drives: FeatureWatchItem[];
+  drivesTip: string;
+  history: string;
+  evidenceLabel: string;
+  evidence: FeatureEvidence[];
+  verifiedAt: string;
+  art: FeatureArt;
+}

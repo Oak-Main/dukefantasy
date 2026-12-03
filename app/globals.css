@@ -815,6 +815,9 @@ main {
 .team-page-hero,
 .team-kpis,
 .game-hero,
+.feature-cover,
+.feature-stats,
+.feature-result,
 .stadium-hero,
 .newsletter-band,
 .inquiry-band {
@@ -3380,6 +3383,9 @@ textarea {
   .team-page-hero,
   .team-kpis,
   .game-hero,
+  .feature-cover,
+  .feature-stats,
+  .feature-result,
   .stadium-hero {
     padding-left: 22px;
     padding-right: 22px;
@@ -4482,3 +4488,704 @@ body {
 .research-card li { margin-block: .75rem; }
 .research-sources { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
 .research-sources a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* ==========================================================================
+   Fixture feature edition (lib/feature-editions.ts)
+   One published cover per fixture; every rule is scoped so no other game
+   page changes.
+   ========================================================================== */
+
+.feature-cover,
+.feature-stats,
+.feature-result,
+.feature-notes,
+.feature-calls,
+.feature-drives {
+  --kc-crimson: #e31837;
+  --kc-gold: #ffb81c;
+  /* Royal blue, lifted just enough to read as an edge on the ink surface. */
+  --la-blue: #2a5fd0;
+  --la-yellow: #ffd100;
+}
+
+.feature-cover {
+  isolation: isolate;
+  position: relative;
+}
+
+.feature-cover__art {
+  inset: 0;
+  margin: 0;
+  position: absolute;
+  z-index: -2;
+}
+
+.feature-cover__art picture,
+.feature-cover__art img {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.feature-cover__art img {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.feature-cover__scrim {
+  background:
+    linear-gradient(90deg, rgba(7, 12, 20, 0.9) 0%, rgba(7, 12, 20, 0.7) 44%, rgba(7, 12, 20, 0.2) 80%, rgba(7, 12, 20, 0.06) 100%),
+    linear-gradient(180deg, rgba(7, 12, 20, 0.5) 0%, rgba(7, 12, 20, 0) 36%, rgba(7, 12, 20, 0.66) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.feature-cover__caption {
+  bottom: 12px;
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  position: absolute;
+  right: 14px;
+  text-transform: uppercase;
+}
+
+.feature-cover__inner {
+  padding: 36px 0 46px;
+}
+
+/* The standard hero is nested inside the cover, so it must not repeat the
+   container padding: the matchup has to line up with the cover's own text. */
+.feature-cover .game-hero {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+}
+
+.feature-cover__eyebrow {
+  margin-bottom: 10px;
+}
+
+.feature-cover__kickoff {
+  color: var(--text);
+  font-family: var(--font-editorial);
+  font-size: clamp(20px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  margin: 0 0 6px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+
+.feature-cover__venue {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+/* Away side: Kansas City crimson into warm gold. Home side: royal blue into
+   yellow. Both stay decorative; no team mark is drawn. */
+.feature-cover .game-hero__matchup > .team-hero {
+  padding-top: 14px;
+  position: relative;
+}
+
+.feature-cover .game-hero__matchup > .team-hero::before {
+  background: linear-gradient(90deg, var(--kc-crimson), var(--kc-gold));
+  content: "";
+  height: 3px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 96px;
+}
+
+.feature-cover .game-hero__matchup > .team-hero:last-child::before {
+  background: linear-gradient(90deg, var(--la-blue), var(--la-yellow));
+}
+
+.feature-cover .team-hero > b {
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-cover__deck {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 18px 0 0;
+  max-width: 720px;
+}
+
+.feature-cover__watch-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+.feature-feed-note {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  margin: 8px 0 0;
+}
+
+.feature-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 4px;
+}
+
+.feature-cta__primary,
+.feature-cta__secondary {
+  align-items: center;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  min-height: 48px;
+  padding: 0 22px;
+  text-transform: uppercase;
+}
+
+.feature-cta__primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.feature-cta__primary:hover {
+  background: #7fbcff;
+}
+
+.feature-cta__secondary {
+  background: rgba(7, 12, 20, 0.62);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.feature-cta__secondary:hover {
+  background: var(--surface);
+}
+
+/* --------------------------------------------------------------- stat row */
+
+.feature-stats {
+  padding-bottom: 6px;
+  padding-top: 26px;
+}
+
+.feature-stats__row {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-top: 3px solid var(--kc-crimson);
+  padding: 18px 20px;
+}
+
+.feature-stat[data-side="home"] {
+  border-top-color: var(--la-blue);
+}
+
+.feature-stat__value {
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.feature-stat__unit {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.feature-stat__team {
+  color: var(--kc-gold);
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+.feature-stat[data-side="home"] .feature-stat__team {
+  color: var(--la-yellow);
+}
+
+/* ---------------------------------------------------------- matchup notes */
+
+.feature-notes {
+  margin-bottom: 26px;
+}
+
+.feature-notes__grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feature-note {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 22px 22px 22px 26px;
+  position: relative;
+}
+
+.feature-note::before {
+  background: linear-gradient(180deg, var(--kc-crimson), var(--kc-gold));
+  bottom: 0;
+  content: "";
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 3px;
+}
+
+.feature-note[data-side="home"]::before {
+  background: linear-gradient(180deg, var(--la-blue), var(--la-yellow));
+}
+
+.feature-note__team {
+  color: var(--kc-gold);
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.feature-note[data-side="home"] .feature-note__team {
+  color: var(--la-yellow);
+}
+
+.feature-note h3 {
+  font-family: var(--font-editorial);
+  font-size: 21px;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.feature-note p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------- fantasy calls */
+
+.feature-calls {
+  margin-bottom: 26px;
+  scroll-margin-top: 90px;
+}
+
+.feature-calls__scope {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin: 8px 0 0;
+  text-transform: uppercase;
+}
+
+.feature-calls__list {
+  display: grid;
+  gap: 12px;
+}
+
+.feature-call {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.feature-call__head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.feature-call__head strong {
+  font-family: var(--font-editorial);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.feature-call__head span {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.feature-call__head em {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-left: auto;
+  text-transform: uppercase;
+}
+
+.feature-call p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.feature-calls__desk {
+  margin: 14px 0 0;
+}
+
+.feature-calls__desk a {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------- first two drives */
+
+.feature-drives {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 26px;
+  padding: 24px;
+}
+
+.feature-drives h2,
+.feature-evidence h2 {
+  font-family: var(--font-editorial);
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.feature-drives__list {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature-drives__item {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 28px minmax(0, 1fr);
+}
+
+.feature-drives__num {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  padding-top: 3px;
+}
+
+.feature-drives__item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.feature-drives__item p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.feature-drives__tip {
+  border-top: 1px solid var(--border-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 18px 0 0;
+  padding-top: 16px;
+}
+
+/* ---------------------------------------------------------------- evidence */
+
+.feature-evidence {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 22px;
+}
+
+.feature-evidence__list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.feature-evidence__item {
+  border-left: 2px solid var(--border);
+  padding-left: 14px;
+}
+
+.feature-evidence__item dt {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.feature-evidence__item dd {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.feature-evidence__verified,
+.feature-evidence__history {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+
+/* ------------------------------------------------------------ final result */
+
+.feature-result {
+  padding-bottom: 4px;
+  padding-top: 22px;
+  scroll-margin-top: 90px;
+}
+
+.feature-result__score {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-family: var(--font-editorial);
+  font-size: 24px;
+  margin: 0;
+}
+
+.feature-result__score b {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.feature-result__note {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin: 8px 0 0;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------- small screens */
+
+@media (max-width: 900px) {
+  .feature-stats__row,
+  .feature-notes__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Text drawn over the illustration carries its own soft ink plate, so it stays
+   legible over the bright canopy underside without darkening the artwork
+   around it. */
+.feature-cover .team-hero > span,
+.feature-cover .team-hero > b,
+.feature-cover .game-hero__center,
+.feature-cover .freshness-stack {
+  isolation: isolate;
+  position: relative;
+}
+
+.feature-cover .team-hero > span {
+  justify-self: start;
+}
+
+.feature-cover .team-hero > span::before,
+.feature-cover .team-hero > b::before,
+.feature-cover .game-hero__center::before,
+.feature-cover .freshness-stack::before {
+  background: rgba(7, 12, 20, 0.84);
+  border-radius: 10px;
+  content: "";
+  filter: blur(8px);
+  inset: -14px -16px;
+  position: absolute;
+  z-index: -1;
+}
+
+@media (max-width: 620px) {
+  .feature-cover__inner {
+    padding: 22px 0 42px;
+  }
+
+  /* The 4:5 portrait is art-directed to hold both colour sides. Stretched over
+     the full height of a phone cover it shows only its middle third, so the art
+     is bounded to a band that keeps the crimson entrance and the royal-blue
+     wall in frame and the rest of the cover falls back to ink. */
+  .feature-cover__art {
+    --art-band: min(calc(100vw * 1.25), 620px);
+    background: var(--ink);
+  }
+
+  .feature-cover__art picture {
+    height: var(--art-band);
+  }
+
+  .feature-cover__art::after {
+    background: linear-gradient(180deg, rgba(7, 12, 20, 0), var(--ink));
+    content: "";
+    height: 120px;
+    inset: var(--art-band) 0 auto 0;
+    position: absolute;
+  }
+
+  /* The band carries its own shadow; the text over it carries its own plate, so
+     the scrim only has to keep the headline area dark and let the colour sides
+     through. */
+  .feature-cover__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 12, 20, 0.72) 0%,
+      rgba(7, 12, 20, 0.18) 24%,
+      rgba(7, 12, 20, 0.26) 60%,
+      rgba(7, 12, 20, 0.9) 100%
+    );
+    height: var(--art-band);
+    inset: 0 0 auto 0;
+  }
+
+  .feature-cover__kickoff {
+    text-wrap: balance;
+  }
+
+  .feature-cover .team-hero strong {
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+  }
+
+  /* Keep the matchup, the status, the kickoff and the primary action above
+     the fold on a phone. */
+  .feature-cover .game-hero__matchup {
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .feature-cover .game-hero__center {
+    padding: 12px 0;
+  }
+
+  /* The cover already carries the kickoff and the venue as its dateline. */
+  .feature-cover .game-hero__center span,
+  .feature-cover .game-hero__center small {
+    display: none;
+  }
+
+  /* A score takes width from the name column; without this the name wraps and
+     pushes the primary action onto the fold. */
+  .feature-cover .team-hero:has(> b) strong {
+    font-size: 24px;
+  }
+
+  .feature-cover .team-hero > b {
+    font-size: 28px;
+  }
+
+  .feature-cta {
+    margin: 14px 0 2px;
+  }
+
+  .feature-cta__primary,
+  .feature-cta__secondary {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .feature-cover__deck {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+}
+
+/* Short phones: the same content, compressed, so the primary action still
+   clears the fold at 320×640 and 360×640. */
+@media (max-width: 620px) and (max-height: 800px) {
+  .feature-cover__inner {
+    padding: 8px 0 30px;
+  }
+
+  .feature-cover__eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .feature-cover__kickoff {
+    font-size: 17px;
+  }
+
+  /* The venue stays on screen on every phone size; it only gets tighter. */
+  .feature-cover__venue {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .feature-cover .game-hero__matchup {
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .feature-cover .game-hero__center {
+    padding: 6px 0;
+  }
+
+  .feature-cover .team-hero strong,
+  .feature-cover .team-hero:has(> b) strong {
+    font-size: 20px;
+  }
+
+  .feature-cover .team-hero > b {
+    font-size: 24px;
+  }
+
+  .feature-cover .monogram--lg {
+    height: 44px;
+    width: 44px;
+  }
+
+  .feature-cta {
+    margin: 8px 0 2px;
+  }
+}

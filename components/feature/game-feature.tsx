@@ -1,0 +1,285 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { useLiveScoreboard } from "../broadcast/use-live-scoreboard";
+import {
+  featureCallsLabel,
+  featureFeedNote,
+  featurePhase,
+  featurePrimaryAction,
+} from "@/lib/feature-editions";
+import type { FeatureEdition, Game, Team } from "@/lib/types";
+
+/**
+ * Feature cover and editorial modules for a single fixture.
+ *
+ * The cover keeps the standard game hero (status, matchup, score, action row)
+ * as its own children so the score and status pipeline, the existing markup
+ * and the integration test's hero region are unchanged; everything added here
+ * is layered around it.
+ */
+
+const PACIFIC = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "America/Los_Angeles",
+  timeZoneName: "short",
+});
+
+function srcSet(base: string, widths: readonly number[], ext: string): string {
+  return widths.map((width) => `${base}-${width}.${ext} ${width}w`).join(", ");
+}
+
+/**
+ * What the live feed did or did not say about this game at its latest read.
+ *
+ * It never infers an outcome from the clock: an unread feed and a feed that
+ * did not carry the game are both reported as such, and the published status
+ * stays on screen.
+ */
+export function FeatureFeedNote({ gameId }: { gameId: string }) {
+  const { events, patches, asOf } = useLiveScoreboard();
+  const note = featureFeedNote(
+    {
+      asOf,
+      eventState: events.find((candidate) => candidate.id === gameId)?.state,
+      patched: patches.has(gameId),
+    },
+    asOf == null ? "" : PACIFIC.format(asOf),
+  );
+  if (!note) return null;
+  return <p className="feature-feed-note">{note}</p>;
+}
+
+export function FeatureCover({
+  edition,
+  game,
+  children,
+}: {
+  edition: FeatureEdition;
+  game: Game;
+  children: ReactNode;
+}) {
+  const art = edition.art;
+
+  return (
+    <section className="feature-cover">
+      <figure className="feature-cover__art">
+        <picture>
+          <source
+            media="(min-width: 900px)"
+            type="image/avif"
+            srcSet={srcSet(art.landscapeBase, art.landscapeWidths, "avif")}
+            sizes="(min-width: 900px) 1480px"
+            width={art.landscapeWidth}
+            height={art.landscapeHeight}
+          />
+          <source
+            media="(min-width: 900px)"
+            type="image/webp"
+            srcSet={srcSet(art.landscapeBase, art.landscapeWidths, "webp")}
+            sizes="(min-width: 900px) 1480px"
+            width={art.landscapeWidth}
+            height={art.landscapeHeight}
+          />
+          <source
+            type="image/avif"
+            srcSet={srcSet(art.portraitBase, art.portraitWidths, "avif")}
+            sizes="100vw"
+            width={art.portraitWidth}
+            height={art.portraitHeight}
+          />
+          <source
+            type="image/webp"
+            srcSet={srcSet(art.portraitBase, art.portraitWidths, "webp")}
+            sizes="100vw"
+            width={art.portraitWidth}
+            height={art.portraitHeight}
+          />
+          <img
+            src={`${art.portraitBase}-1200.jpg`}
+            srcSet={srcSet(art.portraitBase, art.portraitWidths, "jpg")}
+            sizes="100vw"
+            width={art.portraitWidth}
+            height={art.portraitHeight}
+            alt={art.alt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <span className="feature-cover__scrim" aria-hidden="true" />
+        <figcaption className="feature-cover__caption">{art.caption}</figcaption>
+      </figure>
+      <div className="feature-cover__inner">
+        <p className="eyebrow feature-cover__eyebrow">{edition.eyebrow}</p>
+        <p className="feature-cover__kickoff">{edition.kickoffLine}</p>
+        <p className="feature-cover__venue">{edition.venueLine}</p>
+        {children}
+        <p className="feature-cover__deck">{edition.deck}</p>
+        <p className="feature-cover__watch-note">{edition.watchNote}</p>
+        <FeatureFeedNote gameId={game.id} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The state-aware primary action. It sits between the matchup and the
+ * secondary action row so that, on a phone, the matchup, the status, the
+ * kickoff and this button all stay above the fold.
+ */
+export function FeatureCta({ edition, game }: { edition: FeatureEdition; game: Game }) {
+  const primary = featurePrimaryAction(featurePhase(game.status));
+
+  return (
+    <div className="feature-cta">
+      <a className="feature-cta__primary" href={primary.href}>
+        {primary.label}
+      </a>
+      <a className="feature-cta__secondary" href={edition.watchUrl}>
+        {edition.watchLabel}
+      </a>
+    </div>
+  );
+}
+
+export function FeatureStats({ edition }: { edition: FeatureEdition }) {
+  return (
+    <section className="feature-stats" aria-label="Team statistics">
+      <p className="eyebrow">{edition.statsLabel}</p>
+      <div className="feature-stats__row">
+        {edition.stats.map((stat) => (
+          <article className="feature-stat" data-side={stat.side} key={`${stat.team}-${stat.unit}`}>
+            <strong className="feature-stat__value">{stat.value}</strong>
+            <span className="feature-stat__unit">{stat.unit}</span>
+            <span className="feature-stat__team">
+              {stat.team} · {stat.rank}
+            </span>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function FeatureNotes({ edition }: { edition: FeatureEdition }) {
+  return (
+    <section className="feature-notes">
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">{edition.notesLabel}</span>
+          <h2>{edition.notesTitle}</h2>
+        </div>
+      </div>
+      <div className="feature-notes__grid">
+        {edition.notes.map((note) => (
+          <article className="feature-note" data-side={note.side} key={note.team}>
+            <span className="feature-note__team">{note.team}</span>
+            <h3>{note.question}</h3>
+            <p>{note.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function FeatureCalls({ edition, game }: { edition: FeatureEdition; game: Game }) {
+  const label = featureCallsLabel(featurePhase(game.status), edition.callsLabel);
+  return (
+    <section className="feature-calls" id="fantasy-calls">
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">{label}</span>
+          <h2>Start/sit calls for this game</h2>
+          <p className="feature-calls__scope">{edition.callsScope}</p>
+        </div>
+      </div>
+      <div className="feature-calls__list">
+        {edition.calls.map((call) => (
+          <article className="feature-call" key={call.player}>
+            <div className="feature-call__head">
+              <strong>{call.player}</strong>
+              <span>
+                {call.team} · {call.position}
+              </span>
+              <em>{call.verdict}</em>
+            </div>
+            <p>{call.note}</p>
+          </article>
+        ))}
+      </div>
+      <p className="feature-calls__desk">
+        <a href={edition.fantasyDeskUrl}>{edition.fantasyDeskLabel} →</a>
+      </p>
+    </section>
+  );
+}
+
+export function FeatureDrives({ edition }: { edition: FeatureEdition }) {
+  return (
+    <section className="feature-drives" aria-labelledby="feature-drives-title">
+      <span className="eyebrow">Watch list</span>
+      <h2 id="feature-drives-title">{edition.drivesTitle}</h2>
+      <ol className="feature-drives__list">
+        {edition.drives.map((item, index) => (
+          <li className="feature-drives__item" key={item.title}>
+            <span className="feature-drives__num" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="feature-drives__tip">{edition.drivesTip}</p>
+    </section>
+  );
+}
+
+export function FeatureEvidence({ edition }: { edition: FeatureEdition }) {
+  return (
+    <section className="feature-evidence" aria-labelledby="feature-evidence-title">
+      <span className="eyebrow">{edition.evidenceLabel}</span>
+      <h2 id="feature-evidence-title">What each kind of evidence establishes</h2>
+      <dl className="feature-evidence__list">
+        {edition.evidence.map((item) => (
+          <div className="feature-evidence__item" key={item.label}>
+            <dt>{item.label}</dt>
+            <dd>{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="feature-evidence__verified">Latest verified check: {edition.verifiedAt}.</p>
+      <p className="feature-evidence__history">{edition.history}</p>
+    </section>
+  );
+}
+
+/** Final result block, rendered above the analysis once the game is final. */
+export function FeatureResult({
+  game,
+  away,
+  home,
+}: {
+  game: Game;
+  away: Team;
+  home: Team;
+}) {
+  if (game.status !== "final") return null;
+  return (
+    <section className="feature-result" id="game-result" aria-label="Final result">
+      <span className="eyebrow">Final</span>
+      <p className="feature-result__score">
+        <span>{away.name}</span>
+        <b>{game.awayScore ?? "–"}</b>
+        <span>{home.name}</span>
+        <b>{game.homeScore ?? "–"}</b>
+      </p>
+      <p className="feature-result__note">{game.statusDetail}</p>
+    </section>
+  );
+}
