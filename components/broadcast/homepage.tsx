@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { byeTeams, deskLead, fantasyResearchAsOf, refreshWeek, transactions, transactionCoverage } from "@/lib/content-refresh";
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
 import { FinalsStrip } from "./finals-strip";
@@ -12,10 +13,12 @@ import {
 
 export function BroadcastHomepage({
   data,
+  marquee,
 }: {
   data: HomepageData;
   cleanMode: boolean;
   onModeRequest: () => void;
+  marquee?: ReactNode;
 }) {
   const slate = weekGames(data.games, data.referenceDate);
   const slateWeek = slate[0]?.week;
@@ -43,7 +46,7 @@ export function BroadcastHomepage({
           <span className="apex-season-word"> SEASON</span>
         </div>
       </div>
-      {featured && away && home ? (
+      {marquee ?? (featured && away && home ? (
         <MarqueeGame
           game={featured}
           away={away}
@@ -64,7 +67,7 @@ export function BroadcastHomepage({
             </p>
           )}
         </section>
-      )}
+      ))}
       <WeekScoreboard
         games={slate}
         teams={data.teams}

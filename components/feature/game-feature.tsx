@@ -9,6 +9,7 @@ import {
   featurePrimaryAction,
 } from "@/lib/feature-editions";
 import type { FeatureEdition, Game, Team } from "@/lib/types";
+import { FeatureCoverActions, FeatureCoverFrame } from "./feature-cover";
 
 /**
  * Feature cover and editorial modules for a single fixture.
@@ -63,8 +64,12 @@ export function FeatureCover({
   const art = edition.art;
 
   return (
-    <section className="feature-cover">
-      <figure className="feature-cover__art">
+    <FeatureCoverFrame
+      caption={art.caption}
+      eyebrow={edition.eyebrow}
+      kickoff={edition.kickoffLine}
+      venue={edition.venueLine}
+      artwork={
         <picture>
           <source
             media="(min-width: 900px)"
@@ -108,19 +113,13 @@ export function FeatureCover({
             decoding="async"
           />
         </picture>
-        <span className="feature-cover__scrim" aria-hidden="true" />
-        <figcaption className="feature-cover__caption">{art.caption}</figcaption>
-      </figure>
-      <div className="feature-cover__inner">
-        <p className="eyebrow feature-cover__eyebrow">{edition.eyebrow}</p>
-        <p className="feature-cover__kickoff">{edition.kickoffLine}</p>
-        <p className="feature-cover__venue">{edition.venueLine}</p>
-        {children}
-        <p className="feature-cover__deck">{edition.deck}</p>
-        <p className="feature-cover__watch-note">{edition.watchNote}</p>
-        <FeatureFeedNote gameId={game.id} />
-      </div>
-    </section>
+      }
+    >
+      {children}
+      <p className="feature-cover__deck">{edition.deck}</p>
+      <p className="feature-cover__watch-note">{edition.watchNote}</p>
+      <FeatureFeedNote gameId={game.id} />
+    </FeatureCoverFrame>
   );
 }
 
@@ -133,14 +132,10 @@ export function FeatureCta({ edition, game }: { edition: FeatureEdition; game: G
   const primary = featurePrimaryAction(featurePhase(game.status));
 
   return (
-    <div className="feature-cta">
-      <a className="feature-cta__primary" href={primary.href}>
-        {primary.label}
-      </a>
-      <a className="feature-cta__secondary" href={edition.watchUrl}>
-        {edition.watchLabel}
-      </a>
-    </div>
+    <FeatureCoverActions
+      primary={primary}
+      secondary={{ href: edition.watchUrl, label: edition.watchLabel }}
+    />
   );
 }
 
