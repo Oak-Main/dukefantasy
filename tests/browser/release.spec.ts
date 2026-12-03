@@ -6,6 +6,16 @@ const snapshot = JSON.parse(
   readFileSync(new URL(`../../data/content-refresh/${manifest.snapshot}`, import.meta.url), "utf8"),
 );
 const editorial = JSON.parse(readFileSync(new URL("../../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
+const deployment = JSON.parse(readFileSync(new URL("../../wrangler.deploy.jsonc", import.meta.url), "utf8"));
+const homepageFixture = snapshot.schedule.find((game: { id: string }) => game.id === "401873095");
+const expectHomepageCover =
+  deployment.vars?.DUKEFANTASY_HOMEPAGE_FEATURE === "401873095" &&
+  homepageFixture?.awaySlug === "san-francisco-49ers" &&
+  homepageFixture.homeSlug === "new-york-giants" &&
+  homepageFixture.status === "scheduled" &&
+  Date.parse(homepageFixture.kickoffUtc) === Date.parse("2026-12-06T18:00:00Z") &&
+  homepageFixture.broadcast === "FOX" &&
+  homepageFixture.venue === "MetLife Stadium";
 
 // The edition week is the week the desk, byes and television slate are about;
 // the week in play is the first week whose games are not all final.
@@ -56,22 +66,35 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(entry?.dateModified).toBe(manifest.sourceAsOf);
   }
   if (path === "/") {
-    const marqueeTeams = await main.locator('.apex-marquee a[href^="/teams/"]').evaluateAll(rows => rows.map(row => row.getAttribute("href")?.split("/").pop()));
     const complete = snapshot.schedule.filter((game: { week: number }) => game.week === weekInPlay).every((game: { status: string }) => game.status === "final");
-    if (complete) await expect(main.getByRole("heading", { name: `Week ${weekInPlay} complete` })).toBeVisible();
-    else {
-      expect(marqueeTeams).toHaveLength(2);
-      expect(marqueeTeams.every(slug => slateTeams.includes(slug))).toBe(true);
+    if (expectHomepageCover) {
+      const cover = main.getByRole("region", { name: "San Francisco 49ers at New York Giants" });
+      await expect(cover).toBeVisible();
+      await expect(main.locator(".apex-marquee")).toHaveCount(0);
+      await expect(cover.getByRole("link", { name: "49ers–Giants matchup" })).toHaveAttribute("href", "/games/401873095");
+      await expect(cover.getByRole("link", { name: "TNF · Chiefs at Rams" })).toHaveAttribute("href", "/games/401873096");
+      await expect(cover.locator("time")).toContainText("10 a.m. PT / 1 p.m. ET");
+      await expect(page.locator('.apex-ticker-game[href="/games/401873096"]')).toBeAttached();
+    } else {
+      await expect(main.locator(".feature-cover--homepage")).toHaveCount(0);
+      if (complete) await expect(main.getByRole("heading", { name: `Week ${weekInPlay} complete` })).toBeVisible();
+      else {
+        const marqueeTeams = await main.locator('.apex-marquee a[href^="/teams/"]').evaluateAll(rows => rows.map(row => row.getAttribute("href")?.split("/").pop()));
+        expect(marqueeTeams).toHaveLength(2);
+        expect(marqueeTeams.every(slug => slateTeams.includes(slug))).toBe(true);
+      }
     }
     expect(text).not.toMatch(/Week 7 complete/);
     await expect(main.getByRole("heading", { name: `Week ${editionWeek} Fantasy Desk` })).toBeVisible();
     expect(text).toMatch(/Current decision boards are not published/);
     if (!complete) {
-      const fullNameFits = () => page.locator("#marquee-title").evaluate(heading => {
-        const range = document.createRange(); range.selectNodeContents(heading);
+      const headline = main.locator(expectHomepageCover ? ".feature-cover--homepage .team-hero strong" : "#marquee-title");
+      const fullNameFits = () => headline.evaluateAll(headings => headings.length > 0 && headings.every(heading => {
+        const range = document.createRange();
+        range.selectNodeContents(heading);
         const box = heading.getBoundingClientRect();
         return [...range.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1);
-      });
+      }));
       expect(await fullNameFits(), "Full marquee team names fit without clipped glyphs").toBe(true);
       const viewport = page.viewportSize();
       if (viewport && viewport.width === 390) {
