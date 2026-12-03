@@ -9,7 +9,7 @@ import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 // built Worker in workerd rather than stubbing that production runtime API.
 const modulesRoot = fileURLToPath(new URL("../dist/server", import.meta.url));
 const files = readdirSync(modulesRoot, { recursive: true }).filter(path => path.endsWith(".js"));
-const runtime = new Miniflare(convertV4MiniflareOptions({
+const runtimeOptions = {
   modulesRoot,
   modules: ["index.js", ...files.filter(path => path !== "index.js")].map(path => ({ type: "ESModule", path: join(modulesRoot, path) })),
   compatibilityDate: "2026-09-01",
@@ -19,7 +19,8 @@ const runtime = new Miniflare(convertV4MiniflareOptions({
     return new Response("Deterministic upstream-unavailable fixture", { status: 503 });
   },
   serviceBindings: { ASSETS: async () => new Response("Not found", { status: 404 }) },
-}));
+};
+const runtime = new Miniflare(convertV4MiniflareOptions(runtimeOptions));
 after(() => runtime.dispose());
 const worker = { fetch: request => runtime.dispatchFetch(request.url, new Request(request, { redirect: "manual" })) };
 
@@ -87,7 +88,51 @@ test("server-renders the finished home utility", async () => {
   assert.match(html, /Current decision boards are not published/);
   assert.doesNotMatch(html, /Researched null|transactions in the October 14–20 window/);
   assert.match(html, /Clean Mode/);
+  assert.doesNotMatch(html, /feature-cover--homepage/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
+});
+
+test("the Worker can replace just the marquee with the 49ers–Giants cover", async () => {
+  const preview = new Miniflare(convertV4MiniflareOptions({
+    ...runtimeOptions,
+    bindings: { DUKEFANTASY_HOMEPAGE_FEATURE: "401873095" },
+  }));
+  try {
+    const response = await preview.dispatchFetch("http://localhost/");
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("cache-control") ?? "", /\bno-store\b/);
+    const html = await response.text();
+    const cover = html.match(/<section class="feature-cover feature-cover--homepage"[\s\S]*?<\/section>/)?.[0];
+    const fixture = currentSnapshot().schedule.find((game) => game.id === "401873095");
+    if (
+      fixture?.awaySlug !== "san-francisco-49ers" ||
+      fixture.homeSlug !== "new-york-giants" ||
+      fixture.status !== "scheduled" ||
+      Date.parse(fixture.kickoffUtc ?? "") !== Date.parse("2026-12-06T18:00:00Z") ||
+      fixture.broadcast !== "FOX" ||
+      fixture.venue !== "MetLife Stadium"
+    ) {
+      assert.equal(cover, undefined, "a changed fixture leaves the normal homepage in place");
+      return;
+    }
+    assert.ok(cover, "the cover is present in the initial HTML");
+    assert.match(cover, /San Francisco 49ers at New York Giants/);
+    assert.match(cover, /10 a\.m\. PT \/ 1 p\.m\. ET/);
+    assert.match(cover, /MetLife Stadium[^<]*FOX/);
+    assert.match(cover, /class="feature-cta__primary" href="\/games\/401873095"/);
+    assert.match(cover, /class="feature-cta__secondary" href="\/games\/401873096"/);
+    assert.doesNotMatch(html, /class="apex-marquee apex-enter"/);
+    assert.match(html, /class="apex-ticker-game" href="\/games\/401873096"/);
+    assert.match(html, /<link rel="canonical" href="https:\/\/dukefantasy\.com"\/>/);
+
+    const tnfResponse = await preview.dispatchFetch("http://localhost/games/401873096");
+    const tnfHtml = await tnfResponse.text();
+    assert.match(tnfHtml, /<section class="feature-cover">/);
+    assert.match(tnfHtml, /\/images\/chiefs-rams-hero-portrait-800\.avif/);
+    assert.doesNotMatch(tnfHtml, /feature-cover--homepage/);
+  } finally {
+    await preview.dispose();
+  }
 });
 
 test("a Monday final and updated team records render from the verified snapshot", async () => {

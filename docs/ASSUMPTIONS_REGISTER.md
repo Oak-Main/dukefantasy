@@ -197,3 +197,7 @@ The availability evidence and the analysis figures on `/games/401873096` were re
 Three figures are carried from the owner's verified starting point rather than re-read in this session: Corum's 32 carries against Green Bay; Los Angeles's fifth straight win and the NFC's seventh seed position entering Week 13; and the Prime Video coverage start of 4:00 p.m. PT / 7:00 p.m. ET with its direct link. Everything else on the page was checked against a source opened during the session, including the stat strip, which matches the capsules' through-Week-12 figures.
 
 Three assumptions remain open. Game-day inactives had not been published at the check, so the page says so and lists none; if a release lands after the list is published, the evidence entry must be updated in the same change that adds the names. The AFC West framing is the brief's rather than a tiebreak claim: the NFL game center lists Denver above Kansas City at 8–3 (0.727), so the deck says Kansas City is "chasing the AFC West lead". Kickoff is the headline time; the Prime Video coverage start appears only as a note under the watch action.
+
+## December 3, 2026 · 49ers at Giants homepage art and dateline
+
+The cover uses the owner's existing WebP encoding of the homepage's neutral stadium illustration and the team marks already served by Duke Fantasy. The NFL's [Week 13 schedule](https://www.nfl.com/schedules/2026/by-week/week-13) lists 49ers at Giants for December 6 at 1 p.m. ET on FOX. The reviewed Duke Fantasy game record has the corresponding kickoff instant and MetLife Stadium.

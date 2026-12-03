@@ -1319,7 +1319,15 @@ function NotFoundPage() {
   return <EmptyState title="That route is not in the field." copy="The URL may be old, incomplete, or intentionally unavailable." href="/scores" action="Return to scores" />;
 }
 
-export function HubApp({ path = "/", requestedWeek }: { path?: string; requestedWeek?: string | string[] }) {
+export function HubApp({
+  path = "/",
+  requestedWeek,
+  homepageLead,
+}: {
+  path?: string;
+  requestedWeek?: string | string[];
+  homepageLead?: React.ReactNode;
+}) {
   const [mode, setMode] = useState<Mode>("clean");
   const [modeDialogOpen, setModeDialogOpen] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -1368,7 +1376,7 @@ export function HubApp({ path = "/", requestedWeek }: { path?: string; requested
   let content: React.ReactNode;
   const common = { mode, favorites, onFavorite: toggleFavorite };
 
-  if (!root) content = <BroadcastHomepage data={homepageData} cleanMode={mode === "clean"} onModeRequest={() => setModeDialogOpen(true)} />;
+  if (!root) content = <BroadcastHomepage data={homepageData} cleanMode={mode === "clean"} onModeRequest={() => setModeDialogOpen(true)} marquee={homepageLead} />;
   else if (root === "scores") content = <ScoresPage key={String(requestedWeek)} {...common} requestedWeek={requestedWeek} />;
   else if (root === "schedule") content = <SchedulePage {...common} />;
   else if (root === "games" && parts[1]) content = <GamePage gameId={parts[1]} {...common} />;

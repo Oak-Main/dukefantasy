@@ -196,3 +196,7 @@ The [Dec. 1 review](../data/content-refresh/2026-12-01/review.json) records all 
 The requirement is an in-place upgrade of `/games/401873096` that keeps the URL, the score and status pipeline, navigation and Clean Mode, and adds an editorial cover, a responsive hero, a sharing image and state-aware metadata.
 
 Acceptance evidence. `tests/feature-edition.test.ts` covers the three public game states, the pre-kickoff action for a game that is not on, pregame dating of the fantasy copy, the clock-independence of the feed note, single-fixture scope, and the absence of projections, odds, ownership and implied probabilities. `tests/rendered-html.test.mjs`, `tests/seo.test.mjs`, `tests/links.test.mjs` and `tests/a11y.test.mjs` run unchanged against the route. Preview captures at 390×844, 1440×900, 320×640, 360×640 and 414×736 record the primary action above the fold in every state, the selected art source per viewport, and zero measured contrast failures against WCAG thresholds. Production acceptance is separate: the merged commit, the Worker deployment and the live route must be read from GitHub Actions, `/api/health` and the public HTML. A passing build, PR merge or preview does not satisfy this requirement.
+
+## December 3, 2026 · Homepage feature cover
+
+The Worker flag selects one server-rendered cover in the marquee slot. Acceptance checks the flag on and off, both matchup links, the original marquee on fallback, and signed-out renders at 390×844 and 1440×900. The canonical URL, ticker, navigation and Clean Mode are covered in both states.

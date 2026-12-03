@@ -316,3 +316,7 @@ Three decisions shape the implementation. The editorial module lives in `lib/fea
 Two deviations from the brief are recorded rather than silently fixed. The portrait hero is an art-directed re-composition, not a mechanical crop of the 16:9 master: a straight crop loses the royal-blue side, so the mobile crop was generated separately at 4:5 (3648×4576) and the phone cover bounds the art to a 4:5 band, with the rest of the cover falling back to `--ink`. Separately, two Next Gen-style metrics were removed from the Kansas City matchup note before release — yards before contact and a play-action success rate — because they could not be re-verified at publish time and `AGENTS.md` prohibits proprietary metrics; the note now explains the protection and workload question with the sourced, non-proprietary facts from the Chiefs' own game preview.
 
 The v0 polish pass was not used: the fold, the mobile crop, the headline break and measured contrast were all fixed with CSS in this change.
+
+## December 3, 2026 · 49ers at Giants homepage cover
+
+The owner requested manual restoration when the postgame data is ready. The Worker flag selects the feature cover in the existing marquee slot. The homepage renders per request and falls back to the regular marquee when the flag is absent or the scheduled fixture no longer matches the verified dateline. See [deployment instructions](DEPLOYMENT.md) for restoration.
