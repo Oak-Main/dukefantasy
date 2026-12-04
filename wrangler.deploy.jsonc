@@ -22,7 +22,6 @@
     }
   ],
   "vars": {
-    "DUKEFANTASY_HOMEPAGE_FEATURE": "401873095",
     "DEMO_MODE": "false",
     "DISABLE_LIVE_PROVIDERS": "false",
     "DISABLE_OFFICIAL_POLLS": "false",
