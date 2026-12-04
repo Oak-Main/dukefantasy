@@ -200,3 +200,7 @@ Acceptance evidence. `tests/feature-edition.test.ts` covers the three public gam
 ## December 3, 2026 · Homepage feature cover
 
 The Worker flag selects one server-rendered cover in the marquee slot. Acceptance checks the flag on and off, both matchup links, the original marquee on fallback, and signed-out renders at 390×844 and 1440×900. The canonical URL, ticker, navigation and Clean Mode are covered in both states.
+
+## December 4, 2026 Chiefs–Rams final
+
+The Dec. 4 Chiefs–Rams readback uses the same 17–10 result in the server heading, share metadata, SportsEvent and visible scoreboard. The browser check uses Carolina at Tampa Bay as a separate final.

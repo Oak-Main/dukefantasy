@@ -116,9 +116,11 @@ export function FeatureCover({
       }
     >
       {children}
-      <p className="feature-cover__deck">{edition.deck}</p>
-      <p className="feature-cover__watch-note">{edition.watchNote}</p>
-      <FeatureFeedNote gameId={game.id} />
+      {game.status !== "final" && <>
+        <p className="feature-cover__deck">{edition.deck}</p>
+        <p className="feature-cover__watch-note">{edition.watchNote}</p>
+        <FeatureFeedNote gameId={game.id} />
+      </>}
     </FeatureCoverFrame>
   );
 }
@@ -130,11 +132,14 @@ export function FeatureCover({
  */
 export function FeatureCta({ edition, game }: { edition: FeatureEdition; game: Game }) {
   const primary = featurePrimaryAction(featurePhase(game.status));
+  const secondary = game.status === "final" && game.provenance.sourceUrl
+    ? { href: game.provenance.sourceUrl, label: "Official game center" }
+    : { href: edition.watchUrl, label: edition.watchLabel };
 
   return (
     <FeatureCoverActions
       primary={primary}
-      secondary={{ href: edition.watchUrl, label: edition.watchLabel }}
+      secondary={secondary}
     />
   );
 }
@@ -265,9 +270,21 @@ export function FeatureResult({
   home: Team;
 }) {
   if (game.status !== "final") return null;
+  const event = {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: `Final score: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}`,
+    sport: "American football",
+    startDate: game.kickoffUtc,
+    location: { "@type": "Place", name: game.venue },
+    awayTeam: { "@type": "SportsTeam", name: away.name },
+    homeTeam: { "@type": "SportsTeam", name: home.name },
+    sameAs: game.provenance.sourceUrl,
+  };
   return (
     <section className="feature-result" id="game-result" aria-label="Final result">
       <span className="eyebrow">Final</span>
+      <script type="application/ld+json">{JSON.stringify(event).replaceAll("<", "\\u003c")}</script>
       <p className="feature-result__score">
         <span>{away.name}</span>
         <b>{game.awayScore ?? "–"}</b>
