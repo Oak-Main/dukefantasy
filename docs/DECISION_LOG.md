@@ -320,3 +320,7 @@ The v0 polish pass was not used: the fold, the mobile crop, the headline break a
 ## December 3, 2026 · 49ers at Giants homepage cover
 
 The owner requested manual restoration when the postgame data is ready. The Worker flag selects the feature cover in the existing marquee slot. The homepage renders per request and falls back to the regular marquee when the flag is absent or the scheduled fixture no longer matches the verified dateline. See [deployment instructions](DEPLOYMENT.md) for restoration.
+
+## December 4, 2026 Chiefs–Rams final
+
+The Dec. 4 edition changes game 401873096 and the two resulting team records. The feature removes its pregame and lineup modules once final. A corroborated published final takes precedence over the transient scoreboard on this feature. Seventeen previously pinned ESPN week responses retain their original retrieval times.

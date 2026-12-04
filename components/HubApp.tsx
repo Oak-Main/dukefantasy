@@ -594,11 +594,13 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   const { patches } = useLiveScoreboard();
   // Status, detail and score follow the live feed (same ESPN event id); the
   // rest of the page stays dataset-backed.
-  const game = applyLivePatch(bakedGame, patches.get(bakedGame.id));
+  const feature = getFeatureEdition(bakedGame.id);
+  const reviewedFinal = feature && bakedGame.status === "final" && bakedGame.provenance.verificationStatus === "corroborated";
+  const game = reviewedFinal ? bakedGame : applyLivePatch(bakedGame, patches.get(bakedGame.id));
   const away = teamFor(game.awayTeamId);
   const home = teamFor(game.homeTeamId);
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
-  const feature = getFeatureEdition(bakedGame.id);
+  const previewFeature = game.status === "final" ? null : feature;
   const metrics = [
     ["Play value / drive", away.strength - 65, home.strength - 65],
     ["Successful play rate", 47, 51],
@@ -625,7 +627,9 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
       <div className="game-hero__matchup">
         <TeamHero team={away} score={game.awayScore} />
         <div className="game-hero__center">
-          <h1 className="sr-only">{away.name} at {home.name} {game.status === "final" ? "final score" : "game preview"}</h1>
+          <h1 className="sr-only">{feature && game.status === "final"
+            ? `Final score: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}`
+            : `${away.name} at ${home.name} ${game.status === "final" ? "final score" : "game preview"}`}</h1>
           <span>{game.kickoffLabel}</span>
           <strong>{game.broadcast ?? "Broadcast provider not configured"}</strong>
           <small>{game.venue} · {game.city}{game.country ? `, ${game.country}` : ""}{game.neutralSite ? ` · Neutral site; ${home.name} designated home` : ""}</small>
@@ -654,10 +658,10 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
       ) : (
         hero
       )}
-      {feature ? <FeatureStats edition={feature} /> : null}
+      {previewFeature ? <FeatureStats edition={previewFeature} /> : null}
       {feature ? <FeatureResult game={game} away={away} home={home} /> : null}
 
-      <section className="content-section" style={{ paddingBottom: 0 }}>
+      {(!feature || previewFeature) && <section className="content-section" style={{ paddingBottom: 0 }}>
         <GamedayPlannerCard
           game={{
             awayTeam: { name: away.name, abbreviation: away.abbreviation, color: away.color, logo: away.logo },
@@ -679,14 +683,14 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
           })()}
           ticketUrl={null}
         />
-      </section>
+      </section>}
 
       <section className="content-section game-layout">
         <div className="game-main">
-          {feature ? <FeatureNotes edition={feature} /> : null}
-          {feature ? <FeatureCalls edition={feature} game={game} /> : null}
-          {feature ? <FeatureDrives edition={feature} /> : null}
-          {feature ? <FeatureEvidence edition={feature} /> : null}
+          {previewFeature ? <FeatureNotes edition={previewFeature} /> : null}
+          {previewFeature ? <FeatureCalls edition={previewFeature} game={game} /> : null}
+          {previewFeature ? <FeatureDrives edition={previewFeature} /> : null}
+          {previewFeature ? <FeatureEvidence edition={previewFeature} /> : null}
           {!feature && modelEstimatesAvailable ? (
             <>
               <SectionHeading eyebrow="MODEL SNAPSHOT" title="Why the model leans this way" />

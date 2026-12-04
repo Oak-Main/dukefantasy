@@ -135,6 +135,20 @@ test("the Worker can replace just the marquee with the 49ers–Giants cover", as
   }
 });
 
+test("Chiefs–Rams publishes the final before a client reads the live feed", async () => {
+  const html = await (await fetchRoute("/games/401873096")).text();
+  const markup = html.replaceAll("<!-- -->", "");
+  const result = "Kansas City Chiefs 17, Los Angeles Rams 10";
+  assert.ok(markup.includes('<h1 class="sr-only">Final score: ' + result + "</h1>"));
+  assert.ok(markup.includes("<title>" + result + " | Final score"));
+  assert.match(markup, /class="status status--final">Final<\/span>/);
+  for (const field of ["og:title", "twitter:title"]) assert.ok(markup.includes(field + '" content="' + result + " | Final score"));
+  const structured = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+  const event = structured.find(row => row["@type"] === "SportsEvent");
+  assert.equal(event?.name, "Final score: " + result);
+  assert.doesNotMatch(markup, />\s*(?:Set your lineup|Start\/sit calls for this game|Kansas City enters 8|Watch on Prime Video|Live feed not read yet)/);
+});
+
 test("a Monday final and updated team records render from the verified snapshot", async () => {
   const response = await fetchRoute("/games/401873009");
   assert.equal(response.status, 200);

@@ -201,3 +201,7 @@ Three assumptions remain open. Game-day inactives had not been published at the 
 ## December 3, 2026 · 49ers at Giants homepage art and dateline
 
 The cover uses the owner's existing WebP encoding of the homepage's neutral stadium illustration and the team marks already served by Duke Fantasy. The NFL's [Week 13 schedule](https://www.nfl.com/schedules/2026/by-week/week-13) lists 49ers at Giants for December 6 at 1 p.m. ET on FOX. The reviewed Duke Fantasy game record has the corresponding kickoff instant and MetLife Stadium.
+
+## December 4, 2026 Chiefs–Rams final
+
+On Dec. 4 the NFL Week 13 page still carried a scheduled flag for Chiefs–Rams. Its score-bearing final link, the four-quarter NFL game center and ESPN's completed event agreed on Kansas City 17, Los Angeles 10. The dated review records each retrieval.

@@ -27,6 +27,17 @@ const slateTeams = snapshot.schedule
   .filter((game: { week: number }) => game.week === weekInPlay)
   .flatMap((game: { awaySlug: string; homeSlug: string }) => [game.awaySlug, game.homeSlug]);
 
+test("the settled Chiefs–Rams feature keeps the reviewed result and a separate final", async ({ page }) => {
+  await page.goto("/games/401873096");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Final score: Kansas City Chiefs 17, Los Angeles Rams 10");
+  await expect(page.locator(".game-hero .status")).toHaveText("Final");
+  await expect(page.getByRole("link", { name: "Set your lineup" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Official game center" })).toHaveAttribute("href", "https://www.nfl.com/games/chiefs-at-rams-2026-reg-13");
+  await page.goto("/games/401873094");
+  await expect(page).toHaveTitle(/Carolina Panthers 38, Tampa Bay Buccaneers 20.*Final score/);
+  await expect(page.locator(".game-hero .status")).toHaveText("Final");
+});
+
 const routes = ["/", "/scores", "/schedule", "/watch", "/injuries", "/fantasy-desk", "/stats", "/data-sources"];
 for (const path of routes) test(`Week ${editionWeek} identity, content, accessibility and visual capture: ${path}`, async ({ page }, info) => {
   await page.goto(path);
