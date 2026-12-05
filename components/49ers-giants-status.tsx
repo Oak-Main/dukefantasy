@@ -23,13 +23,17 @@ const reports = [
 export const fortyNinersGiantsGameId = "401873095";
 export const fortyNinersGiantsReportDate = "2026-12-04";
 
-export function FortyNinersGiantsStatus({ onInjuryBoard = false, teamFilter = "" }: { onInjuryBoard?: boolean; teamFilter?: string }) {
+export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = false, teamFilter = "" }: {
+  archived?: boolean;
+  onInjuryBoard?: boolean;
+  teamFilter?: string;
+}) {
   const teamReports = teamFilter ? reports.filter(({ teamSlug }) => teamSlug === teamFilter) : reports;
   if (!teamReports.length) return null;
 
   return (
     <section className="apex-container db-section" id="sf-nyg-status" aria-labelledby="sf-nyg-status-title">
-      <h2 id="sf-nyg-status-title">Week 13 injury report: 49ers at Giants</h2>
+      <h2 id="sf-nyg-status-title">{archived ? "Archived Friday injury report: 49ers at Giants" : "Week 13 injury report: 49ers at Giants"}</h2>
       <p>
         This report records selected game designations from the <time dateTime={fortyNinersGiantsReportDate}>Dec. 4, 2026</time> team reports.
         Teams publish game-day inactive lists separately.
