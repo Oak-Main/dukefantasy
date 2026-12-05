@@ -31,8 +31,8 @@ export function FortyNinersGiantsStatus({ onInjuryBoard = false, teamFilter = ""
     <section className="apex-container db-section" id="sf-nyg-status" aria-labelledby="sf-nyg-status-title">
       <h2 id="sf-nyg-status-title">Week 13 injury report: 49ers at Giants</h2>
       <p>
-        Selected game designations from the <time dateTime={fortyNinersGiantsReportDate}>Dec. 4, 2026</time> team reports.
-        Scheduled kickoff: Dec. 6 at 10 a.m. PT on FOX. Teams usually publish official game-day inactive lists about 90 minutes before kickoff.
+        This report records selected game designations from the <time dateTime={fortyNinersGiantsReportDate}>Dec. 4, 2026</time> team reports.
+        Teams publish game-day inactive lists separately.
       </p>
       <div className="research-card-grid">
         {teamReports.map(({ team, source, players }) => (
