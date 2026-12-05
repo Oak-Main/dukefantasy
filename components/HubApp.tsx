@@ -659,7 +659,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
       ) : (
         hero
       )}
-      {gameId === fortyNinersGiantsGameId ? <FortyNinersGiantsStatus archived={game.status !== "scheduled"} /> : null}
+      {gameId === fortyNinersGiantsGameId ? <FortyNinersGiantsStatus archived={game.status === "live" || game.status === "final"} /> : null}
       {previewFeature ? <FeatureStats edition={previewFeature} /> : null}
       {feature ? <FeatureResult game={game} away={away} home={home} /> : null}
 
