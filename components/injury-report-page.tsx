@@ -6,6 +6,7 @@ import type { BroadcastTeam } from "@/lib/homepage";
 import { inactiveReports, practiceReports, reserveStatuses } from "@/lib/content-refresh";
 import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
+import { FortyNinersGiantsStatus } from "./49ers-giants-status";
 import {
   INJURY_CADENCE,
   INJURY_METHOD,
@@ -185,6 +186,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
           </a>
         }
       />
+      <FortyNinersGiantsStatus onInjuryBoard />
       <DataBoardSummary
         label="Injury desk summary"
         caption={`${INJURY_METHOD.schedule} Full review as of ${injuryResearch.asOf ?? espnInjuriesAsOf ?? "not published"}. Latest dated observation ${latestObservationDate ?? "not published"}; individual records retain their own source dates.`}

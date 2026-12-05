@@ -27,6 +27,18 @@ const slateTeams = snapshot.schedule
   .filter((game: { week: number }) => game.week === weekInPlay)
   .flatMap((game: { awaySlug: string; homeSlug: string }) => [game.awaySlug, game.homeSlug]);
 
+test("Week 13 game designations remain visible across the game and injury board", async ({ page }) => {
+  await page.goto("/games/401873095");
+  const report = page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants" });
+  await expect(report.getByText("Brock Purdy — Questionable")).toBeVisible();
+  await expect(report.getByText(/Did not travel with the team Friday/)).toBeVisible();
+  await report.getByRole("link", { name: "See the injury board" }).click();
+  await expect(page).toHaveURL(/\/injuries#sf-nyg-status$/);
+  await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
+  await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
+});
+
 test("the settled Chiefs–Rams feature keeps the reviewed result and a separate final", async ({ page }) => {
   await page.goto("/games/401873096");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Final score: Kansas City Chiefs 17, Los Angeles Rams 10");

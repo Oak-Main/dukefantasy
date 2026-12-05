@@ -52,6 +52,7 @@ import { WatchPage } from "./broadcast/watch-page";
 import { CoachingLedger } from "./coaching-ledger";
 import { DfsHubPage } from "./dfs-hub";
 import { InjuryReportPage } from "./injury-report-page";
+import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants-status";
 import { FantasyDeskPage } from "./fantasy-desk-page";
 import { XAndYsPage } from "./x-and-ys";
 import { TeamHub } from "./team-hub/team-hub";
@@ -658,6 +659,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
       ) : (
         hero
       )}
+      {gameId === fortyNinersGiantsGameId && game.status === "scheduled" ? <FortyNinersGiantsStatus /> : null}
       {previewFeature ? <FeatureStats edition={previewFeature} /> : null}
       {feature ? <FeatureResult game={game} away={away} home={home} /> : null}
 
