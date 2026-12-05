@@ -37,6 +37,15 @@ test("Week 13 game designations remain visible across the game and injury board"
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
+  await expect(page.getByText(/Latest dated observation 2026-12-04/)).toBeVisible();
+  const filter = page.getByLabel("Filter by team", { exact: true });
+  await expect(async () => {
+    await filter.selectOption("new-york-giants");
+    await expect(report.getByText("Brock Purdy — Questionable")).toHaveCount(0);
+  }).toPass();
+  await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
+  await filter.selectOption("green-bay-packers");
+  await expect(report).toHaveCount(0);
 });
 
 test("the settled Chiefs–Rams feature keeps the reviewed result and a separate final", async ({ page }) => {

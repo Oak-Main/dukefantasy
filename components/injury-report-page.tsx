@@ -6,7 +6,7 @@ import type { BroadcastTeam } from "@/lib/homepage";
 import { inactiveReports, practiceReports, reserveStatuses } from "@/lib/content-refresh";
 import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
-import { FortyNinersGiantsStatus } from "./49ers-giants-status";
+import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-giants-status";
 import {
   INJURY_CADENCE,
   INJURY_METHOD,
@@ -169,7 +169,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
     );
   }, [baseWatch, teamFilter]);
 
-  const latestObservationDate = [...practiceReports.map((row) => row.date), ...injuryResearch.watch.map((row) => row.designationDate).filter((date): date is string => Boolean(date)), ...reserveStatuses.map((row) => row.asOf).filter((date): date is string => Boolean(date))].sort().at(-1) ?? null;
+  const latestObservationDate = [fortyNinersGiantsReportDate, ...practiceReports.map((row) => row.date), ...injuryResearch.watch.map((row) => row.designationDate).filter((date): date is string => Boolean(date)), ...reserveStatuses.map((row) => row.asOf).filter((date): date is string => Boolean(date))].sort().at(-1) ?? null;
   const next = nextInjurySlot();
   const researchLive = injuryResearch.watch.length > 0 || injuryResearch.ledger.length > 0;
 
@@ -186,7 +186,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
           </a>
         }
       />
-      <FortyNinersGiantsStatus onInjuryBoard />
+      <FortyNinersGiantsStatus onInjuryBoard teamFilter={teamFilter} />
       <DataBoardSummary
         label="Injury desk summary"
         caption={`${INJURY_METHOD.schedule} Full review as of ${injuryResearch.asOf ?? espnInjuriesAsOf ?? "not published"}. Latest dated observation ${latestObservationDate ?? "not published"}; individual records retain their own source dates.`}
