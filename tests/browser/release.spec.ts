@@ -27,6 +27,48 @@ const slateTeams = snapshot.schedule
   .filter((game: { week: number }) => game.week === weekInPlay)
   .flatMap((game: { awaySlug: string; homeSlug: string }) => [game.awaySlug, game.homeSlug]);
 
+test("Week 13 game designations remain visible across the game and injury board", async ({ page }) => {
+  await page.goto("/games/401873095");
+  const report = page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants" });
+  await expect(report.getByText("Brock Purdy — Questionable")).toBeVisible();
+  await expect(report.getByText(/Did not travel with the team Friday/)).toBeVisible();
+  await report.getByRole("link", { name: "See the injury board" }).click();
+  await expect(page).toHaveURL(/\/injuries#sf-nyg-status$/);
+  await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
+  await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
+  await expect(page.getByText(/Latest dated observation 2026-12-04/)).toBeVisible();
+  const filter = page.getByLabel("Filter by team", { exact: true });
+  await expect(async () => {
+    await filter.selectOption("new-york-giants");
+    await expect(report.getByText("Brock Purdy — Questionable")).toHaveCount(0);
+  }).toPass();
+  await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
+  await filter.selectOption("green-bay-packers");
+  await expect(report).toHaveCount(0);
+});
+
+test("a final score labels the Friday 49ers–Giants report as archived", async ({ page }) => {
+  await page.route("**/api/nfl-scoreboard", (route) => route.fulfill({
+    json: { events: [{
+      id: "401873095",
+      utc: "2026-12-06T18:00:00Z",
+      away: "San Francisco",
+      home: "New York Giants",
+      awayScore: 24,
+      homeScore: 17,
+      state: "final",
+      statusLabel: "Final",
+      venue: "MetLife Stadium",
+    }] },
+  }));
+  await page.goto("/games/401873095");
+  await expect(page.locator(".game-hero .status")).toHaveText("Final");
+  const historicalReport = page.getByRole("region", { name: "Archived Friday injury report: 49ers at Giants" });
+  await expect(historicalReport.getByText("Dec. 4, 2026")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants", exact: true })).toHaveCount(0);
+});
+
 test("the settled Chiefs–Rams feature keeps the reviewed result and a separate final", async ({ page }) => {
   await page.goto("/games/401873096");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Final score: Kansas City Chiefs 17, Los Angeles Rams 10");

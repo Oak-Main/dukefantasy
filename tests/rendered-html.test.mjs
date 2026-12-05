@@ -135,6 +135,22 @@ test("the Worker can replace just the marquee with the 49ers–Giants cover", as
   }
 });
 
+test("the same dated 49ers–Giants designations render on both public routes", async () => {
+  for (const route of ["/games/401873095", "/injuries"]) {
+    const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
+    const report = html.match(/<section[^>]+id="sf-nyg-status"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.match(report, /datetime="2026-12-04"/i);
+    for (const status of ["Brock Purdy — Questionable", "Deebo Samuel Sr. — Out", "Cam Skattebo — Out", "Malik Nabers — Questionable", "Abdul Carter — Questionable"]) {
+      assert.ok(report.includes(status), `${route} includes ${status}`);
+    }
+    assert.match(report, /Did not travel with the team Friday/);
+    assert.ok(report.includes('href="https://www.49ers.com/news/brock-purdy-set-to-return-deebo-samuel-sr-out-vs-giants-practice-report-sfvsnyg"'));
+    assert.ok(report.includes('href="https://www.giants.com/news/injury-report-statuses-new-york-giants-san-francisco-49ers-week-13-metlife-stadium-nfl"'));
+  }
+  const control = await (await fetchRoute("/games/401873096")).text();
+  assert.doesNotMatch(control, /id="sf-nyg-status"/);
+});
+
 test("Chiefs–Rams publishes the final before a client reads the live feed", async () => {
   const html = await (await fetchRoute("/games/401873096")).text();
   const markup = html.replaceAll("<!-- -->", "");
