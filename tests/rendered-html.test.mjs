@@ -95,7 +95,12 @@ test("server-renders the finished home utility", async () => {
 test("the Worker can replace just the marquee with the 49ers–Giants cover", async () => {
   const preview = new Miniflare(convertV4MiniflareOptions({
     ...runtimeOptions,
-    bindings: { DUKEFANTASY_HOMEPAGE_FEATURE: "401873095" },
+    bindings: {
+      DUKEFANTASY_HOMEPAGE_FEATURE: "401873095",
+      // The cover leaves at kickoff, so the clock is frozen before it to keep
+      // this branch exercised after 2026-12-06T18:00:00Z.
+      DUKEFANTASY_HOMEPAGE_FEATURE_NOW: "2026-12-06T17:00:00Z",
+    },
   }));
   try {
     const response = await preview.dispatchFetch("http://localhost/");
@@ -122,19 +127,48 @@ test("the Worker can replace just the marquee with the 49ers–Giants cover", as
     assert.match(cover, /class="feature-cta__primary" href="\/games\/401873095"/);
     assert.match(cover, /class="feature-cta__secondary" href="\/games\/401873096"/);
     // The marquee carries the published feature illustration, not the neutral
-    // stand-in it used before: one artwork and one caption on both routes.
-    assert.match(cover, /\/images\/49ers-giants-hero-1600\.avif/);
+    // stand-in it used before: one artwork and one caption on both routes. Above
+    // 741px the band serves the panoramic slice of the same illustration.
+    assert.match(cover, /\/images\/49ers-giants-hero-pano-1600\.avif/);
     assert.match(cover, /\/images\/49ers-giants-hero-portrait-800\.avif/);
     assert.doesNotMatch(cover, /saturday-lights/);
     assert.doesNotMatch(html, /class="apex-marquee apex-enter"/);
     assert.match(html, /class="apex-ticker-game" href="\/games\/401873096"/);
     assert.match(html, /<link rel="canonical" href="https:\/\/dukefantasy\.com"\/>/);
 
+    // The panoramic treatment is the homepage cover's alone: the game page keeps
+    // the 16:9 landscape set it has always served.
+    const gameResponse = await preview.dispatchFetch("http://localhost/games/401873095");
+    const gameHtml = await gameResponse.text();
+    assert.match(gameHtml, /\/images\/49ers-giants-hero-3200\.avif/);
+    assert.doesNotMatch(gameHtml, /49ers-giants-hero-pano/);
+
     const tnfResponse = await preview.dispatchFetch("http://localhost/games/401873096");
     const tnfHtml = await tnfResponse.text();
     assert.match(tnfHtml, /<section class="feature-cover">/);
     assert.match(tnfHtml, /\/images\/chiefs-rams-hero-portrait-800\.avif/);
     assert.doesNotMatch(tnfHtml, /feature-cover--homepage/);
+  } finally {
+    await preview.dispose();
+  }
+});
+
+test("the homepage cover leaves at kickoff and the regular marquee returns", async () => {
+  const preview = new Miniflare(convertV4MiniflareOptions({
+    ...runtimeOptions,
+    bindings: {
+      DUKEFANTASY_HOMEPAGE_FEATURE: "401873095",
+      DUKEFANTASY_HOMEPAGE_FEATURE_NOW: "2026-12-06T18:00:00Z",
+    },
+  }));
+  try {
+    const response = await preview.dispatchFetch("http://localhost/");
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    // The fixture gate alone could not do this: it reads the build-time
+    // snapshot, which still says "scheduled" after the game has kicked off.
+    assert.doesNotMatch(html, /feature-cover--homepage/);
+    assert.match(html, /apex-marquee/);
   } finally {
     await preview.dispose();
   }

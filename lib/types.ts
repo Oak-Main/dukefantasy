@@ -272,6 +272,15 @@ export interface FeatureArt {
   portraitWidths: number[];
   portraitWidth: number;
   portraitHeight: number;
+  /**
+   * A wider panoramic slice of the same illustration, for covers whose band is
+   * wide enough to pan across it. Absent means the edition ships no panoramic
+   * derivative and the 16:9 landscape set is used everywhere.
+   */
+  panoramaBase?: string;
+  panoramaWidths?: number[];
+  panoramaWidth?: number;
+  panoramaHeight?: number;
   alt: string;
   caption: string;
   shareImage: string;
