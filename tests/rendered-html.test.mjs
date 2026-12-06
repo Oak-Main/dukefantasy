@@ -145,6 +145,7 @@ test("the same dated 49ers–Giants designations render on both public routes", 
       assert.ok(report.includes(status), `${route} includes ${status}`);
     }
     assert.doesNotMatch(report, /Brock Purdy — Questionable/);
+    assert.match(report, /Friday status \(<time datetime="2026-12-04">Dec\. 4, 2026<\/time>\): Questionable\. Did not travel with the team Friday/i);
     assert.ok(report.includes('href="https://www.nfl.com/news/brock-purdy-rejoins-49ers-removed-from-injury-report-again-ahead-of-sunday-s-game-vs-giants"'));
     assert.ok(report.includes('href="https://www.49ers.com/news/brock-purdy-set-to-return-deebo-samuel-sr-out-vs-giants-practice-report-sfvsnyg"'));
     assert.ok(report.includes('href="https://www.giants.com/news/injury-report-statuses-new-york-giants-san-francisco-49ers-week-13-metlife-stadium-nfl"'));

@@ -33,6 +33,7 @@ test("Week 13 game designations remain visible across the game and injury board"
   await expect(report.getByText("Brock Purdy — Removed from injury report")).toBeVisible();
   await expect(report.getByText("Dec. 5, 2026")).toBeVisible();
   await expect(report.getByRole("link", { name: "NFL Saturday update" })).toBeVisible();
+  await expect(report.getByText(/Friday status .*Questionable\. Did not travel/)).toBeVisible();
   await report.getByRole("link", { name: "See the injury board" }).click();
   await expect(page).toHaveURL(/\/injuries#sf-nyg-status$/);
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
@@ -66,7 +67,7 @@ test("a final score labels the pregame 49ers–Giants report as archived", async
   await page.goto("/games/401873095");
   await expect(page.locator(".game-hero .status")).toHaveText("Final");
   const historicalReport = page.getByRole("region", { name: "Archived pregame injury report: 49ers at Giants" });
-  await expect(historicalReport.getByText("Dec. 4, 2026")).toBeVisible();
+  await expect(historicalReport.getByText(/Friday status .*Questionable/)).toBeVisible();
   await expect(historicalReport.getByText("Dec. 5, 2026")).toBeVisible();
   await expect(page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants", exact: true })).toHaveCount(0);
 });
