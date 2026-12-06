@@ -121,6 +121,11 @@ test("the Worker can replace just the marquee with the 49ers–Giants cover", as
     assert.match(cover, /MetLife Stadium[^<]*FOX/);
     assert.match(cover, /class="feature-cta__primary" href="\/games\/401873095"/);
     assert.match(cover, /class="feature-cta__secondary" href="\/games\/401873096"/);
+    // The marquee carries the published feature illustration, not the neutral
+    // stand-in it used before: one artwork and one caption on both routes.
+    assert.match(cover, /\/images\/49ers-giants-hero-1600\.avif/);
+    assert.match(cover, /\/images\/49ers-giants-hero-portrait-800\.avif/);
+    assert.doesNotMatch(cover, /saturday-lights/);
     assert.doesNotMatch(html, /class="apex-marquee apex-enter"/);
     assert.match(html, /class="apex-ticker-game" href="\/games\/401873096"/);
     assert.match(html, /<link rel="canonical" href="https:\/\/dukefantasy\.com"\/>/);

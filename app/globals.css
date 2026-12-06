@@ -5271,6 +5271,12 @@ body {
     display: none;
   }
 
+  /* The homepage cover is a compact marquee rather than the tall game cover, so
+     the art fills it instead of taking the phone art band the game page uses. */
+  .feature-cover--homepage .feature-cover__art picture {
+    height: 100%;
+  }
+
   .feature-cover--homepage .game-hero__matchup {
     gap: 10px;
     grid-template-columns: 1fr;

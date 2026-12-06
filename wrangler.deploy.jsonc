@@ -39,7 +39,8 @@
     "KILL_SWITCH_DRILL_PASSED": "true",
     "ON_CALL_OWNER_ASSIGNED": "true",
     "LEGAL_LAUNCH_APPROVED": "true",
-    "PUBLIC_LAUNCH_APPROVED": "true"
+    "PUBLIC_LAUNCH_APPROVED": "true",
+    "DUKEFANTASY_HOMEPAGE_FEATURE": "401873095"
   },
   "observability": {
     "enabled": true
