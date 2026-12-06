@@ -5234,6 +5234,52 @@ body {
   background: linear-gradient(90deg, var(--ink), rgba(7, 12, 20, 0.45) 60%, rgba(7, 12, 20, 0.15));
 }
 
+/* Between 741px and the width where the cover reaches the art's 1024px cap, the
+   left-hand text sits over the artwork with only the horizontal scrim, and this
+   edition's daylight sky puts bright cloud behind the eyebrow: it measured
+   3.07:1 at 741×900 and 3.15:1 at 768×1024 against a 4.5 threshold. It carries
+   the same soft ink plate the venue and the team names already use, sized to
+   the text so it cannot darken the artwork, rather than a darker scrim, which
+   would flatten the colour sides the portrait was composed to show. */
+.feature-cover--homepage .feature-cover__eyebrow {
+  isolation: isolate;
+  position: relative;
+  width: fit-content;
+}
+
+.feature-cover--homepage .feature-cover__eyebrow::before {
+  background: rgba(7, 12, 20, 0.84);
+  border-radius: 10px;
+  content: "";
+  filter: blur(8px);
+  inset: -12px -14px;
+  position: absolute;
+  z-index: -1;
+}
+
+/* The kickoff line is small enough to need 4.5:1 only while the cover is
+   narrower than the art cap, and there it measured 4.66:1 at 768×1024 and
+   4.76:1 at 741×900 — passing, but too thin for the line a reader scans first.
+   It takes the same text-hugging plate in that band only; above it the line is
+   large text over the cover's own ink and the artwork stays untouched. */
+@media (min-width: 741px) and (max-width: 1100px) {
+  .feature-cover--homepage .feature-cover__kickoff {
+    isolation: isolate;
+    position: relative;
+    width: fit-content;
+  }
+
+  .feature-cover--homepage .feature-cover__kickoff::before {
+    background: rgba(7, 12, 20, 0.84);
+    border-radius: 10px;
+    content: "";
+    filter: blur(8px);
+    inset: -12px -14px;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
 .feature-cover--homepage .feature-cover__inner {
   padding-block: clamp(26px, 4vw, 52px);
 }
@@ -5269,6 +5315,12 @@ body {
 
   .feature-cover--homepage .feature-cover__art::after {
     display: none;
+  }
+
+  /* The homepage cover is a compact marquee rather than the tall game cover, so
+     the art fills it instead of taking the phone art band the game page uses. */
+  .feature-cover--homepage .feature-cover__art picture {
+    height: 100%;
   }
 
   .feature-cover--homepage .game-hero__matchup {
