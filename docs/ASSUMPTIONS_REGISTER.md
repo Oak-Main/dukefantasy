@@ -218,7 +218,7 @@ The illustration carries one soft deviation from the art brief. The chosen 16:9 
 
 ## December 6, 2026 · Panoramic homepage cover
 
-The panoramic slice is a crop of the same master, so it inherits the same art-brief deviation: the abstract white arcs on the far-right field are inside rows 400–2009 and remain visible in the homepage band above 741px. Trimming the slice to 4700px wide would remove them, at the cost of nearly all the field; that variant was measured and not shipped, and the owner has not asked for it.
+The panoramic slice is a crop of the same master, so it inherits the same art-brief deviation: the abstract white arcs on the far-right field are inside rows 400–2009 and remain visible in the homepage band above 741px. Trimming the slice to 4700px wide would remove them, at the cost of nearly all the field; that variant was measured and not shipped, and on Dec. 6, 2026 the owner was offered it and kept the full-width slice.
 
 The slice cuts the left light tower's lamp bank at its top edge. That is a composition cost of a 3.40:1 band at the cover's height, not a defect, and the right tower, the video board, the stands and a band of field are kept.
 
