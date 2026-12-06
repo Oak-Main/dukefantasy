@@ -140,10 +140,13 @@ test("the same dated 49ers–Giants designations render on both public routes", 
     const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
     const report = html.match(/<section[^>]+id="sf-nyg-status"[\s\S]*?<\/section>/)?.[0] ?? "";
     assert.match(report, /datetime="2026-12-04"/i);
-    for (const status of ["Brock Purdy — Questionable", "Deebo Samuel Sr. — Out", "Cam Skattebo — Out", "Malik Nabers — Questionable", "Abdul Carter — Questionable"]) {
+    assert.match(report, /datetime="2026-12-05"/i);
+    for (const status of ["Brock Purdy — Removed from injury report", "Deebo Samuel Sr. — Out", "Cam Skattebo — Out", "Malik Nabers — Questionable", "Abdul Carter — Questionable"]) {
       assert.ok(report.includes(status), `${route} includes ${status}`);
     }
-    assert.match(report, /Did not travel with the team Friday/);
+    assert.doesNotMatch(report, /Brock Purdy — Questionable/);
+    assert.match(report, /Friday status \(<time datetime="2026-12-04">Dec\. 4, 2026<\/time>\): Questionable\. Did not travel with the team Friday/i);
+    assert.ok(report.includes('href="https://www.nfl.com/news/brock-purdy-rejoins-49ers-removed-from-injury-report-again-ahead-of-sunday-s-game-vs-giants"'));
     assert.ok(report.includes('href="https://www.49ers.com/news/brock-purdy-set-to-return-deebo-samuel-sr-out-vs-giants-practice-report-sfvsnyg"'));
     assert.ok(report.includes('href="https://www.giants.com/news/injury-report-statuses-new-york-giants-san-francisco-49ers-week-13-metlife-stadium-nfl"'));
   }
@@ -300,7 +303,7 @@ test("injury tables server-render complete mobile labels and scoped column relat
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Injury desk · Week 8 archive/);
+  assert.match(html, /Injury desk · Week 13 and archives/);
   assert.match(html, /October 28, 2026 Week 8 Thursday watch/);
   assert.doesNotMatch(html, /Injury desk · Verified weekly/);
   const structures = [

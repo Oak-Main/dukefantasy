@@ -176,7 +176,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
   return (
     <div className="db-page inj-page">
       <DataBoardHero
-        eyebrow="Injury desk · Week 8 archive"
+        eyebrow="Injury desk · Week 13 and archives"
         title="The injury report, on the record."
         description="The October 28, 2026 Week 8 Thursday watch covered Carolina and Green Bay. The full long-term ledger was reviewed October 20. Each designation describes the player on its source date. Blank practice cells mean no verified report."
         action={
