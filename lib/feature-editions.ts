@@ -142,8 +142,149 @@ const chiefsAtRams: FeatureEdition = {
   },
 };
 
+const fortyNinersAtGiants: FeatureEdition = {
+  gameId: "401873095",
+  eyebrow: "Week 13 · Sunday on FOX",
+  kickoffLine: "Sun, Dec 6, 2026 · 10:00\u00a0a.m. PT / 1:00\u00a0p.m. ET",
+  venueLine: "MetLife Stadium · East Rutherford, NJ",
+  deck: "San Francisco enters 10–1 and leads the NFC West after beating Seattle 20–17. New York enters 7–3–1 and leads the NFC East after winning 34–30 at Indianapolis. Both clubs arrive as division leaders, and the availability picture settled late: Brock Purdy was removed from the injury report on Saturday and is set to start, while Cam Skattebo is out for New York.",
+  watchLabel: "Watch on FOX",
+  watchNote: "FOX carries the game at 1:00 p.m. ET; both teams' how-to-watch pages list NFL+ for phones and tablets.",
+  watchUrl: "https://www.fox.com/sports/football/nfl/watch-49ers-vs-giants-dec-06-2026",
+
+  statsLabel: "Through Week 12 · NFL Week 13 capsules",
+  stats: [
+    { value: "20.3", unit: "points allowed per game", team: "San Francisco", rank: "8th in the NFL", side: "away" },
+    { value: "22.2", unit: "points allowed per game", team: "New York", rank: "13th in the NFL", side: "home" },
+    { value: "83.9", unit: "rushing yards allowed per game", team: "San Francisco", rank: "2nd in the NFL", side: "away" },
+  ],
+
+  notesLabel: "Matchup notes",
+  notesTitle: "What each side is solving for",
+  notes: [
+    {
+      side: "away",
+      team: "San Francisco",
+      question: "How the passing game replaces Deebo Samuel Sr.",
+      body: "Samuel is out with a shoulder injury after 109 scrimmage yards against Seattle, and Mike Evans is questionable with an Achilles injury after a limited Friday. Brock Purdy was removed from the injury report on Saturday and is set to start. Guard Dominick Puni is questionable with a knee injury and did not participate in practice, so the interior protection is not settled either. That leaves Christian McCaffrey (47 catches, 470 yards, four touchdowns) and George Kittle (49 of 73 targets, 646 yards, eight touchdowns) carrying the receiving work against a Giants pass defense that allows 193.8 yards per game, fifth in the NFL. McCaffrey also brings 623 rushing yards and 11 rushing touchdowns on 140 carries.",
+    },
+    {
+      side: "home",
+      team: "New York",
+      question: "Who carries the backfield with Cam Skattebo out",
+      body: "Skattebo is out with a calf injury after 143 carries for 583 yards and four rushing touchdowns, and Tyrone Tracy Jr. is doubtful with a hamstring injury after being designated for return from injured reserve. Phil Mafah was elevated from the practice squad on Saturday. Malik Nabers is questionable with a heel injury after missing practice all week; he has 69 catches for 824 yards and three touchdowns. J.J. McCarthy starts at quarterback, 4–1 in that role, and New York leads the NFL with 32 plays of 20 or more yards since he took over.",
+    },
+  ],
+
+  callsLabel: "Fantasy calls",
+  callsScope: "12-team · one-QB · half-PPR redraft",
+  calls: [
+    {
+      player: "Christian McCaffrey",
+      team: "San Francisco",
+      position: "RB",
+      verdict: "Start",
+      note: "McCaffrey has 1,093 scrimmage yards and 15 touchdowns, with a scrimmage touchdown in 10 games this season, and he added 81 scrimmage yards and a touchdown catch against Seattle. New York allows 123.5 rushing yards per game, 22nd in the NFL, so the volume and the matchup both point the same way.",
+    },
+    {
+      player: "George Kittle",
+      team: "San Francisco",
+      position: "TE",
+      verdict: "Start",
+      note: "Kittle leads San Francisco with 49 of 73 targets, 646 yards and eight touchdowns, and he caught a 55-yard touchdown in Week 12. With Deebo Samuel Sr. out, the target share is concentrated; treat the matchup against a fifth-ranked pass defense as a fair test rather than a reason to sit him.",
+    },
+    {
+      player: "J.J. McCarthy",
+      team: "New York",
+      position: "QB",
+      verdict: "Risky one-QB start",
+      note: "McCarthy is 4–1 as New York's starter with 1,356 yards, four touchdowns and three interceptions, and he leads the NFL at 10.9 air yards per attempt. San Francisco allows 221.0 passing yards per game, 14th in the NFL, so the matchup is neutral rather than inviting. Superflex expectations are different: positional scarcity keeps him in the conversation.",
+    },
+    {
+      player: "Malik Nabers",
+      team: "New York",
+      position: "WR",
+      verdict: "Start only if active",
+      note: "Nabers is questionable with a heel injury and did not practise all week. He has 69 catches for 824 yards and three touchdowns and is the first read when he plays, so the decision belongs to the official inactives list rather than to this page.",
+    },
+    {
+      player: "Malachi Fields",
+      team: "New York",
+      position: "WR",
+      verdict: "Matchup-dependent flex",
+      note: "Fields caught four of eight targets for 140 yards and a touchdown against Indianapolis and has 16 catches for 350 yards over his last five games, with an NFL-best 18.4 yards per reception. His role grows if Nabers is inactive; otherwise treat him as a matchup-dependent flex.",
+    },
+    {
+      player: "Phil Mafah",
+      team: "New York",
+      position: "RB",
+      verdict: "Deep-league option only",
+      note: "Mafah was elevated from the practice squad on Saturday with Skattebo out and Tracy doubtful. His published work so far is 16 special-teams snaps across two earlier games, so there is no evidence of a lead role; treat him as a deep-league option only.",
+    },
+  ],
+  fantasyDeskLabel: "Read the Duke Fantasy Fantasy Desk",
+  fantasyDeskUrl: "https://dukefantasy.com/fantasy-desk",
+
+  drivesTitle: "First two drives",
+  drives: [
+    {
+      title: "How New York divides the early carries",
+      body: "Skattebo is out and Tracy is doubtful, so the first series will show how the backfield work is split.",
+    },
+    {
+      title: "How San Francisco divides the early targets",
+      body: "With Samuel out, the first two series will show how the targets divide between McCaffrey and Kittle.",
+    },
+    {
+      title: "Whether Nabers is on the field",
+      body: "Nabers is questionable with a heel injury and did not practise all week; the first series will show whether he plays.",
+    },
+  ],
+  drivesTip:
+    "Lineup tip: where league rules allow, start your early-window players in their position slots so the FLEX stays open for the late window.",
+
+  history:
+    "Past results: San Francisco won the teams' most recent meeting 34–24 at MetLife Stadium on Nov 2, 2025, and leads the series 19–17 across 36 regular-season meetings.",
+
+  evidenceLabel: "Sources and verification",
+  evidence: [
+    {
+      label: "Official injury reports",
+      detail:
+        "49ers.com and giants.com final weekly reports, published Dec 4, 2026, plus the NFL's Saturday update removing Brock Purdy from the injury report. Both were rechecked against the NFL's official Week 13 league injury report at the latest verified check. A Sunday-morning report had not been published at that time.",
+    },
+    {
+      label: "Official transactions",
+      detail:
+        "Giants' transactions log: RB Tyrone Tracy Jr. designated for return from injured reserve on Dec 2; RB Phil Mafah elevated from the practice squad on Dec 5. The 49ers' log showed no December entries at the latest verified check; its most recent move was Nov 30.",
+    },
+    {
+      label: "Game-day inactives",
+      detail:
+        "Pending — the official list had not been published at the latest verified check. It is released about 90 minutes before kickoff, and this page does not list inactives until it is.",
+    },
+  ],
+  verifiedAt: "6:36 a.m. PT, Dec 6, 2026",
+
+  art: {
+    landscapeBase: "/images/49ers-giants-hero",
+    landscapeWidths: [1600, 2400, 3200],
+    landscapeWidth: 3200,
+    landscapeHeight: 1800,
+    portraitBase: "/images/49ers-giants-hero-portrait",
+    portraitWidths: [800, 1200, 1600],
+    portraitWidth: 1600,
+    portraitHeight: 2000,
+    alt: "Illustration of an empty open-air football stadium in the New Jersey Meadowlands on a cold December afternoon: a dramatic broken winter sky and low sun, lit steel light towers and a blank video board, a warm scarlet and gold tunnel entrance on the left and cool blue and crimson light on the right.",
+    caption: "Duke Fantasy illustration.",
+    shareImage: "/og/49ers-giants-401873095.jpg",
+    accents: { away: ["#aa0000", "#b3995d"], home: ["#3156a4", "#a71930"] },
+  },
+};
+
 const featureEditions: Record<string, FeatureEdition> = {
   [chiefsAtRams.gameId]: chiefsAtRams,
+  [fortyNinersAtGiants.gameId]: fortyNinersAtGiants,
 };
 
 /** The published feature cover for a fixture, or null when the page is the standard game page. */

@@ -135,6 +135,28 @@ test("the Worker can replace just the marquee with the 49ers–Giants cover", as
   }
 });
 
+test("the 49ers–Giants feature cover ships in the initial HTML with its own accents", async () => {
+  const html = (await (await fetchRoute("/games/401873095")).text()).replaceAll("<!-- -->", "");
+  const cover = html.match(/<section class="feature-cover"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(cover, "the cover is present in the initial HTML");
+  assert.match(cover, /San Francisco 49ers/);
+  assert.match(cover, /New York Giants/);
+  assert.match(cover, /10:00[\s\u00a0]*a\.m\. PT/);
+  assert.match(cover, /MetLife Stadium/);
+  assert.match(cover, /\/images\/49ers-giants-hero-3200\.avif/);
+  assert.match(cover, /\/images\/49ers-giants-hero-portrait-800\.avif/);
+  assert.match(cover, /--cover-away-from:#aa0000/);
+  assert.match(cover, /--cover-home-from:#3156a4/);
+  assert.match(html, /class="feature-cta__primary" href="#fantasy-calls"/);
+  assert.match(html, /class="feature-cta__secondary" href="https:\/\/www\.fox\.com\/sports\/football\/nfl\/watch-49ers-vs-giants-dec-06-2026"/);
+  assert.match(html, /id="fantasy-calls"/);
+  assert.match(html, /id="sf-nyg-status"/);
+
+  // The Thursday cover supplies no accents, so it keeps the default colours.
+  const tnf = (await (await fetchRoute("/games/401873096")).text()).replaceAll("<!-- -->", "");
+  assert.doesNotMatch(tnf, /--cover-away-from/);
+});
+
 test("the same dated 49ers–Giants designations render on both public routes", async () => {
   for (const route of ["/games/401873095", "/injuries"]) {
     const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");

@@ -4588,15 +4588,16 @@ body {
   text-transform: uppercase;
 }
 
-/* Away side: Kansas City crimson into warm gold. Home side: royal blue into
-   yellow. Both stay decorative; no team mark is drawn. */
+/* Away and home accents are decorative edge gradients, never a team mark. Each
+   edition supplies its own pair through the cover's custom properties; without
+   them the cover keeps the first published edition's colours. */
 .feature-cover .game-hero__matchup > .team-hero {
   padding-top: 14px;
   position: relative;
 }
 
 .feature-cover .game-hero__matchup > .team-hero::before {
-  background: linear-gradient(90deg, var(--kc-crimson), var(--kc-gold));
+  background: linear-gradient(90deg, var(--cover-away-from, var(--kc-crimson)), var(--cover-away-to, var(--kc-gold)));
   content: "";
   height: 3px;
   left: 0;
@@ -4606,7 +4607,7 @@ body {
 }
 
 .feature-cover .game-hero__matchup > .team-hero:last-child::before {
-  background: linear-gradient(90deg, var(--la-blue), var(--la-yellow));
+  background: linear-gradient(90deg, var(--cover-home-from, var(--la-blue)), var(--cover-home-to, var(--la-yellow)));
 }
 
 .feature-cover .team-hero > b {
@@ -5023,11 +5024,14 @@ body {
 
 /* Text drawn over the illustration carries its own soft ink plate, so it stays
    legible over the bright canopy underside without darkening the artwork
-   around it. */
+   around it. The status and the venue dateline are included because an edition
+   with a daylight sky puts bright cloud behind both. */
 .feature-cover .team-hero > span,
 .feature-cover .team-hero > b,
 .feature-cover .game-hero__center,
-.feature-cover .freshness-stack {
+.feature-cover .freshness-stack,
+.feature-cover .game-hero__meta .status,
+.feature-cover__venue {
   isolation: isolate;
   position: relative;
 }
@@ -5039,7 +5043,8 @@ body {
 .feature-cover .team-hero > span::before,
 .feature-cover .team-hero > b::before,
 .feature-cover .game-hero__center::before,
-.feature-cover .freshness-stack::before {
+.feature-cover .freshness-stack::before,
+.feature-cover__venue::before {
   background: rgba(7, 12, 20, 0.84);
   border-radius: 10px;
   content: "";
@@ -5049,6 +5054,24 @@ body {
   z-index: -1;
 }
 
+/* The live status draws its pulsing dot on ::before, so its plate uses ::after
+   and the dot keeps its own size. */
+.feature-cover .game-hero__meta .status::after {
+  background: rgba(7, 12, 20, 0.84);
+  border-radius: 10px;
+  content: "";
+  filter: blur(8px);
+  inset: -14px -16px;
+  position: absolute;
+  z-index: -1;
+}
+
+/* The live freshness row is wider than the pregame one and squeezed the clock
+   label onto two lines; it reads as one unit. */
+.feature-cover .game-hero__meta .status {
+  white-space: nowrap;
+}
+
 @media (max-width: 620px) {
   .feature-cover__inner {
     padding: 22px 0 42px;
@@ -5056,7 +5079,7 @@ body {
 
   /* The 4:5 portrait is art-directed to hold both colour sides. Stretched over
      the full height of a phone cover it shows only its middle third, so the art
-     is bounded to a band that keeps the crimson entrance and the royal-blue
+     is bounded to a band that keeps the away-side entrance and the home-side
      wall in frame and the rest of the cover falls back to ink. */
   .feature-cover__art {
     --art-band: min(calc(100vw * 1.25), 620px);

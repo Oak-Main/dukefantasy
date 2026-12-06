@@ -204,3 +204,11 @@ The Worker flag selects one server-rendered cover in the marquee slot. Acceptanc
 ## December 4, 2026 Chiefs–Rams final
 
 The Dec. 4 Chiefs–Rams readback uses the same 17–10 result in the server heading, share metadata, SportsEvent and visible scoreboard. The browser check uses Carolina at Tampa Bay as a separate final.
+
+## December 6, 2026 · 49ers at Giants feature page
+
+The requirement is a second feature landing page, in the same style and quality bar as the shipped Chiefs–Rams page, for San Francisco at New York in Week 13 on Sunday, December 6, 2026. It keeps the route, the existing score and status pipeline, site navigation and Clean Mode, and adds an editorial cover, a responsive hero, a sharing image and state-aware metadata.
+
+The implementation reuses the existing feature architecture instead of adding a renderer: a second entry in `featureEditions` lights the cover, stats, notes, calls, drives, evidence and result, so `components/HubApp.tsx` is unchanged. The homepage default is left alone on purpose, because PR #109 reverted the 49ers–Giants homepage cover.
+
+Acceptance evidence. `tests/feature-edition.test.ts` extends the published-fixture scope check and the banned-words check to both game ids, and asserts the Sunday edition's verification stamp and accents while the Thursday edition supplies none. `tests/rendered-html.test.mjs` asserts that the cover ships in the initial HTML with both art srcSets, both `--cover-*` custom properties, the MetLife venue line, the primary action and the FOX secondary action, the fantasy-calls and `sf-nyg-status` anchors, and that the Thursday page carries no `--cover-away-from`. Signed-out before captures of `/games/401873095`, `/games/401873096` and the homepage at 390×844, 1440×900 and 320×640 record the pre-change state; the live 49ers–Giants route served the standard game page with no feature cover, and the live Chiefs–Rams route kept its cover. Production acceptance is separate: the merged commit, the Worker deployment and the live route must be read from GitHub Actions, `/api/health` and the public HTML. A passing build, PR merge or preview does not satisfy this requirement.

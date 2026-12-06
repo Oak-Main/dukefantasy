@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export function FeatureCoverFrame({
   artwork,
@@ -9,6 +9,7 @@ export function FeatureCoverFrame({
   children,
   className,
   labelledBy,
+  style,
 }: {
   artwork: ReactNode;
   caption: string;
@@ -18,9 +19,10 @@ export function FeatureCoverFrame({
   children: ReactNode;
   className?: string;
   labelledBy?: string;
+  style?: CSSProperties;
 }) {
   return (
-    <section className={className ? `feature-cover ${className}` : "feature-cover"} aria-labelledby={labelledBy}>
+    <section className={className ? `feature-cover ${className}` : "feature-cover"} aria-labelledby={labelledBy} style={style}>
       <figure className="feature-cover__art">
         {artwork}
         <span className="feature-cover__scrim" aria-hidden="true" />

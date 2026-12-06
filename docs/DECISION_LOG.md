@@ -324,3 +324,21 @@ The owner requested manual restoration when the postgame data is ready. The Work
 ## December 4, 2026 Chiefs–Rams final
 
 The Dec. 4 edition changes game 401873096 and the two resulting team records. The feature removes its pregame and lineup modules once final. A corroborated published final takes precedence over the transient scoreboard on this feature. Seventeen previously pinned ESPN week responses retain their original retrieval times.
+
+## December 6, 2026 · 49ers at Giants feature cover
+
+`/games/401873095` gains the Week 13 Sunday feature page for San Francisco at New York. The route, the existing score and status pipeline, site navigation and Clean Mode are unchanged; the scope is this fixture and its assets.
+
+Three decisions shape the implementation. The page reuses the existing feature architecture rather than adding a renderer: a second entry in `featureEditions` lights the cover, stats, notes, calls, drives, evidence and result, so `components/HubApp.tsx` is untouched. The homepage default is deliberately left alone, because PR #109 reverted the 49ers–Giants homepage cover and re-adding the flag would undo an owner decision. The cover's side accents become data-driven: `FeatureArt` gains an optional `accents` pair, `FeatureCoverFrame` accepts a `style`, and the two side-gradient rules in `app/globals.css` read `var(--cover-away-from, var(--kc-crimson))` and its three siblings, so the Thursday page resolves the same Kansas City and Los Angeles colours it always did while the Sunday page supplies its own.
+
+Two scene and art decisions are recorded rather than silently normalised. The fixture kicks off at 1:00 p.m. ET, so the artwork is a cold December afternoon at an open-air stadium rather than the Thursday page's night canopy — a deliberate scene difference, not an oversight. The portrait is an art-directed 4:5 re-composition generated from the chosen master, not a mechanical crop, because a straight crop loses the home-side colour.
+
+No v0 pass was used or requested for this page: it introduces no new layout, and the cover, fold and contrast were checked against the existing implementation.
+
+## December 6, 2026 · Cover text plates for a daylight edition
+
+The first preview measurement of `/games/401873095` failed WCAG contrast on phones only. The Thursday edition's artwork is a night canopy, so the mobile scrim — deliberately light between 24% and 60% of the art band so the colour sides stay visible — was enough for every text over it. This edition's artwork is a cold afternoon with a bright broken sky, and the status line and the venue dateline had no ink plate behind them: the status measured 1.24:1 at 390×844 and 1.19:1 at 320×640 against a 4.5 threshold.
+
+The fix extends the cover's existing text-plate rule to those two elements rather than darkening the scrim, because a stronger scrim would flatten the colour sides the portrait was composed to show. The status plate uses `::after`, not `::before`: `.game-hero__meta .status--live::before` draws the pulsing live dot, and a plate on `::before` inherited that rule's `width: 6px; height: 6px`, which collapsed the plate to a speck and destroyed the dot. With the plate on `::after` the dot keeps its own size and the live status measures 5.31:1. A second line stops the live freshness row — wider than the pregame one — from wrapping the clock label onto two lines.
+
+Both changes are scoped to `.feature-cover`, so the standard game pages are untouched, and the Thursday cover's rendered gradients were re-read after the change and are still `rgb(227, 24, 55) → rgb(255, 184, 28)` and `rgb(42, 95, 208) → rgb(255, 209, 0)`. After the fix, 102 measured contrast runs across scheduled, live, final and feed-unavailable at 320×640, 360×640, 390×844 and 414×736 pass with no failures, and the worst measured value is 5.05:1.
