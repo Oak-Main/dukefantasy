@@ -205,3 +205,13 @@ The cover uses the owner's existing WebP encoding of the homepage's neutral stad
 ## December 4, 2026 Chiefs–Rams final
 
 On Dec. 4 the NFL Week 13 page still carried a scheduled flag for Chiefs–Rams. Its score-bearing final link, the four-quarter NFL game center and ESPN's completed event agreed on Kansas City 17, Los Angeles 10. The dated review records each retrieval.
+
+## December 6, 2026 · 49ers at Giants feature copy
+
+The availability evidence and the analysis figures on `/games/401873095` were re-read at publish time on Dec. 6, 2026, cache-busted, against the NFL game center for the fixture, the NFL's official Week 13 league injury report, the NFL scoreboard records for both divisions, the teams' Dec. 4 final reports and the NFL Week 13 capsules. The page states the availability check as "Latest verified check: 6:36 a.m. PT, Dec 6, 2026". At that check the NFL game center returned no inactives section at all, the FOX watch link answered 200, and `/api/nfl-scoreboard` reported the fixture as scheduled with a 2026-12-06T18:00Z kickoff, so the page publishes in the pregame phase.
+
+One contradiction in the research was resolved against two independent sources before anything shipped. A secondary summary described San Francisco as having lost 17–20 to Seattle; ESPN's completed event for Nov. 29 and Duke Fantasy's own dataset both record Seattle 17 at San Francisco 20, final, with the 49ers at 10–1. The page says San Francisco beat Seattle 20–17.
+
+Four assumptions remain open. Game-day inactives had not been published at the check, so the page says so and lists none; if a release lands after the list is published, the evidence entry must be updated in the same change that adds the names. The NFC East lead is read from NFL.com's own scoreboard records — New York 7–3–1 against Dallas 5–7, Washington 5–5–1 and Philadelphia 4–7 — rather than from the division table, which renders behind a client toggle. The turnover-margin ranks differ between the Week 13 capsules and the NFL game center, so the stat strip publishes points allowed and rushing yards allowed and the turnover figure is not used on the page. The 49ers' transactions log showed no December entries at the check; its most recent move was Nov. 30.
+
+The illustration carries one soft deviation from the art brief. The chosen 16:9 master has abstract white painted arcs on the far-right field. They are not legible as any team or league mark and the field is otherwise clean, but they are painted shapes on turf, so the deviation is recorded rather than silently accepted. The portrait, generated from the same master, shows only yard lines and hash marks.

@@ -64,17 +64,32 @@ test("the feed note never infers an outcome from the clock", () => {
   assert.equal(featureFeedNote({ asOf: 1, eventState: "final", patched: true }, READ), null);
 });
 
-test("only the published fixture carries an edition", () => {
+test("only the published fixtures carry an edition", () => {
   assert.ok(getFeatureEdition("401873096"), "the Week 13 Thursday fixture has an edition");
+  assert.ok(getFeatureEdition("401873095"), "the Week 13 Sunday fixture has an edition");
   assert.equal(getFeatureEdition("401873009"), null);
   assert.equal(getFeatureEdition("not-a-game"), null);
 });
 
-test("the edition carries no projection, odds, ownership or implied probability", () => {
-  const edition = getFeatureEdition("401873096");
-  assert.ok(edition);
-  const text = JSON.stringify(edition);
-  for (const banned of [/\bodds\b/i, /rost(?:ered|ership)/i, /win probability/i, /projected/i, /implied/i]) {
-    assert.doesNotMatch(text, banned, `edition must not publish ${banned}`);
+test("the editions carry no projection, odds, ownership or implied probability", () => {
+  for (const gameId of ["401873096", "401873095"]) {
+    const edition = getFeatureEdition(gameId);
+    assert.ok(edition);
+    const text = JSON.stringify(edition);
+    for (const banned of [/\bodds\b/i, /rost(?:ered|ership)/i, /win probability/i, /projected/i, /implied/i]) {
+      assert.doesNotMatch(text, banned, `${gameId} must not publish ${banned}`);
+    }
   }
+});
+
+test("an edition states its own verification time and its own side accents", () => {
+  const sunday = getFeatureEdition("401873095");
+  assert.ok(sunday);
+  assert.match(sunday.verifiedAt, /PT, Dec 6, 2026$/);
+  assert.deepEqual(sunday.art.accents, {
+    away: ["#aa0000", "#b3995d"],
+    home: ["#3156a4", "#a71930"],
+  });
+  // The Thursday edition supplies no accents, so its cover keeps the defaults.
+  assert.equal(getFeatureEdition("401873096")?.art.accents, undefined);
 });

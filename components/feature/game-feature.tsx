@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useLiveScoreboard } from "../broadcast/use-live-scoreboard";
 import {
   featureCallsLabel,
@@ -62,6 +62,14 @@ export function FeatureCover({
   children: ReactNode;
 }) {
   const art = edition.art;
+  const accentStyle = art.accents
+    ? ({
+        "--cover-away-from": art.accents.away[0],
+        "--cover-away-to": art.accents.away[1],
+        "--cover-home-from": art.accents.home[0],
+        "--cover-home-to": art.accents.home[1],
+      } as CSSProperties)
+    : undefined;
 
   return (
     <FeatureCoverFrame
@@ -69,6 +77,7 @@ export function FeatureCover({
       eyebrow={edition.eyebrow}
       kickoff={edition.kickoffLine}
       venue={edition.venueLine}
+      style={accentStyle}
       artwork={
         <picture>
           <source

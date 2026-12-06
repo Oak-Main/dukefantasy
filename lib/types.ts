@@ -275,6 +275,12 @@ export interface FeatureArt {
   alt: string;
   caption: string;
   shareImage: string;
+  /**
+   * Decorative edge gradients for the away and home sides of the matchup row.
+   * Each edition supplies its own pair; without it the cover falls back to the
+   * first published edition's colours. Never a team mark.
+   */
+  accents?: { away: [string, string]; home: [string, string] };
 }
 
 /**
