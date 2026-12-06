@@ -184,7 +184,7 @@ const fortyNinersAtGiants: FeatureEdition = {
       team: "San Francisco",
       position: "RB",
       verdict: "Start",
-      note: "McCaffrey has 1,093 scrimmage yards and 15 touchdowns, with a scrimmage touchdown in 10 games this season, and he added 81 scrimmage yards and a touchdown catch against Seattle. New York allows 123.5 rushing yards per game, 22nd in the NFL, so the volume and the matchup both point the same way.",
+      note: "McCaffrey has 1,093 scrimmage yards and 15 touchdowns, with a scrimmage touchdown in 10 games this season, and he added 81 scrimmage yards and a touchdown catch against Seattle. New York allows 123.5 rushing yards per game, tied 22nd in the NFL, so the volume and the matchup both point the same way.",
     },
     {
       player: "George Kittle",
