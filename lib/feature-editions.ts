@@ -83,7 +83,7 @@ const chiefsAtRams: FeatureEdition = {
       note: "Mumpfield caught four of his five targets for a team-high 69 yards against Green Bay and led the Rams with 17 routes run. With Davante Adams expected back soon, he is a bench option in 12-team leagues and a consideration in deeper formats.",
     },
   ],
-  fantasyDeskLabel: "Read the Duke Fantasy Fantasy Desk",
+  fantasyDeskLabel: "Read the Fantasy Desk",
   fantasyDeskUrl: "https://dukefantasy.com/fantasy-desk",
 
   drivesTitle: "First two drives",
@@ -205,7 +205,7 @@ const fortyNinersAtGiants: FeatureEdition = {
       team: "New York",
       position: "WR",
       verdict: "Start only if active",
-      note: "Nabers is questionable with a heel injury and did not practise all week. He has 69 catches for 824 yards and three touchdowns and is the first read when he plays, so the decision belongs to the official inactives list rather than to this page.",
+      note: "Nabers is questionable with a heel injury and did not practice all week. He has 69 catches for 824 yards and three touchdowns and is the first read when he plays, so the decision belongs to the official inactives list rather than to this page.",
     },
     {
       player: "Malachi Fields",
@@ -222,7 +222,7 @@ const fortyNinersAtGiants: FeatureEdition = {
       note: "Mafah was elevated from the practice squad on Saturday with Skattebo out and Tracy doubtful. His published work so far is 16 special-teams snaps across two earlier games, so there is no evidence of a lead role; treat him as a deep-league option only.",
     },
   ],
-  fantasyDeskLabel: "Read the Duke Fantasy Fantasy Desk",
+  fantasyDeskLabel: "Read the Fantasy Desk",
   fantasyDeskUrl: "https://dukefantasy.com/fantasy-desk",
 
   drivesTitle: "First two drives",
@@ -237,7 +237,7 @@ const fortyNinersAtGiants: FeatureEdition = {
     },
     {
       title: "Whether Nabers is on the field",
-      body: "Nabers is questionable with a heel injury and did not practise all week; the first series will show whether he plays.",
+      body: "Nabers is questionable with a heel injury and did not practice all week; the first series will show whether he plays.",
     },
   ],
   drivesTip:
