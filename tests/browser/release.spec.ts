@@ -30,25 +30,26 @@ const slateTeams = snapshot.schedule
 test("Week 13 game designations remain visible across the game and injury board", async ({ page }) => {
   await page.goto("/games/401873095");
   const report = page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants" });
-  await expect(report.getByText("Brock Purdy — Questionable")).toBeVisible();
-  await expect(report.getByText(/Did not travel with the team Friday/)).toBeVisible();
+  await expect(report.getByText("Brock Purdy — Removed from injury report")).toBeVisible();
+  await expect(report.getByText("Dec. 5, 2026")).toBeVisible();
+  await expect(report.getByRole("link", { name: "NFL Saturday update" })).toBeVisible();
   await report.getByRole("link", { name: "See the injury board" }).click();
   await expect(page).toHaveURL(/\/injuries#sf-nyg-status$/);
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
-  await expect(page.getByText(/Latest dated observation 2026-12-04/)).toBeVisible();
+  await expect(page.getByText(/Latest dated observation 2026-12-05/)).toBeVisible();
   const filter = page.getByLabel("Filter by team", { exact: true });
   await expect(async () => {
     await filter.selectOption("new-york-giants");
-    await expect(report.getByText("Brock Purdy — Questionable")).toHaveCount(0);
+    await expect(report.getByText("Brock Purdy — Removed from injury report")).toHaveCount(0);
   }).toPass();
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await filter.selectOption("green-bay-packers");
   await expect(report).toHaveCount(0);
 });
 
-test("a final score labels the Friday 49ers–Giants report as archived", async ({ page }) => {
+test("a final score labels the pregame 49ers–Giants report as archived", async ({ page }) => {
   await page.route("**/api/nfl-scoreboard", (route) => route.fulfill({
     json: { events: [{
       id: "401873095",
@@ -64,8 +65,9 @@ test("a final score labels the Friday 49ers–Giants report as archived", async 
   }));
   await page.goto("/games/401873095");
   await expect(page.locator(".game-hero .status")).toHaveText("Final");
-  const historicalReport = page.getByRole("region", { name: "Archived Friday injury report: 49ers at Giants" });
+  const historicalReport = page.getByRole("region", { name: "Archived pregame injury report: 49ers at Giants" });
   await expect(historicalReport.getByText("Dec. 4, 2026")).toBeVisible();
+  await expect(historicalReport.getByText("Dec. 5, 2026")).toBeVisible();
   await expect(page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants", exact: true })).toHaveCount(0);
 });
 
@@ -175,7 +177,7 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.length).toBeGreaterThan(0);
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
-    expect(text).toMatch(/Injury desk · Week 8 archive/i);
+    expect(text).toMatch(/Injury desk · Week 13 and archives/i);
     expect(text).toMatch(/October 28, 2026 Week 8 Thursday watch/); expect(text).toMatch(/October 20/);
     expect(text).not.toMatch(/Verified weekly/i);
     expect(text).toMatch(/Official Week 8 designation: QUESTIONABLE/);

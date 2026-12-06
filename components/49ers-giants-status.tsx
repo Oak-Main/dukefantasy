@@ -4,7 +4,6 @@ const reports = [
     teamSlug: "san-francisco-49ers",
     source: "https://www.49ers.com/news/brock-purdy-set-to-return-deebo-samuel-sr-out-vs-giants-practice-report-sfvsnyg",
     players: [
-      { name: "Brock Purdy", status: "Questionable", detail: "Did not travel with the team Friday for personal reasons." },
       { name: "Deebo Samuel Sr.", status: "Out", detail: "Shoulder." },
     ],
   },
@@ -21,7 +20,7 @@ const reports = [
 ] as const;
 
 export const fortyNinersGiantsGameId = "401873095";
-export const fortyNinersGiantsReportDate = "2026-12-04";
+export const fortyNinersGiantsReportDate = "2026-12-05";
 
 export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = false, teamFilter = "" }: {
   archived?: boolean;
@@ -33,16 +32,22 @@ export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = fals
 
   return (
     <section className="apex-container db-section" id="sf-nyg-status" aria-labelledby="sf-nyg-status-title">
-      <h2 id="sf-nyg-status-title">{archived ? "Archived Friday injury report: 49ers at Giants" : "Week 13 injury report: 49ers at Giants"}</h2>
+      <h2 id="sf-nyg-status-title">{archived ? "Archived pregame injury report: 49ers at Giants" : "Week 13 injury report: 49ers at Giants"}</h2>
       <p>
-        This report records selected game designations from the <time dateTime={fortyNinersGiantsReportDate}>Dec. 4, 2026</time> team reports.
+        Selected game designations from the <time dateTime="2026-12-04">Dec. 4, 2026</time> team reports, with later updates dated below.
         Teams publish game-day inactive lists separately.
       </p>
       <div className="research-card-grid">
-        {teamReports.map(({ team, source, players }) => (
+        {teamReports.map(({ team, teamSlug, source, players }) => (
           <article className="research-card" key={team}>
             <h3>{team}</h3>
             <ul>
+              {teamSlug === "san-francisco-49ers" && (
+                <li>
+                  <strong>Brock Purdy — Removed from injury report</strong>. San Francisco lifted his Friday questionable designation on <time dateTime={fortyNinersGiantsReportDate}>Dec. 5, 2026</time> after he rejoined the team.
+                  {" "}<a href="https://www.nfl.com/news/brock-purdy-rejoins-49ers-removed-from-injury-report-again-ahead-of-sunday-s-game-vs-giants" target="_blank" rel="noopener noreferrer">NFL Saturday update</a>
+                </li>
+              )}
               {players.map(({ name, status, detail }) => (
                 <li key={name}><strong>{name} — {status}</strong>. {detail}</li>
               ))}
