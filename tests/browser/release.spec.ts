@@ -10,6 +10,9 @@ const deployment = JSON.parse(readFileSync(new URL("../../wrangler.deploy.jsonc"
 const homepageFixture = snapshot.schedule.find((game: { id: string }) => game.id === "401873095");
 const expectHomepageCover =
   deployment.vars?.DUKEFANTASY_HOMEPAGE_FEATURE === "401873095" &&
+  // The cover is gated on the kickoff instant as well as the fixture, so this
+  // branch only applies while the game has not kicked off.
+  Date.now() < Date.parse("2026-12-06T18:00:00Z") &&
   homepageFixture?.awaySlug === "san-francisco-49ers" &&
   homepageFixture.homeSlug === "new-york-giants" &&
   homepageFixture.status === "scheduled" &&

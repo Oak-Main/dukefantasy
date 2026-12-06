@@ -275,6 +275,12 @@ const fortyNinersAtGiants: FeatureEdition = {
     portraitWidths: [800, 1200, 1600],
     portraitWidth: 1600,
     portraitHeight: 2000,
+    // Rows 400-2009 of the 5472x3072 master (3.40:1): the right light tower, the
+    // video board, the stands and a band of field. Homepage cover only.
+    panoramaBase: "/images/49ers-giants-hero-pano",
+    panoramaWidths: [1600, 2400, 3200],
+    panoramaWidth: 3200,
+    panoramaHeight: 941,
     alt: "Illustration of an empty open-air football stadium in the New Jersey Meadowlands on a cold December afternoon: a dramatic broken winter sky and low sun, lit steel light towers and a blank video board, a warm scarlet and gold tunnel entrance on the left and cool blue and crimson light on the right.",
     caption: "Duke Fantasy illustration.",
     shareImage: "/og/49ers-giants-401873095.jpg",

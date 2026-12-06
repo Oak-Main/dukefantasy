@@ -5226,6 +5226,75 @@ body {
   width: min(100%, 1024px);
 }
 
+/* The panoramic slice is wider than the band, so the picture is oversized and
+   the figure clips it: the pan can never bleed past the figure's left edge,
+   where the scrim would not cover it, and the fixed scrim keeps the text
+   geometry unchanged while the art moves underneath. */
+.feature-cover--homepage .feature-cover__art {
+  overflow: hidden;
+}
+
+@media (min-width: 741px) {
+  .feature-cover--homepage .feature-cover__art picture {
+    max-width: none;
+    position: relative;
+    width: 106%;
+    z-index: 0;
+  }
+
+  .feature-cover--homepage .feature-cover__scrim {
+    z-index: 2;
+  }
+
+  .feature-cover--homepage .feature-cover__caption {
+    z-index: 3;
+  }
+
+  /* A slow light sweep between the art and the scrim: it reads as low sun
+     crossing the stands and gives the pan a second plane to move against. */
+  .feature-cover--homepage .feature-cover__art::after {
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 246, 228, 0.14) 50%, rgba(255, 255, 255, 0) 60%);
+    content: "";
+    inset: 0;
+    position: absolute;
+    transform: translate3d(-70%, 0, 0);
+    z-index: 1;
+  }
+}
+
+@keyframes cover-pan {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-5%, 0, 0);
+  }
+}
+
+@keyframes cover-sweep {
+  from {
+    transform: translate3d(-70%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(70%, 0, 0);
+  }
+}
+
+/* Motion only for people who have not asked for less of it; the panorama is a
+   still frame otherwise, and the sweep rests off-frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .feature-cover--homepage .feature-cover__art picture {
+    animation: cover-pan 48s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .feature-cover--homepage .feature-cover__art::after {
+    animation: cover-sweep 26s ease-in-out infinite alternate;
+  }
+}
+
 .feature-cover--homepage .feature-cover__art img {
   object-position: center 60%;
 }

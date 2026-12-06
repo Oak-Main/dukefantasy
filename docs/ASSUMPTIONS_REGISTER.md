@@ -215,3 +215,11 @@ One contradiction in the research was resolved against two independent sources b
 Four assumptions remain open. Game-day inactives had not been published at the check, so the page says so and lists none; if a release lands after the list is published, the evidence entry must be updated in the same change that adds the names. The NFC East lead is read from NFL.com's own scoreboard records — New York 7–3–1 against Dallas 5–7, Washington 5–5–1 and Philadelphia 4–7 — rather than from the division table, which renders behind a client toggle. The turnover-margin ranks differ between the Week 13 capsules and the NFL game center, so the stat strip publishes points allowed and rushing yards allowed and the turnover figure is not used on the page. The 49ers' transactions log showed no December entries at the check; its most recent move was Nov. 30.
 
 The illustration carries one soft deviation from the art brief. The chosen 16:9 master has abstract white painted arcs on the far-right field. They are not legible as any team or league mark and the field is otherwise clean, but they are painted shapes on turf, so the deviation is recorded rather than silently accepted. The portrait, generated from the same master, shows only yard lines and hash marks.
+
+## December 6, 2026 · Panoramic homepage cover
+
+The panoramic slice is a crop of the same master, so it inherits the same art-brief deviation: the abstract white arcs on the far-right field are inside rows 400–2009 and remain visible in the homepage band above 741px. Trimming the slice to 4700px wide would remove them, at the cost of nearly all the field; that variant was measured and not shipped, and the owner has not asked for it.
+
+The slice cuts the left light tower's lamp bank at its top edge. That is a composition cost of a 3.40:1 band at the cover's height, not a defect, and the right tower, the video board, the stands and a band of field are kept.
+
+The cover's kickoff gate now reads the clock, so it depends on the Worker's clock rather than on a rebuild. The page is not edge-cached (`cache-control: private, no-cache, no-store`), so a request made after 2026-12-06T18:00:00Z is served the regular marquee.

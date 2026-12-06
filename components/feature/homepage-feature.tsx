@@ -8,10 +8,11 @@ const kickoff = "2026-12-06T18:00:00Z";
 
 /**
  * The homepage marquee carries the published feature illustration rather than a
- * neutral stand-in. It serves the same responsive set as the game page, switched
- * at 741px — the width where this cover stops being a wide band and becomes a
- * phone column in `app/globals.css` — so a wide viewport gets the 16:9 master
- * and a phone gets the art-directed 4:5 portrait.
+ * neutral stand-in. It switches artwork at 741px — the width where this cover
+ * stops being a wide band and becomes a phone column in `app/globals.css` — so a
+ * phone gets the art-directed 4:5 portrait and a wide viewport gets the
+ * panoramic slice of the same illustration, which the band is wide enough to pan
+ * across.
  *
  * The artwork is decorative here: the cover's accessible name is the matchup
  * heading and the visible team names, and the illustration is described in full
@@ -21,8 +22,25 @@ function srcSet(base: string, widths: readonly number[], ext: string): string {
   return widths.map((width) => `${base}-${width}.${ext} ${width}w`).join(", ");
 }
 
+/**
+ * The clock the kickoff gate reads. The fixture gate below reads the build-time
+ * snapshot, which cannot change on its own once the Worker is deployed, so the
+ * kickoff instant is checked against the clock as well: from kickoff the cover
+ * is not served at all and the regular marquee returns.
+ *
+ * `DUKEFANTASY_HOMEPAGE_FEATURE_NOW` freezes that clock so the cover branch can
+ * still be exercised after kickoff. It is deliberately absent from
+ * `wrangler.deploy.jsonc`, so production always reads the real time.
+ */
+function coverClock(): number {
+  const frozen = process.env.DUKEFANTASY_HOMEPAGE_FEATURE_NOW;
+  const parsed = frozen ? Date.parse(frozen) : Number.NaN;
+  return Number.isFinite(parsed) ? parsed : Date.now();
+}
+
 export function homepageFeature(releaseFlag: string | undefined) {
   if (releaseFlag !== gameId) return null;
+  if (coverClock() >= Date.parse(kickoff)) return null;
 
   // Fail closed: without the published edition there is no artwork, and a cover
   // without its illustration is never shown.
@@ -44,6 +62,22 @@ export function homepageFeature(releaseFlag: string | undefined) {
   if (!away || !home) return null;
 
   const art = edition.art;
+  // Above 741px the band is wide enough to pan, so it serves the panoramic
+  // slice; an edition without one falls back to the 16:9 landscape set.
+  const wide =
+    art.panoramaBase && art.panoramaWidths && art.panoramaWidth && art.panoramaHeight
+      ? {
+          base: art.panoramaBase,
+          widths: art.panoramaWidths,
+          width: art.panoramaWidth,
+          height: art.panoramaHeight,
+        }
+      : {
+          base: art.landscapeBase,
+          widths: art.landscapeWidths,
+          width: art.landscapeWidth,
+          height: art.landscapeHeight,
+        };
 
   return (
     <FeatureCoverFrame
@@ -62,26 +96,26 @@ export function homepageFeature(releaseFlag: string | undefined) {
           <source
             media="(min-width: 741px)"
             type="image/avif"
-            srcSet={srcSet(art.landscapeBase, art.landscapeWidths, "avif")}
-            sizes="(min-width: 741px) 1024px"
-            width={art.landscapeWidth}
-            height={art.landscapeHeight}
+            srcSet={srcSet(wide.base, wide.widths, "avif")}
+            sizes="(min-width: 741px) 1090px"
+            width={wide.width}
+            height={wide.height}
           />
           <source
             media="(min-width: 741px)"
             type="image/webp"
-            srcSet={srcSet(art.landscapeBase, art.landscapeWidths, "webp")}
-            sizes="(min-width: 741px) 1024px"
-            width={art.landscapeWidth}
-            height={art.landscapeHeight}
+            srcSet={srcSet(wide.base, wide.widths, "webp")}
+            sizes="(min-width: 741px) 1090px"
+            width={wide.width}
+            height={wide.height}
           />
           <source
             media="(min-width: 741px)"
             type="image/jpeg"
-            srcSet={srcSet(art.landscapeBase, art.landscapeWidths, "jpg")}
-            sizes="(min-width: 741px) 1024px"
-            width={art.landscapeWidth}
-            height={art.landscapeHeight}
+            srcSet={srcSet(wide.base, wide.widths, "jpg")}
+            sizes="(min-width: 741px) 1090px"
+            width={wide.width}
+            height={wide.height}
           />
           <source
             type="image/avif"
