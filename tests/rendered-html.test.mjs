@@ -162,12 +162,23 @@ test("the 49ers–Giants feature cover ships in the initial HTML with its own ac
   assert.doesNotMatch(tnf, /--cover-away-from/);
 });
 
-test("the same dated 49ers–Giants designations render on both public routes", async () => {
+test("both 49ers–Giants reports render the complete game-day lists and dated designations", async () => {
   for (const route of ["/games/401873095", "/injuries"]) {
     const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
     const report = html.match(/<section[^>]+id="sf-nyg-status"[\s\S]*?<\/section>/)?.[0] ?? "";
     assert.match(report, /datetime="2026-12-04"/i);
     assert.match(report, /datetime="2026-12-05"/i);
+    assert.match(report, /datetime="2026-12-06"/i);
+    for (const [team, names] of [
+      ["San Francisco 49ers", ["Kurtis Rourke", "Dominick Puni", "Khalid Kareem", "Deebo Samuel Sr.", "Ephesians Prysock"]],
+      ["New York Giants", ["Abdul Carter", "J.C. Davis", "Theo Johnson", "Francis Mauigoa", "Cam Skattebo", "Tavierre Thomas"]],
+    ]) {
+      const list = report.match(new RegExp(`<ul aria-label="${team} game-day inactives">([\\s\\S]*?)</ul>`))?.[1] ?? "";
+      assert.deepEqual([...list.matchAll(/<li>([^<]+)<\/li>/g)].map((match) => match[1]), names, `${route}: ${team}`);
+    }
+    assert.match(report, /Confirmed active by the team: Brock Purdy, Mike Evans, DeForest Buckner and Mac Jones/);
+    assert.ok(report.includes('href="https://www.49ers.com/news/brock-purdy-mike-evans-active-vs-giants-week-13-inactives-sfvsnyg"'));
+    assert.ok(report.includes('href="https://www.giants.com/news/inactives-week-13-san-francisco-49ers-malik-nabers-abdul-carter-francis-mauigoa-cam-skattebo-nfl"'));
     for (const status of ["Brock Purdy — Removed from injury report", "Deebo Samuel Sr. — Out", "Cam Skattebo — Out", "Malik Nabers — Questionable", "Abdul Carter — Questionable"]) {
       assert.ok(report.includes(status), `${route} includes ${status}`);
     }

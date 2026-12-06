@@ -27,9 +27,13 @@ const slateTeams = snapshot.schedule
   .filter((game: { week: number }) => game.week === weekInPlay)
   .flatMap((game: { awaySlug: string; homeSlug: string }) => [game.awaySlug, game.homeSlug]);
 
-test("Week 13 game designations remain visible across the game and injury board", async ({ page }) => {
+test("Week 13 game-day lists and dated designations appear across the game and injury board", async ({ page }) => {
   await page.goto("/games/401873095");
   const report = page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants" });
+  const sanFrancisco = report.getByRole("list", { name: "San Francisco 49ers game-day inactives" });
+  const newYork = report.getByRole("list", { name: "New York Giants game-day inactives" });
+  await expect(sanFrancisco.getByRole("listitem")).toHaveCount(5);
+  await expect(newYork.getByRole("listitem")).toHaveCount(6);
   await expect(report.getByText("Brock Purdy — Removed from injury report")).toBeVisible();
   await expect(report.getByText("Dec. 5, 2026")).toBeVisible();
   await expect(report.getByRole("link", { name: "NFL Saturday update" })).toBeVisible();
@@ -39,12 +43,16 @@ test("Week 13 game designations remain visible across the game and injury board"
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
-  await expect(page.getByText(/Latest dated observation 2026-12-05/)).toBeVisible();
+  await expect(page.getByText(/Latest dated observation 2026-12-06/)).toBeVisible();
+  await expect(sanFrancisco.getByRole("listitem")).toHaveCount(5);
+  await expect(newYork.getByRole("listitem")).toHaveCount(6);
   const filter = page.getByLabel("Filter by team", { exact: true });
   await expect(async () => {
     await filter.selectOption("new-york-giants");
     await expect(report.getByText("Brock Purdy — Removed from injury report")).toHaveCount(0);
   }).toPass();
+  await expect(sanFrancisco).toHaveCount(0);
+  await expect(newYork.getByRole("listitem")).toHaveCount(6);
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await filter.selectOption("green-bay-packers");
   await expect(report).toHaveCount(0);
