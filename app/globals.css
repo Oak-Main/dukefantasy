@@ -5654,11 +5654,15 @@ body {
   }
 
   /* The phone cover is tall enough to carry the floor's mirror too, so the
-     reflection is kept rather than dropped. */
+     reflection is kept rather than dropped. `top: auto` has to be repeated
+     here: the `.mirror-plane` rule above re-sets `top`, and with top, height
+     and bottom all set the browser drops `bottom` and the reflection would sit
+     at the top of the cover on top of its own plane. */
   .mirror-plane--reflection {
     bottom: 24%;
     height: 14%;
     opacity: 0.4;
+    top: auto;
   }
 
   .mirror-cover__beam {
