@@ -7,6 +7,7 @@ import { inactiveReports, practiceReports, reserveStatuses } from "@/lib/content
 import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
 import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-giants-status";
+import { WeeklyInjuryReport } from "./weekly-injury-report";
 import {
   INJURY_CADENCE,
   INJURY_METHOD,
@@ -16,9 +17,10 @@ import {
   espnInjuriesAsOf,
   espnLedgerEntries,
   espnWatchEntries,
+  inGameOutcome,
   injuryResearch,
-  likelihoodFromPractice,
   nextInjurySlot,
+  watchBoardRow,
 } from "@/lib/injury-report";
 
 function formatSlotTime(minuteOfDay: number): string {
@@ -134,32 +136,14 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
       publishedStatus: null as InjuryWatchEntry["publishedStatus"],
       designationDate: null as string | null,
       designationPhase: null as InjuryWatchEntry["designationPhase"],
+      returnedToGame: null as InjuryWatchEntry["returnedToGame"],
       likelihood: entry.status === "OUT" ? ("unlikely" as const) : entry.status === "DOUBTFUL" ? ("doubtful" as const) : null,
       confidence: null as string | null,
       note: entry.detail,
       sources: [] as string[],
       social: [] as string[],
     }));
-    const researchRows = injuryResearch.watch.map((entry) => {
-      const model = likelihoodFromPractice(entry.practice);
-      const ungraded = entry.publishedStatus === "NO_DESIGNATION";
-      return {
-        kind: "research" as const,
-        player: entry.player,
-        teamSlug: entry.teamSlug,
-        position: entry.position,
-        injury: entry.injury,
-        practice: entry.practice,
-        publishedStatus: entry.publishedStatus,
-        designationDate: entry.designationDate,
-        designationPhase: entry.designationPhase,
-        likelihood: ungraded ? null : entry.likelihood ?? model.likelihood,
-        confidence: ungraded ? null : entry.confidence ?? model.confidence,
-        note: entry.note ?? model.basis,
-        sources: entry.sources,
-        social: entry.social,
-      };
-    });
+    const researchRows = injuryResearch.watch.map(watchBoardRow);
     // Research rows outrank their ESPN twin; ESPN-only rows fill the board.
     const researchKeys = new Set(researchRows.map((row) => `${row.player}:${row.teamSlug}`));
     const rows = [...researchRows, ...espnRows.filter((row) => !researchKeys.has(`${row.player}:${row.teamSlug}`))];
@@ -176,20 +160,36 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
   return (
     <div className="db-page inj-page">
       <DataBoardHero
-        eyebrow="Injury desk · Week 13 and archives"
+        eyebrow={`Injury desk · ${injuryResearch.week ? `Week ${injuryResearch.week}` : "Current week"} and archives`}
         title="The injury report, on the record."
-        description="The October 28, 2026 Week 8 Thursday watch covered Carolina and Green Bay. The full long-term ledger was reviewed October 20. Each designation describes the player on its source date. Blank practice cells mean no verified report."
+        description={
+          injuryResearch.week
+            ? `Week ${injuryResearch.week} announcements that two publishers carried are listed first, starters and key players ahead of the rest. Each designation describes the player on its source date, and a blank practice cell means no verified report.`
+            : "Each designation describes the player on its source date, and a blank practice cell means no verified report."
+        }
         action={
-          <a className="db-hero-link" href="#inj-cadence">
-            Week 8 review schedule
-            <CalendarClock size={16} aria-hidden="true" />
-          </a>
+          injuryResearch.watch.length ? (
+            <a className="db-hero-link" href="#week-report">
+              Week {injuryResearch.week} report
+              <CalendarClock size={16} aria-hidden="true" />
+            </a>
+          ) : (
+            <a className="db-hero-link" href="#inj-cadence">
+              Review schedule
+              <CalendarClock size={16} aria-hidden="true" />
+            </a>
+          )
         }
       />
+      <WeeklyInjuryReport teams={teams} teamFilter={teamFilter} />
       <FortyNinersGiantsStatus onInjuryBoard teamFilter={teamFilter} />
       <DataBoardSummary
         label="Injury desk summary"
-        caption={`${INJURY_METHOD.schedule} Full review as of ${injuryResearch.asOf ?? espnInjuriesAsOf ?? "not published"}. Latest dated observation ${latestObservationDate ?? "not published"}; individual records retain their own source dates.`}
+        caption={
+          injuryResearch.asOf
+            ? `${INJURY_METHOD.schedule} Full review as of ${injuryResearch.asOf}. Latest dated observation ${latestObservationDate ?? "not published"}; individual records retain their own source dates.`
+            : `${INJURY_METHOD.schedule} No complete 32-team review is published. The Week ${injuryResearch.week ?? "—"} report above is a dated two-source sweep, and ESPN base rows are the ${espnInjuriesAsOf ?? "unpublished"} snapshot. Latest dated observation ${latestObservationDate ?? "not published"}.`
+        }
         items={[
           { label: "Long-term ledger", value: ledgerRows.length, emphasis: true },
           { label: "Week-to-week watch", value: watchRows.length },
@@ -203,7 +203,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
       <section className="apex-container db-section inj-cadence" id="inj-cadence" aria-labelledby="inj-cadence-title">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">PUBLISHING CADENCE</span>
+            <span className="eyebrow">PUBLISHING CADENCE · HISTORICAL</span>
             <h2 id="inj-cadence-title">Week 8 review schedule</h2>
           </div>
         </div>
@@ -341,7 +341,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
           </div>
         </div>
         {researchLive ? (
-          <p className="inj-watch-note">Official game designations are labeled separately from likelihood and carry their report date. No designation does not confirm game-day active status. {INJURY_METHOD.sentiment}</p>
+          <p className="inj-watch-note">Official game designations are labeled separately from likelihood and carry their report date. An in-game status describes the remainder of that game, so it carries no practice participation and no forward likelihood and those cells stay blank rather than guessed. No designation does not confirm game-day active status. {INJURY_METHOD.sentiment}</p>
         ) : (
           <p className="inj-watch-note">
             Editorial watch calls (practice participation, likelihood with confidence, sentiment from beat reports
@@ -390,7 +390,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
                         <LikelihoodPill likelihood={row.likelihood} confidence={row.confidence} />
                       </InjuryTableCell>
                       <InjuryTableCell label="Note" headers="inj-watch-note" className="inj-detail">
-                        {row.publishedStatus ? <p><strong>{`Official Week ${injuryResearch.week} ${row.designationPhase === "in_game" ? "in-game status" : "designation"}: ${row.publishedStatus.replaceAll("_", " ")}${row.designationPhase === "in_game" ? " (remainder of this game)" : ""}`}</strong> · <time dateTime={row.designationDate ?? undefined}>{row.designationDate}</time></p> : null}
+                        {row.publishedStatus ? <p><strong>{`Official Week ${injuryResearch.week} ${row.designationPhase === "in_game" ? "in-game status" : "designation"}: ${row.publishedStatus.replaceAll("_", " ")}${row.designationPhase === "in_game" ? inGameOutcome(row.returnedToGame) : ""}`}</strong> · <time dateTime={row.designationDate ?? undefined}>{row.designationDate}</time></p> : null}
                         {row.note ?? "Not published"}
                         {row.sources.length || row.social.length ? (
                           <EvidenceLinks urls={[...row.sources, ...row.social]} />

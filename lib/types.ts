@@ -306,22 +306,34 @@ export interface FeatureEdition {
   watchLabel: string;
   watchNote: string;
   watchUrl: string;
-  statsLabel: string;
-  stats: FeatureStat[];
-  notesLabel: string;
-  notesTitle: string;
-  notes: FeatureNote[];
-  callsLabel: string;
-  callsScope: string;
-  calls: FeatureCall[];
-  fantasyDeskLabel: string;
-  fantasyDeskUrl: string;
-  drivesTitle: string;
-  drives: FeatureWatchItem[];
-  drivesTip: string;
-  history: string;
+  /**
+   * The optional modules below are published only when the edition can source
+   * them. An edition that ships no fantasy calls must not render an empty
+   * start/sit board, and an edition that ships no artwork uses the mirror cover
+   * rather than an empty figure.
+   */
+  statsLabel?: string;
+  stats?: FeatureStat[];
+  notesLabel?: string;
+  notesTitle?: string;
+  notes?: FeatureNote[];
+  callsLabel?: string;
+  callsScope?: string;
+  calls?: FeatureCall[];
+  fantasyDeskLabel?: string;
+  fantasyDeskUrl?: string;
+  drivesTitle?: string;
+  drives?: FeatureWatchItem[];
+  drivesTip?: string;
+  history?: string;
   evidenceLabel: string;
   evidence: FeatureEvidence[];
   verifiedAt: string;
-  art: FeatureArt;
+  /** Artwork for the cover. Absent means the edition uses the mirror cover. */
+  art?: FeatureArt;
+  /**
+   * Decorative edge gradients for an art-free cover's two glass planes. Never
+   * a team mark. An edition that ships artwork keeps its colours on `art`.
+   */
+  accents?: { away: [string, string]; home: [string, string] };
 }

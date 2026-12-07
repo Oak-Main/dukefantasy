@@ -16,6 +16,7 @@ import {
   tvRows,
 } from "../lib/cfb-dataset.ts";
 import { normalizeForcedOutcomes, runPlayoffSimulation } from "../lib/simulation.ts";
+import type { InjuryWatchEntry } from "../lib/injury-report.ts";
 
 
 test("travel affiliates: config integrity and fail-closed placement", async () => {
@@ -289,6 +290,98 @@ test("injury desk: sourced base, long-term rule and bounded Week 8 cadence acros
     }
     for (const row of research.ledger) assert.ok(injury.isLongTerm(row), row.player);
   }
+});
+
+test("injury desk: a formal no-designation record keeps practice history and is never graded", async () => {
+  const { watchBoardRow } = await import("../lib/injury-report.ts");
+  const entry: InjuryWatchEntry = {
+    player: "Test cleared player",
+    teamSlug: "chicago-bears",
+    position: "WR",
+    injury: "ankle",
+    publishedStatus: "NO_DESIGNATION",
+    designationDate: "2026-10-28",
+    designationPhase: "injury_report",
+    practice: { mon: null, tue: null, wed: "DNP", thu: "LP", fri: "FP", sat: null },
+    likelihood: "likely",
+    confidence: "high",
+    note: null,
+    sources: ["https://www.espn.com/nfl/injuries", "https://www.cbssports.com/nfl/injuries/"],
+    social: [],
+    gameId: null,
+    statusScope: null,
+    observedAt: "2026-10-28T20:34:19Z",
+    returnedToGame: null,
+    prominence: null,
+  };
+
+  // A cleared record never inherits the practice model: the sources made no
+  // availability call, so the board must not publish one.
+  const cleared = watchBoardRow(entry);
+  assert.equal(cleared.likelihood, null, "a cleared record is never graded");
+  assert.equal(cleared.confidence, null, "and never carries a grade confidence");
+  assert.equal(cleared.practice.thu, "LP", "its practice history is retained");
+  assert.match(cleared.note ?? "", /FRI/, "the practice basis stays available as the note");
+
+  // A published call survives unchanged.
+  const graded = watchBoardRow({ ...entry, publishedStatus: "OUT", likelihood: "unlikely", note: "Beat report." });
+  assert.equal(graded.likelihood, "unlikely");
+  assert.equal(graded.confidence, "high");
+  assert.equal(graded.note, "Beat report.");
+
+  // An in-game status carries no practice participation and no forward
+  // likelihood, so the practice model must not grade it either.
+  const inGame = watchBoardRow({
+    ...entry,
+    publishedStatus: "OUT",
+    designationPhase: "in_game",
+    designationDate: "2026-12-06",
+    likelihood: null,
+    note: "Ruled out for the rest of the game.",
+    practice: { mon: null, tue: null, wed: null, thu: null, fri: null, sat: null },
+    gameId: "401873095",
+    statusScope: "remainder_of_game",
+    returnedToGame: "did_not_return",
+  });
+  assert.equal(inGame.likelihood, null, "an in-game status carries no forward likelihood");
+  assert.equal(inGame.confidence, "high", "its published corroboration confidence is retained");
+  assert.equal(inGame.note, "Ruled out for the rest of the game.");
+
+  // The guard is on the phase, not on the record happening to be empty: an
+  // in-game row that carries a practice history and a forward likelihood must
+  // still publish no grade, because the status describes that game only.
+  const inGameWithGrade = watchBoardRow({
+    ...entry,
+    publishedStatus: "OUT",
+    designationPhase: "in_game",
+    designationDate: "2026-12-06",
+    likelihood: "likely",
+    confidence: "high",
+    note: "Ruled out for the rest of the game.",
+    practice: { mon: null, tue: null, wed: "DNP", thu: "LP", fri: "FP", sat: null },
+    gameId: "401873095",
+    statusScope: "remainder_of_game",
+    returnedToGame: "did_not_return",
+  });
+  assert.equal(inGameWithGrade.likelihood, null, "an in-game status is never graded, even when the record carries a likelihood");
+  assert.equal(inGameWithGrade.confidence, "high", "and its published corroboration confidence still survives");
+  assert.equal(inGameWithGrade.practice.thu, "LP", "its published practice history is retained");
+
+  // The practice model's basis sentence is not a published note either: an
+  // in-game row with no note prints none rather than borrowing practice text.
+  const inGameNoNote = watchBoardRow({
+    ...entry,
+    publishedStatus: "OUT",
+    designationPhase: "in_game",
+    designationDate: "2026-12-06",
+    likelihood: null,
+    note: null,
+    practice: { mon: null, tue: null, wed: "DNP", thu: "LP", fri: "FP", sat: null },
+    gameId: "401873095",
+    statusScope: "remainder_of_game",
+    returnedToGame: "did_not_return",
+  });
+  assert.equal(inGameNoNote.note, null, "an in-game row never borrows the practice model's note");
 });
 
 test("dataset records are provenance-tagged and never claim live status", async (t) => {

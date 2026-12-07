@@ -5408,3 +5408,187 @@ body {
     padding-bottom: 36px;
   }
 }
+
+/* ------------------------------------------- mirror cover (art-free editions)
+   An edition that ships no illustration uses two tilted glass planes in a
+   shared 3D stage with a mirrored floor, one plane per side of the matchup.
+   The planes are gradient glass: no artwork, no team mark, no lettering. The
+   stage is decorative and hidden from assistive technology; the hero inside the
+   cover stays the accessible name. */
+.mirror-cover {
+  background: radial-gradient(120% 130% at 50% -10%, #101a30 0%, #070b16 55%, #03050b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+.mirror-cover__stage {
+  inset: 0;
+  perspective: 1100px;
+  position: absolute;
+  z-index: -2;
+}
+
+.mirror-plane {
+  border-radius: 22px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  height: 62%;
+  opacity: 0.85;
+  position: absolute;
+  top: 6%;
+  width: 38%;
+}
+
+.mirror-plane--away {
+  background: linear-gradient(145deg, var(--mirror-away-from, #1b2a4a), var(--mirror-away-to, #8f9bb0));
+  left: 6%;
+  transform: rotateX(8deg) rotateY(20deg) translateZ(-20px);
+}
+
+.mirror-plane--home {
+  background: linear-gradient(215deg, var(--mirror-home-from, #0b2a4a), var(--mirror-home-to, #2f7d4f));
+  right: 6%;
+  transform: rotateX(8deg) rotateY(-20deg) translateZ(-20px);
+}
+
+/* The glass: one specular band across each plane. */
+.mirror-plane::after {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 58%);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  position: absolute;
+}
+
+/* The floor: the same two planes, flipped and faded out. */
+.mirror-plane--reflection {
+  bottom: 4%;
+  filter: blur(5px) saturate(1.15);
+  height: 26%;
+  opacity: 0.32;
+  top: auto;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0) 88%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0) 88%);
+}
+
+.mirror-plane--away.mirror-plane--reflection {
+  transform: rotateY(20deg) scaleY(-1);
+}
+
+.mirror-plane--home.mirror-plane--reflection {
+  transform: rotateY(-20deg) scaleY(-1);
+}
+
+.mirror-cover__sheen {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.16) 48%, rgba(255, 255, 255, 0) 66%);
+  inset: -20% -40%;
+  position: absolute;
+}
+
+/* The veil keeps the cover's text above the contrast floor over the glass. */
+.mirror-cover__veil {
+  background:
+    linear-gradient(90deg, rgba(4, 8, 16, 0.92) 0%, rgba(4, 8, 16, 0.72) 46%, rgba(4, 8, 16, 0.35) 100%),
+    linear-gradient(180deg, rgba(4, 8, 16, 0.35) 0%, rgba(4, 8, 16, 0) 40%, rgba(4, 8, 16, 0.7) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mirror-plane--away,
+  .mirror-plane--home {
+    animation: mirror-float 14s ease-in-out infinite alternate;
+  }
+
+  .mirror-plane--home {
+    animation-delay: -7s;
+  }
+
+  .mirror-cover__sheen {
+    animation: mirror-sheen 9s ease-in-out infinite;
+  }
+}
+
+@keyframes mirror-float {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes mirror-sheen {
+  from {
+    transform: translateX(-30%);
+  }
+
+  to {
+    transform: translateX(30%);
+  }
+}
+
+@media (max-width: 740px) {
+  .mirror-plane {
+    height: 46%;
+    width: 46%;
+  }
+
+  .mirror-plane--reflection {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- weekly injury report */
+.inj-report-group {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  margin: 26px 0 12px;
+  text-transform: uppercase;
+}
+
+.inj-report-meta {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 10px;
+}
+
+/* -------------------------------------------------------- in-page anchors */
+/* The sticky header and the score ticker cover the top of the viewport —
+   measured at 224px on a 1440px viewport and 191px at 390px — so an in-page
+   target has to clear both or its heading lands underneath the chrome. The
+   page's own anchors are the ones a reader arrives by: the hero action, the
+   game page's "See the injury board" link, the matchup-notes action and the
+   feature cover's primary action, which targets the game status, the calls or
+   the final result. */
+#week-report,
+#inj-cadence,
+#inactives,
+#sf-nyg-status,
+#matchup-notes,
+#game-status,
+#fantasy-calls,
+#game-result {
+  scroll-margin-top: 240px;
+}
+
+@media (max-width: 740px) {
+  #week-report,
+  #inj-cadence,
+  #inactives,
+  #sf-nyg-status,
+  #matchup-notes,
+  #game-status,
+  #fantasy-calls,
+  #game-result {
+    scroll-margin-top: 208px;
+  }
+}

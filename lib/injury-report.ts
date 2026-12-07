@@ -25,6 +25,16 @@ export type PracticeStatus = "DNP" | "LP" | "FP";
 export type Likelihood = "likely" | "questionable" | "doubtful" | "unlikely";
 export type Confidence = "high" | "medium" | "low";
 export type GameDesignation = "OUT" | "DOUBTFUL" | "QUESTIONABLE" | "NO_DESIGNATION";
+/** Published standing used to order the weekly report. Never inferred. */
+export type InjuryProminence = "starter" | "key" | "depth";
+/**
+ * What the sources say happened after an in-game injury.
+ *
+ * A player can come back and finish, come back briefly and then be ruled out,
+ * or not come back at all. Collapsing those into a yes/no would misstate the
+ * middle case, so they stay distinct and null means nothing established it.
+ */
+export type InGameReturn = "returned" | "did_not_return" | "returned_then_out";
 
 /** One player's injury as ESPN publishes it (live + build snapshot). */
 export interface EspnInjuryEntry {
@@ -66,6 +76,16 @@ export interface InjuryWatchEntry {
   note: string | null;
   sources: string[];
   social: string[];
+  /** The game an in-game announcement belongs to, when the row records one. */
+  gameId: string | null;
+  /** "remainder_of_game" for an in-game status; null otherwise. */
+  statusScope: string | null;
+  /** When the announcement was observed, exactly as published. */
+  observedAt: string | null;
+  /** True when the player came back into that game; null when not established. */
+  returnedToGame: InGameReturn | null;
+  /** Published standing used to order the weekly report; null when not established. */
+  prominence: InjuryProminence | null;
 }
 
 export interface InjuryResearchDoc {
@@ -129,6 +149,19 @@ export const injuryResearch: InjuryResearchDoc = {
     note: (row.note as string | null) ?? null,
     sources: (row.sources as string[]) ?? [],
     social: (row.social as string[]) ?? [],
+    gameId: (row.game_id as string | null) ?? null,
+    statusScope: (row.status_scope as string | null) ?? null,
+    observedAt: (row.observed_at as string | null) ?? null,
+    returnedToGame:
+      row.returned_to_game === "returned" ||
+      row.returned_to_game === "did_not_return" ||
+      row.returned_to_game === "returned_then_out"
+        ? row.returned_to_game
+        : null,
+    prominence:
+      row.prominence === "starter" || row.prominence === "key" || row.prominence === "depth"
+        ? row.prominence
+        : null,
   })),
 };
 
@@ -251,6 +284,140 @@ export function nextInjurySlot(now: Date = new Date()): { slot: InjurySlot; at: 
     }
   }
   return best;
+}
+
+/* --------------------------------------------------------- weekly report view */
+
+export interface WeeklyInjuryRow {
+  player: string;
+  teamSlug: string;
+  position: string | null;
+  injury: string | null;
+  note: string | null;
+  publishedStatus: GameDesignation | null;
+  designationPhase: "injury_report" | "in_game" | null;
+  designationDate: string | null;
+  gameId: string | null;
+  statusScope: string | null;
+  observedAt: string | null;
+  returnedToGame: InGameReturn | null;
+  prominence: InjuryProminence | null;
+  sources: string[];
+  /**
+   * True when the dated long-term ledger carries the same player and team.
+   *
+   * A player can be on injured reserve on the ledger's own review date and be
+   * hurt again in a later game, so the two records are both true and both
+   * published; the report says so rather than letting one silently win.
+   */
+  alsoInLedger: boolean;
+}
+
+/** One research watch row exactly as the board renders it. */
+export interface WatchBoardRow {
+  kind: "research";
+  player: string;
+  teamSlug: string;
+  position: string | null;
+  injury: string | null;
+  practice: InjuryWatchEntry["practice"];
+  publishedStatus: GameDesignation | null;
+  designationDate: string | null;
+  designationPhase: InjuryWatchEntry["designationPhase"];
+  returnedToGame: InGameReturn | null;
+  likelihood: Likelihood | null;
+  confidence: Confidence | null;
+  note: string | null;
+  sources: string[];
+  social: string[];
+}
+
+/**
+ * Map a published watch record onto the board row the page renders.
+ *
+ * A formal no-designation record keeps its practice history and is never
+ * graded: without this the row would inherit the practice model and publish an
+ * availability call the sources did not make. An in-game status describes the
+ * remainder of that game, so it is never graded either — a forward likelihood
+ * beside it would read as a call about the next game, and a practice-derived
+ * note would read as a sentence the sources did not write. The published
+ * confidence on an in-game row records how well the announcement is
+ * corroborated rather than a grade, so it is carried through as published and
+ * nothing is derived from practice.
+ */
+export function watchBoardRow(entry: InjuryWatchEntry): WatchBoardRow {
+  const model = likelihoodFromPractice(entry.practice);
+  const cleared = entry.publishedStatus === "NO_DESIGNATION";
+  const inGame = entry.designationPhase === "in_game";
+  return {
+    kind: "research",
+    player: entry.player,
+    teamSlug: entry.teamSlug,
+    position: entry.position,
+    injury: entry.injury,
+    practice: entry.practice,
+    publishedStatus: entry.publishedStatus,
+    designationDate: entry.designationDate,
+    designationPhase: entry.designationPhase,
+    returnedToGame: entry.returnedToGame,
+    likelihood: cleared || inGame ? null : entry.likelihood ?? model.likelihood,
+    confidence: cleared ? null : inGame ? entry.confidence : entry.confidence ?? model.confidence,
+    note: inGame ? entry.note : entry.note ?? model.basis,
+    sources: entry.sources,
+    social: entry.social,
+  };
+}
+
+const PROMINENCE_RANK: Record<InjuryProminence, number> = { starter: 0, key: 1, depth: 2 };
+
+/**
+ * The in-game suffix that keeps a player who came back from reading as out.
+ *
+ * An in-game status describes the remainder of that game, so a bare "OUT" or
+ * "QUESTIONABLE" is only half the fact. This states what the sources actually
+ * said about the player returning, and stays blank when nothing established it.
+ */
+export function inGameOutcome(returnedToGame: InGameReturn | null): string {
+  if (returnedToGame === "returned") return " · returned to the game";
+  if (returnedToGame === "did_not_return") return " · did not return";
+  if (returnedToGame === "returned_then_out") return " · returned briefly, then ruled out";
+  return "";
+}
+
+/**
+ * The week's verified announcements, starters and key players first.
+ *
+ * A row whose standing was not published sorts last: the order never promotes
+ * a player on a guess.
+ */
+export function weeklyInjuryReport(): WeeklyInjuryRow[] {
+  const ledgerKeys = new Set(injuryResearch.ledger.map((row) => `${row.teamSlug}:${row.player}`));
+  return injuryResearch.watch
+    .map((row) => ({
+      player: row.player,
+      teamSlug: row.teamSlug,
+      position: row.position,
+      injury: row.injury,
+      note: row.note,
+      publishedStatus: row.publishedStatus,
+      designationPhase: row.designationPhase,
+      designationDate: row.designationDate,
+      gameId: row.gameId,
+      statusScope: row.statusScope,
+      observedAt: row.observedAt,
+      returnedToGame: row.returnedToGame,
+      prominence: row.prominence,
+      sources: row.sources,
+      alsoInLedger: ledgerKeys.has(`${row.teamSlug}:${row.player}`),
+    }))
+    .sort((a, b) => {
+      const rank = (row: WeeklyInjuryRow) => (row.prominence ? PROMINENCE_RANK[row.prominence] : 3);
+      return (
+        rank(a) - rank(b) ||
+        a.teamSlug.localeCompare(b.teamSlug) ||
+        a.player.localeCompare(b.player)
+      );
+    });
 }
 
 /* -------------------------------------------------------------- page helpers */

@@ -67,12 +67,13 @@ test("the feed note never infers an outcome from the clock", () => {
 test("only the published fixtures carry an edition", () => {
   assert.ok(getFeatureEdition("401873096"), "the Week 13 Thursday fixture has an edition");
   assert.ok(getFeatureEdition("401873095"), "the Week 13 Sunday fixture has an edition");
+  assert.ok(getFeatureEdition("401873108"), "the Week 13 Monday fixture has an edition");
   assert.equal(getFeatureEdition("401873009"), null);
   assert.equal(getFeatureEdition("not-a-game"), null);
 });
 
 test("the editions carry no projection, odds, ownership or implied probability", () => {
-  for (const gameId of ["401873096", "401873095"]) {
+  for (const gameId of ["401873096", "401873095", "401873108"]) {
     const edition = getFeatureEdition(gameId);
     assert.ok(edition);
     const text = JSON.stringify(edition);
@@ -86,10 +87,28 @@ test("an edition states its own verification time and its own side accents", () 
   const sunday = getFeatureEdition("401873095");
   assert.ok(sunday);
   assert.match(sunday.verifiedAt, /PT, Dec 6, 2026$/);
-  assert.deepEqual(sunday.art.accents, {
+  assert.deepEqual(sunday.art?.accents, {
     away: ["#aa0000", "#b3995d"],
     home: ["#3156a4", "#a71930"],
   });
   // The Thursday edition supplies no accents, so its cover keeps the defaults.
-  assert.equal(getFeatureEdition("401873096")?.art.accents, undefined);
+  assert.equal(getFeatureEdition("401873096")?.art?.accents, undefined);
+});
+
+test("an art-free edition carries its accents at the edition level", () => {
+  const monday = getFeatureEdition("401873108");
+  assert.ok(monday);
+  // No illustration means the mirror cover, which reads the edition accents.
+  assert.equal(monday.art, undefined);
+  assert.deepEqual(monday.accents, {
+    away: ["#041E42", "#869397"],
+    home: ["#002244", "#69BE28"],
+  });
+  assert.match(monday.verifiedAt, /PT, Dec 7, 2026$/);
+  // No calls and no watch list means no start/sit board, no fantasy-desk link
+  // and no watch-list heading to render.
+  assert.equal(monday.calls, undefined);
+  assert.equal(monday.callsScope, undefined);
+  assert.equal(monday.drives, undefined);
+  assert.equal(monday.fantasyDeskUrl, undefined);
 });
