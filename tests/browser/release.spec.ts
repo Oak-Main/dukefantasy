@@ -6,6 +6,7 @@ const snapshot = JSON.parse(
   readFileSync(new URL(`../../data/content-refresh/${manifest.snapshot}`, import.meta.url), "utf8"),
 );
 const editorial = JSON.parse(readFileSync(new URL("../../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
+const research = JSON.parse(readFileSync(new URL("../../data/injury-research/current.json", import.meta.url), "utf8"));
 const deployment = JSON.parse(readFileSync(new URL("../../wrangler.deploy.jsonc", import.meta.url), "utf8"));
 const homepageFixture = snapshot.schedule.find((game: { id: string }) => game.id === "401873095");
 const expectHomepageCover =
@@ -30,25 +31,39 @@ const slateTeams = snapshot.schedule
   .filter((game: { week: number }) => game.week === weekInPlay)
   .flatMap((game: { awaySlug: string; homeSlug: string }) => [game.awaySlug, game.homeSlug]);
 
+// The game page labels this report "archived" once the fixture is live or final,
+// which is how HubApp renders it; the injury board always publishes the live record.
+const fortyNinersGiants = snapshot.schedule.find((game: { id: string }) => game.id === "401873095");
+const gamePageReportName = fortyNinersGiants?.status === "live" || fortyNinersGiants?.status === "final"
+  ? "Archived pregame injury report: 49ers at Giants"
+  : "Week 13 injury report: 49ers at Giants";
+const coveredTeams = new Set(research.watch.map((row: { team_slug: string }) => row.team_slug));
+const uncoveredTeam: string = editorial.byes.find((slug: string) => !coveredTeams.has(slug)) ?? "";
+
 test("Week 13 game-day lists and dated designations appear across the game and injury board", async ({ page }) => {
   await page.goto("/games/401873095");
+  const gameReport = page.getByRole("region", { name: gamePageReportName });
+  const gameSanFrancisco = gameReport.getByRole("list", { name: "San Francisco 49ers game-day inactives" });
+  const gameNewYork = gameReport.getByRole("list", { name: "New York Giants game-day inactives" });
+  await expect(gameSanFrancisco.getByRole("listitem")).toHaveCount(5);
+  await expect(gameNewYork.getByRole("listitem")).toHaveCount(6);
+  await expect(gameReport.getByText("Brock Purdy — Removed from injury report")).toBeVisible();
+  await expect(gameReport.getByText("Dec. 5, 2026")).toBeVisible();
+  await expect(gameReport.getByRole("link", { name: "NFL Saturday update" })).toBeVisible();
+  await expect(gameReport.getByText(/Friday status .*Questionable\. Did not travel/)).toBeVisible();
+  await gameReport.getByRole("link", { name: "See the injury board" }).click();
+  await expect(page).toHaveURL(/\/injuries#sf-nyg-status$/);
+
   const report = page.getByRole("region", { name: "Week 13 injury report: 49ers at Giants" });
   const sanFrancisco = report.getByRole("list", { name: "San Francisco 49ers game-day inactives" });
   const newYork = report.getByRole("list", { name: "New York Giants game-day inactives" });
-  await expect(sanFrancisco.getByRole("listitem")).toHaveCount(5);
-  await expect(newYork.getByRole("listitem")).toHaveCount(6);
-  await expect(report.getByText("Brock Purdy — Removed from injury report")).toBeVisible();
-  await expect(report.getByText("Dec. 5, 2026")).toBeVisible();
-  await expect(report.getByRole("link", { name: "NFL Saturday update" })).toBeVisible();
-  await expect(report.getByText(/Friday status .*Questionable\. Did not travel/)).toBeVisible();
-  await report.getByRole("link", { name: "See the injury board" }).click();
-  await expect(page).toHaveURL(/\/injuries#sf-nyg-status$/);
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
   await expect(page.getByText(/Latest dated observation 2026-12-06/)).toBeVisible();
   await expect(sanFrancisco.getByRole("listitem")).toHaveCount(5);
   await expect(newYork.getByRole("listitem")).toHaveCount(6);
+
   const filter = page.getByLabel("Filter by team", { exact: true });
   await expect(async () => {
     await filter.selectOption("new-york-giants");
@@ -57,8 +72,20 @@ test("Week 13 game-day lists and dated designations appear across the game and i
   await expect(sanFrancisco).toHaveCount(0);
   await expect(newYork.getByRole("listitem")).toHaveCount(6);
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
+
+  // The weekly report narrows with the same page filter as every other section.
   await filter.selectOption("green-bay-packers");
   await expect(report).toHaveCount(0);
+  const weeklyCards = page.locator("#week-report .research-card");
+  await expect(weeklyCards).toHaveCount(research.watch.filter((row: { team_slug: string }) => row.team_slug === "green-bay-packers").length);
+  for (const card of await weeklyCards.allInnerTexts()) {
+    expect(card).toContain("Green Bay");
+  }
+
+  expect(uncoveredTeam, "a Week 13 bye team has no weekly report row").not.toBe("");
+  await filter.selectOption(uncoveredTeam);
+  await expect(weeklyCards).toHaveCount(0);
+  await expect(page.locator("#week-report")).toContainText(/No Week \d+ injuries published for this team\./);
 });
 
 test("a final score labels the pregame 49ers–Giants report as archived", async ({ page }) => {
@@ -190,9 +217,12 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
     expect(text).toMatch(/Injury desk · Week 13 and archives/i);
-    expect(text).toMatch(/October 28, 2026 Week 8 Thursday watch/); expect(text).toMatch(/October 20/);
+    expect(text).toMatch(/Week 13 injury report/);
+    expect(text).toMatch(/Starters and key players/i);
+    // The long-term ledger keeps its own October 20 review date.
+    expect(text).toMatch(/2026-10-20/);
     expect(text).not.toMatch(/Verified weekly/i);
-    expect(text).toMatch(/Official Week 8 designation: QUESTIONABLE/);
+    expect(text).toMatch(/Official Week 13 in-game status: OUT/);
     expect(text).toMatch(/no Week 8 game-day inactive lists/);
   } else if (path === "/fantasy-desk") {
     expect(text).toMatch(new RegExp(`Week ${editionWeek} waiver board not published`, "i"));

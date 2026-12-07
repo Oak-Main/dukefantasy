@@ -288,9 +288,94 @@ const fortyNinersAtGiants: FeatureEdition = {
   },
 };
 
+/**
+ * Monday Night Football, Dallas at Seattle.
+ *
+ * This edition ships no illustration, so it renders the mirror cover. It also
+ * ships no fantasy calls and no watch list: neither was requested, and a
+ * start/sit board here would be advice this page has no basis to give.
+ */
+const cowboysAtSeahawks: FeatureEdition = {
+  gameId: "401873108",
+  eyebrow: "Week 13 · Monday Night Football",
+  kickoffLine: "Mon, Dec 7, 2026 · 5:15\u00a0p.m. PT / 8:15\u00a0p.m. ET",
+  venueLine: "Lumen Field · Seattle, WA",
+  deck: "Seattle enters 6–5 and 4–2 at home as the defending Super Bowl champion: the Seahawks beat New England 29–13 in Super Bowl LX on Feb 8, 2026, with Kenneth Walker III as MVP and Mike Macdonald as head coach. Dallas enters 5–7 and 3–2 on the road, scoring 31.3 points a game while allowing 29.3.",
+  watchLabel: "Watch on ESPN and ABC",
+  watchNote: "ESPN and ABC carry Monday Night Football at 8:15 p.m. ET; NFL+ is listed for phones and tablets.",
+  watchUrl: "https://www.nfl.com/games/cowboys-at-seahawks-2026-reg-13",
+
+  statsLabel: "Through Week 12 · NFL Week 13 capsules",
+  stats: [
+    // Two publishers disagree on this rank, so the card states the union rather
+    // than picking one. See the team-figures evidence entry.
+    { value: "31.3", unit: "points scored per game", team: "Dallas", rank: "1st or 2nd in the NFL", side: "away" },
+    { value: "29.3", unit: "points allowed per game", team: "Dallas", rank: "30th in the NFL", side: "away" },
+    { value: "17.7", unit: "points allowed per game", team: "Seattle", rank: "4th in the NFL", side: "home" },
+  ],
+
+  notesLabel: "Matchup notes",
+  notesTitle: "What each side is solving for",
+  notes: [
+    {
+      side: "away",
+      team: "Dallas",
+      question: "Whether the offense can outrun a defense that has allowed 20-plus points for 19 straight games",
+      body: "Dallas has allowed 20 or more points in 19 consecutive games, the longest active streak in the NFL, and sits 30th at 29.3 points allowed per game and 32nd against the run at 144.6 yards per game. The offense is the counterweight: 31.3 points per game, a 46.4% third-down rate that is third in the league, and a touchdown on 79.2% of red-zone trips, second in the NFL. CeeDee Lamb has 1,242 receiving yards. The availability picture removes Jake Ferguson (knee/ankle), Jonathan Mingo (ankle), KaVontae Turpin (toe), T.J. Bass (knee) and L.T. Overton (shoulder), all ruled out; Tyler Booker (ankle) and Malachi Lawrence (ankle) are questionable.",
+    },
+    {
+      side: "home",
+      team: "Seattle",
+      question: "How the backfield replaces Jadarian Price",
+      body: "Price, a first-round rookie, tore his ACL in Thursday's practice and will have season-ending surgery, so Zach Charbonnet and Emanuel Wilson carry the ground game. That puts more on Sam Darnold, who was sacked a franchise-record nine times in the 20–17 loss to San Francisco and is 12 touchdowns to 11 interceptions in eight games. Jaxon Smith-Njigba leads the league with 1,345 receiving yards and 11 touchdown catches and accounts for 53% of Seattle's receiving yards. The defense is the foundation: 17.7 points allowed per game, fourth in the NFL, and no 100-yard rusher allowed in 40 consecutive games, the longest active streak in the league. Ruled out are Price, Anthony Bradford (knee), Abraham Lucas (ankle) and Jarran Reed (toe); Cooper Kupp (hip) and Quenton Nelson (knee) carry no game designation.",
+    },
+  ],
+
+  history:
+    "Past results: Dallas leads the all-time series 12–10 and the regular-season series 11–9. The teams last met on Nov 30, 2023, when Dallas won 41–35 at AT&T Stadium; their previous Monday night meeting was Dec 6, 2004, when Dallas won 43–39 in Seattle.",
+
+  evidenceLabel: "Sources and verification",
+  evidence: [
+    {
+      label: "Matchup, records and kickoff",
+      detail:
+        "ESPN's scoreboard and summary for event 401873108 and NFL.com's game page agree on the fixture, the 8:15 p.m. ET kickoff, Lumen Field, the ESPN and ABC broadcast, and both records (Dallas 5–7, home 2–5, road 3–2; Seattle 6–5, home 4–2, road 2–3).",
+    },
+    {
+      label: "Team figures and ranks",
+      detail:
+        "Values are corroborated by ESPN and NFL.com. Ranks are as published by the Dallas Morning News and NFL.com's game panel, and the publishers disagree in places. Dallas' scoring average is called second in the NFL by the Morning News, NFL-leading by the AP, and 31.2 (first) by NFL.com, so the card says 1st or 2nd. Dallas' total offense is ranked sixth and fourth; Seattle's is ranked 18th and 17th. Seattle's yards allowed differ by methodology between the Morning News (243.5 total, 155.5 passing) and ESPN (259.5 total, 171.5 passing), so neither figure is published on this page. Dallas' third-down rate and red-zone rate rest on the Morning News alone.",
+    },
+    {
+      label: "Defending champions",
+      detail:
+        "CNN and CBS News both report Seattle's 29–13 win over New England in Super Bowl LX on Feb 8, 2026 at Levi's Stadium, with Kenneth Walker III as MVP and Mike Macdonald as head coach. The two recaps differ on Seattle's sack count (six and seven); no sack figure is published here.",
+    },
+    {
+      label: "Official injury reports",
+      detail:
+        "NFL.com's Week 13 injury report (published Dec 2, 2026, updated Dec 5) and the Seahawks' own Week 13 report (Dec 5) agree on the designations for both teams, and ESPN's team injury pages corroborate each one. ESPN's status chip for Malachi Lawrence reads IR-R while its note and the league report list him questionable; this page follows the league report.",
+    },
+    {
+      label: "Game-day inactives",
+      detail:
+        "Pending — the official list had not been published at the latest verified check. It is released about 90 minutes before kickoff, and this page does not list inactives until it is.",
+    },
+    {
+      label: "Sources that could not be used",
+      detail:
+        "Pro-Football-Reference and apnews.com returned Cloudflare challenges and were not worked around; the AP preview copy was read on ESPN's preview page instead. NFL.com's defense/scoring and offense/rushing team-stat pages returned an unrendered script shell, so no rank on this page comes from them.",
+    },
+  ],
+  verifiedAt: "4:21 a.m. PT, Dec 7, 2026",
+
+  accents: { away: ["#041E42", "#869397"], home: ["#002244", "#69BE28"] },
+};
+
 const featureEditions: Record<string, FeatureEdition> = {
   [chiefsAtRams.gameId]: chiefsAtRams,
   [fortyNinersAtGiants.gameId]: fortyNinersAtGiants,
+  [cowboysAtSeahawks.gameId]: cowboysAtSeahawks,
 };
 
 /** The published feature cover for a fixture, or null when the page is the standard game page. */

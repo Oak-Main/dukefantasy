@@ -62,6 +62,8 @@ export function homepageFeature(releaseFlag: string | undefined) {
   if (!away || !home) return null;
 
   const art = edition.art;
+  // Fail closed: an edition that ships no artwork has no homepage cover.
+  if (!art) return null;
   // Above 741px the band is wide enough to pan, so it serves the panoramic
   // slice; an edition without one falls back to the 16:9 landscape set.
   const wide =

@@ -186,14 +186,66 @@ test("the 49ers–Giants feature cover ships in the initial HTML with its own ac
   assert.match(cover, /\/images\/49ers-giants-hero-portrait-800\.avif/);
   assert.match(cover, /--cover-away-from:#aa0000/);
   assert.match(cover, /--cover-home-from:#3156a4/);
-  assert.match(html, /class="feature-cta__primary" href="#fantasy-calls"/);
-  assert.match(html, /class="feature-cta__secondary" href="https:\/\/www\.fox\.com\/sports\/football\/nfl\/watch-49ers-vs-giants-dec-06-2026"/);
-  assert.match(html, /id="fantasy-calls"/);
   assert.match(html, /id="sf-nyg-status"/);
+
+  // The pregame modules leave with kickoff. Once the fixture is final the
+  // primary action points at the result and the start/sit board is gone, so
+  // these assertions follow the published status rather than the calendar.
+  const fixture = currentSnapshot().schedule.find((game) => game.id === "401873095");
+  if (fixture?.status === "final") {
+    assert.match(html, /class="feature-cta__primary" href="#game-result"/);
+    assert.doesNotMatch(html, /id="fantasy-calls"/);
+  } else {
+    assert.match(html, /class="feature-cta__primary" href="#fantasy-calls"/);
+    assert.match(html, /class="feature-cta__secondary" href="https:\/\/www\.fox\.com\/sports\/football\/nfl\/watch-49ers-vs-giants-dec-06-2026"/);
+    assert.match(html, /id="fantasy-calls"/);
+  }
 
   // The Thursday cover supplies no accents, so it keeps the default colours.
   const tnf = (await (await fetchRoute("/games/401873096")).text()).replaceAll("<!-- -->", "");
   assert.doesNotMatch(tnf, /--cover-away-from/);
+});
+
+test("the Cowboys–Seahawks mirror cover ships without artwork, calls or a watch list", async () => {
+  const html = (await (await fetchRoute("/games/401873108")).text()).replaceAll("<!-- -->", "");
+  const cover = html.match(/<section class="feature-cover mirror-cover"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(cover, "the mirror cover is present in the initial HTML");
+  assert.match(cover, /Week 13 · Monday Night Football/);
+  assert.match(cover, /5:15[\s\u00a0]*p\.m\. PT/);
+  assert.match(cover, /Lumen Field/);
+
+  // The stage is decorative: two tilted glass planes and their mirrored floor.
+  assert.match(cover, /mirror-plane--away/);
+  assert.match(cover, /mirror-plane--home/);
+  assert.match(cover, /mirror-plane--reflection/);
+  // The edition's own accents drive the planes; no illustration is requested.
+  assert.match(cover, /--mirror-away-from:#041E42/);
+  assert.match(cover, /--mirror-home-from:#002244/);
+
+  // The contract is that this edition ships no cover artwork, so assert the
+  // absence and not only the presence of the planes: no <picture>, no cover
+  // figure, and no image inside the decorative stage. Every image left in the
+  // cover is one of the game hero's own team monograms.
+  assert.doesNotMatch(cover, /<picture/);
+  assert.doesNotMatch(cover, /feature-cover__art/);
+  const stage = cover.match(/<div class="mirror-cover__stage"[\s\S]*?<\/div>/)?.[0] ?? "";
+  assert.ok(stage, "the decorative stage is present");
+  assert.doesNotMatch(stage, /<img/);
+  const coverImages = [...cover.matchAll(/<img[^>]*>/g)].length;
+  const heroMonograms = [...cover.matchAll(/monogram--img/g)].length;
+  assert.ok(coverImages > 0, "the hero still renders its team monograms");
+  assert.equal(coverImages, heroMonograms, "every image in the cover is a hero monogram, never cover artwork");
+
+  // No calls and no watch list means no start/sit board, no watch-list heading
+  // and no fantasy-desk link to render.
+  assert.doesNotMatch(html, /id="fantasy-calls"/);
+  assert.doesNotMatch(html, /feature-calls/);
+  assert.doesNotMatch(html, /feature-drives/);
+
+  // With no calls to point at, the pregame action falls back to the notes.
+  assert.match(html, /class="feature-cta__primary" href="#matchup-notes"/);
+  assert.match(html, /id="matchup-notes"/);
+  assert.match(html, /Latest verified check: 4:21 a\.m\. PT, Dec 7, 2026\./);
 });
 
 test("both 49ers–Giants reports render the complete game-day lists and dated designations", async () => {
@@ -376,7 +428,9 @@ test("injury tables server-render complete mobile labels and scoped column relat
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Injury desk · Week 13 and archives/);
-  assert.match(html, /October 28, 2026 Week 8 Thursday watch/);
+  // The weekly report leads the page above the archived boards.
+  assert.match(html, /id="week-report"/);
+  assert.match(html, /Week 13 injury report/);
   assert.doesNotMatch(html, /Injury desk · Verified weekly/);
   const structures = [
     ["inj-ledger-title", ["Player", "Team", "Pos", "Status", "Weeks out", "Detail", "Sources"]],
@@ -499,20 +553,29 @@ test("simulation API rejects invalid scenario participants and caps work", async
 });
 
 
-test("official OUT designation replaces a prior questionable likelihood badge", async () => {
+test("an official in-game status replaces a likelihood badge instead of inventing one", async () => {
+  const injury = JSON.parse(readFileSync(new URL("../data/injury-research/current.json", import.meta.url), "utf8"));
+  const official = injury.watch.find(
+    (row) => row.published_status === "OUT" && row.designation_phase === "in_game" && row.returned_to_game === "did_not_return",
+  );
+  assert.ok(official, "the published report carries an official in-game OUT that did not return");
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
-  const row = [...html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(match => match[0]).find(row => row.includes("Jaelan Phillips"));
-  assert.ok(row, "Jaelan Phillips watch row renders");
+  const table = html.match(/<table[^>]*aria-labelledby="inj-watch-title"[^>]*>([\s\S]*?)<\/table>/)?.[1] ?? "";
+  const row = [...table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map((match) => match[0]).find((row) => row.includes(official.player));
+  assert.ok(row, `${official.player} watch row renders`);
   assert.match(html, /Full review as of/);
   assert.match(html, /Latest dated observation/);
-  assert.match(html, /2026-10-28/);
   const text = row.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-  assert.match(text, /Official Week 8 designation: OUT/);
-  assert.match(text, /UNLIKELY/);
-  assert.match(text, /high conf/);
-  assert.doesNotMatch(text, /QUESTIONABLE/);
+  assert.match(text, /Official Week 13 in-game status: OUT · did not return/);
+  assert.match(text, new RegExp(official.designation_date));
+  // An in-game status describes the remainder of that game, so it carries no
+  // practice participation and no forward likelihood. The board grades nothing
+  // rather than guessing, and never relabels the scope.
+  assert.match(row, /inj-pill--none[^>]*>Not graded/);
+  assert.doesNotMatch(row, /inj-pill--(?:likely|q|out)\b/);
+  assert.doesNotMatch(text, /remainder of this game/);
 });
 
 test("Week 8 watch never relabels historical in-game OUT as a current designation", async () => {
@@ -542,18 +605,29 @@ test("dated reserve verification advances the latest observation while retaining
   assert.ok(text.includes(`Status checked ${reinstatement.asOf}`));
 });
 
-test("a formal no-designation record retains practice history without inferring an availability grade", async () => {
+test("a formal no-designation record keeps its practice history and the live board never invents a grade", async () => {
+  // The Week 13 sweep publishes in-game announcements only, so no pregame
+  // clearance exists to render. The record stays in the Week 8 archive, the
+  // mapping itself is proven against it in tests/domain.test.ts, and the live
+  // board is checked for the same never-guess rule on its own rows.
+  const archive = JSON.parse(readFileSync(new URL("../data/injury-research/archive/week8-through-2026-10-28.json", import.meta.url), "utf8"));
+  const cleared = archive.watch.find(row => row.published_status === "NO_DESIGNATION" && Object.values(row.practice ?? {}).some(status => status === "LP" || status === "DNP"));
+  assert.ok(cleared, "the archived Week 8 report keeps a cleared record with earlier limited/missed participation");
+  assert.equal(cleared.designation_week, 8);
+
   const injury = JSON.parse(readFileSync(new URL("../data/injury-research/current.json", import.meta.url), "utf8"));
-  const cleared = injury.watch.find(row => row.published_status === "NO_DESIGNATION" && Object.values(row.practice ?? {}).some(status => status === "LP" || status === "DNP"));
-  assert.ok(cleared, "a cleared record with earlier limited/missed participation exercises the fallback");
+  const ungraded = injury.watch.filter(row => row.likelihood == null);
+  assert.ok(ungraded.length > 0, "the published report has rows that carry no availability call");
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
-  const row = [...html.matchAll(/<tr\b[\s\S]*?<\/tr>/g)].find(match => match[0].includes(cleared.player))?.[0];
-  assert.ok(row, "the player remains on the sourced watch");
-  assert.match(row, /NO DESIGNATION/);
-  assert.match(row, /inj-practice--(?:lp|dnp)/);
-  assert.match(row, /inj-pill--none[^>]*>Not graded/);
+  const table = html.match(/<table[^>]*aria-labelledby="inj-watch-title"[^>]*>([\s\S]*?)<\/table>/)?.[1] ?? "";
+  const rows = [...table.matchAll(/<tr class="db-data-row">([\s\S]*?)<\/tr>/g)].map(match => match[0]);
+  for (const entry of ungraded) {
+    const row = rows.find(row => row.includes(entry.player));
+    assert.ok(row, `${entry.player} remains on the sourced watch`);
+    assert.match(row, /inj-pill--none[^>]*>Not graded/, `${entry.player} must not be graded without a published call`);
+  }
 });
 
 test("Week 7 archive query renders Week 7 finals before hydration", async () => {

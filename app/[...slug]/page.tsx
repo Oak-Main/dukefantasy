@@ -202,7 +202,8 @@ export async function generateMetadata(props: RoutePageProps): Promise<Metadata>
   const title = copy?.title ?? existing.title ?? `${slug[0].replaceAll("-", " ")} — NFL`;
   const description = copy?.description ?? existing.description ?? brand.description;
   const feature = slug[0] === "games" && slug[1] ? getFeatureEdition(slug[1]) : null;
-  const shareImage = feature
+  // An art-free edition publishes no share image rather than a broken one.
+  const shareImage = feature?.art
     ? [
         {
           url: `${brand.siteUrl}${feature.art.shareImage}`,

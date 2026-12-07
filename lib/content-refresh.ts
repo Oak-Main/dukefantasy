@@ -51,6 +51,13 @@ export interface ModuleSource { sourceAsOf: string | null; fetchedAt: string | n
 export const moduleSources: Record<string, ModuleSource> = editorial.moduleSources;
 export const fantasyResearchAsOf = moduleSources.fantasy.sourceAsOf;
 export const resultsAsOf = moduleSources.schedule.sourceAsOf;
+/* The weekly injury report ships inside the generated dataset, so its coverage
+   is read from the data instead of restated in prose that the next edition
+   would leave wrong. */
+const injuryDoc = (nfl as { injuryResearch?: { week?: number | null; watch?: Array<{ team_slug?: string }> } }).injuryResearch ?? {};
+export const injuryReportWeek = injuryDoc.week ?? null;
+export const injuryReportRows = injuryDoc.watch?.length ?? 0;
+export const injuryReportTeams = new Set((injuryDoc.watch ?? []).map(row => row.team_slug)).size;
 export interface InactiveReport {
   gameId: string;
   week: number;
@@ -92,7 +99,7 @@ export function sourceFreshness(sourceAsOf: string | null, now = new Date(), max
 export function contentSourceModules(now = new Date(), sources = moduleSources) {
   return [
     { id: "schedule", label: "Schedule, results & standings", note: `${seasonFinals} season finals and 32 team records. ${lastCompletedWeek ? `Results are complete through Week ${lastCompletedWeek}.` : "The opening slate is in progress."} The Week ${refreshWeek} edition has ${editionGames.length} games and ${byeTeams.length} byes. Later fixtures can change.`, hours: 48 },
-    { id: "injuries", label: "Injury research", note: "Full ledger review remains October 20. Week 8 Thursday watch covers CAR/GB only, with October 28 designations and dated practice estimates. McLaurin IR and Newton practice window are partial updates. No all-team recertification. Two publishers can share an upstream feed.", hours: 24 },
+    { id: "injuries", label: "Injury research", note: `Full ledger review remains ${sources.injuries.sourceAsOf ?? "unpublished"}. ${injuryReportWeek ? `The Week ${injuryReportWeek} report covers ${injuryReportRows} players across ${injuryReportTeams} teams, each carried by at least two publisher families on its own source date.` : "No weekly report is published."} No all-team recertification. Two publishers can share an upstream feed.`, hours: 24 },
     { id: "inactives", label: "Week 7 game-day inactives", note: "Only published, two-source team lists appear. Missing lists do not imply active status. Emergency third quarterbacks remain separately labeled.", hours: 24 },
     { id: "fantasy", label: "Fantasy decision boards", note: "Each decision board carries its own week and source date. The October 20 half-PPR redraft edition is archived. Ownership, usage and numeric projections require separate verification.", hours: 48 },
     { id: "transactions", label: "Transaction wire", note: transactionCoverage, hours: 48 },
