@@ -231,6 +231,25 @@ test("the Cowboys–Seahawks mirror cover ships without artwork, calls or a watc
   const stage = cover.match(/<div class="mirror-cover__stage"[\s\S]*?<\/div>/)?.[0] ?? "";
   assert.ok(stage, "the decorative stage is present");
   assert.doesNotMatch(stage, /<img/);
+  // The slice is lazy, so a nested div inside the stage would truncate it and
+  // the no-image assertion above would pass over a shorter string than the
+  // stage really is. Assert the stage's own parts inside the slice, and that
+  // nothing in it opens another div.
+  const stageInner = stage.replace(/^<div class="mirror-cover__stage"[^>]*>/, "");
+  assert.doesNotMatch(stageInner, /<div/, "the stage stays span-only");
+  for (const part of [
+    "mirror-plane--away",
+    "mirror-plane--home",
+    "mirror-plane--reflection",
+    "mirror-cover__beam--away",
+    "mirror-cover__beam--home",
+    "mirror-cover__horizon",
+    "mirror-cover__floor",
+    "mirror-cover__sheen",
+    "mirror-cover__veil",
+  ]) {
+    assert.ok(stageInner.includes(part), `the stage slice still contains ${part}`);
+  }
   const coverImages = [...cover.matchAll(/<img[^>]*>/g)].length;
   const heroMonograms = [...cover.matchAll(/monogram--img/g)].length;
   assert.ok(coverImages > 0, "the hero still renders its team monograms");

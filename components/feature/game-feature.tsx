@@ -144,12 +144,17 @@ export function FeatureCover({
 }
 
 /**
- * Art-free feature cover: two tilted glass planes in a shared 3D stage with a
- * mirrored floor, one plane per side of the matchup.
+ * Art-free feature cover: two tilted glass planes standing on a mirrored floor
+ * in a shared 3D stage, one plane per side of the matchup, under two soft
+ * light beams.
  *
  * The planes are gradient glass — no illustration, no team mark, no lettering —
  * and the hero passed as children stays the accessible name. It reuses the
  * feature-cover typography so a mirror edition reads like every other cover.
+ *
+ * The stage is decorative and stays span-only: `tests/rendered-html.test.mjs`
+ * slices it with a lazy `<div …>[\s\S]*?</div>` to assert that no image ever
+ * enters it, so a nested div would truncate that slice and weaken the check.
  */
 export function FeatureMirrorCover({
   edition,
@@ -177,8 +182,12 @@ export function FeatureMirrorCover({
   return (
     <section className="feature-cover mirror-cover" style={style}>
       <div className="mirror-cover__stage" aria-hidden="true">
+        <span className="mirror-cover__beam mirror-cover__beam--away" />
+        <span className="mirror-cover__beam mirror-cover__beam--home" />
         <span className="mirror-plane mirror-plane--away" />
         <span className="mirror-plane mirror-plane--home" />
+        <span className="mirror-cover__horizon" />
+        <span className="mirror-cover__floor" />
         <span className="mirror-plane mirror-plane--away mirror-plane--reflection" />
         <span className="mirror-plane mirror-plane--home mirror-plane--reflection" />
         <span className="mirror-cover__sheen" />
