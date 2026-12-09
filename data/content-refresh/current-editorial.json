@@ -7883,18 +7883,6 @@
       "asOf": "2026-10-28",
       "checkedAt": "2026-10-28T20:34:19Z",
       "note": "October 28 designated return to practice opens a 21-day window. Remains on Reserve/Injured until an actual activation; no Week 8 clearance."
-    },
-    {
-      "player": "Michael Penix Jr.",
-      "team_slug": "atlanta-falcons",
-      "status": "IR",
-      "sources": [
-        "https://www.atlantafalcons.com/news/falcons-qb-michael-penix-jr-injured-reserve",
-        "https://www.nfl.com/news/falcons-michael-penix-jr-shoulder-injured-reserve"
-      ],
-      "asOf": "2026-12-09",
-      "checkedAt": "2026-12-09T23:54:35.290Z",
-      "note": "Atlanta placed Penix on injured reserve on Dec. 9 after a left shoulder injury."
     }
   ],
   "moduleSources": {
