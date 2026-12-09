@@ -60,7 +60,13 @@ test("Week 13 game-day lists and dated designations appear across the game and i
   await expect(report.getByText("Cam Skattebo — Out")).toBeVisible();
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
-  await expect(page.getByText(/Latest dated observation 2026-12-06/)).toBeVisible();
+  const latestObservation = [
+    "2026-12-06",
+    ...editorial.practiceReports.map((row: { date: string }) => row.date),
+    ...research.watch.map((row: { designation_date?: string }) => row.designation_date).filter(Boolean),
+    ...editorial.reserveStatuses.map((row: { asOf?: string }) => row.asOf).filter(Boolean),
+  ].sort().at(-1);
+  await expect(page.getByText(new RegExp(`Latest dated observation ${latestObservation}`))).toBeVisible();
   await expect(sanFrancisco.getByRole("listitem")).toHaveCount(5);
   await expect(newYork.getByRole("listitem")).toHaveCount(6);
 
