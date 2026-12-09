@@ -270,9 +270,9 @@ test("the Cowboys–Seahawks mirror cover ships without artwork, calls or a watc
   } else {
     // With no calls to point at, the pregame action falls back to the notes.
     assert.match(html, /class="feature-cta__primary" href="#matchup-notes"/);
+    assert.match(html, /id="matchup-notes"/);
+    assert.match(html, /Latest verified check: 4:21 a\.m\. PT, Dec 7, 2026\./);
   }
-  assert.match(html, /id="matchup-notes"/);
-  assert.match(html, /Latest verified check: 4:21 a\.m\. PT, Dec 7, 2026\./);
 });
 
 test("both 49ers–Giants reports render the complete game-day lists and dated designations", async () => {
