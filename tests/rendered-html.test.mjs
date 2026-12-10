@@ -261,10 +261,18 @@ test("the Cowboys–Seahawks mirror cover ships without artwork, calls or a watc
   assert.doesNotMatch(html, /feature-calls/);
   assert.doesNotMatch(html, /feature-drives/);
 
-  // With no calls to point at, the pregame action falls back to the notes.
-  assert.match(html, /class="feature-cta__primary" href="#matchup-notes"/);
-  assert.match(html, /id="matchup-notes"/);
-  assert.match(html, /Latest verified check: 4:21 a\.m\. PT, Dec 7, 2026\./);
+  const fixture = currentSnapshot().schedule.find((game) => game.id === "401873108");
+  assert.ok(fixture, "Dallas?Seattle stays in the schedule");
+  if (fixture.status === "final") {
+    assert.match(html, /class="feature-cta__primary" href="#game-result"/);
+    assert.match(html, /id="game-result"/);
+    assert.match(html, /Dallas Cowboys 10, Seattle Seahawks 36/);
+  } else {
+    // With no calls to point at, the pregame action falls back to the notes.
+    assert.match(html, /class="feature-cta__primary" href="#matchup-notes"/);
+    assert.match(html, /id="matchup-notes"/);
+    assert.match(html, /Latest verified check: 4:21 a\.m\. PT, Dec 7, 2026\./);
+  }
 });
 
 test("both 49ers–Giants reports render the complete game-day lists and dated designations", async () => {

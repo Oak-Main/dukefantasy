@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "sourceAsOf": "2026-12-07",
-  "fetchedAt": "2026-12-07T13:02:03.381Z",
-  "snapshot": "2026-12-07/snapshot.json",
-  "compiledAt": "2026-12-07T13:02:03.381Z",
-  "collectedOn": "2026-12-07",
-  "cutoffUtc": "2026-12-07T13:02:03.381Z",
+  "sourceAsOf": "2026-12-09",
+  "fetchedAt": "2026-12-09T23:51:53.010Z",
+  "snapshot": "2026-12-09/snapshot.json",
+  "compiledAt": "2026-12-09T23:51:53.010Z",
+  "collectedOn": "2026-12-09",
+  "cutoffUtc": "2026-12-09T23:54:35.290Z",
   "sourceCutoffs": {
-    "coreDatasetUtc": "2026-12-07T13:02:03.381Z",
-    "targetedInjuryUtc": "2026-12-07T12:40:09Z",
+    "coreDatasetUtc": "2026-12-09T23:51:53.010Z",
+    "targetedInjuryUtc": "2026-12-09T23:54:35.290Z",
     "completeInjuryReviewDate": "2026-10-20",
     "broadcastRulingUtc": "2026-11-05T13:01:13.464Z"
   }

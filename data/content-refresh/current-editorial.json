@@ -1,12 +1,10 @@
 {
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-09",
   "fetchedAt": null,
-  "week": 13,
+  "week": 14,
   "byes": [
-    "baltimore-ravens",
-    "indianapolis-colts",
-    "las-vegas-raiders",
-    "new-york-jets"
+    "arizona-cardinals",
+    "dallas-cowboys"
   ],
   "transactions": {
     "window_start": "2026-10-14",
@@ -733,6 +731,111 @@
     }
   ],
   "practiceReports": [
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Drake Maye",
+      "team_slug": "new-england-patriots",
+      "participation": "DNP",
+      "report_type": "official_practice",
+      "injury": "fibula",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.nfl.com/news/nfl-week-14-injury-report-2026-season"
+      ],
+      "note": "Thursday game status: Out.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Myles Price",
+      "team_slug": "minnesota-vikings",
+      "participation": "DNP",
+      "report_type": "official_practice",
+      "injury": "groin",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.vikings.com/team/injury-report/"
+      ],
+      "note": "Thursday game status: Out.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Isaiah Rodgers",
+      "team_slug": "minnesota-vikings",
+      "participation": "DNP",
+      "report_type": "official_practice",
+      "injury": "thigh",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.vikings.com/team/injury-report/"
+      ],
+      "note": "Thursday game status: Out.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Andrew Van Ginkel",
+      "team_slug": "minnesota-vikings",
+      "participation": "DNP",
+      "report_type": "official_practice",
+      "injury": "shoulder",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.vikings.com/team/injury-report/"
+      ],
+      "note": "Thursday game status: Out.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Blake Cashman",
+      "team_slug": "minnesota-vikings",
+      "participation": "FP",
+      "report_type": "official_practice",
+      "injury": "back",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.vikings.com/team/injury-report/"
+      ],
+      "note": "Thursday game status: Questionable.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Jordan Addison",
+      "team_slug": "minnesota-vikings",
+      "participation": "FP",
+      "report_type": "official_practice",
+      "injury": "thumb",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.vikings.com/team/injury-report/"
+      ],
+      "note": "Thursday game status: No game designation.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
+    {
+      "date": "2026-12-09",
+      "week": 14,
+      "player": "Christian Darrisaw",
+      "team_slug": "minnesota-vikings",
+      "participation": "FP",
+      "report_type": "official_practice",
+      "injury": "shoulder",
+      "sources": [
+        "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings",
+        "https://www.vikings.com/team/injury-report/"
+      ],
+      "note": "Thursday game status: No game designation.",
+      "checkedAt": "2026-12-09T23:54:35.290Z"
+    },
     {
       "date": "2026-10-19",
       "week": 7,
@@ -7321,7 +7424,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-07T13:02:03.381Z",
+  "compiledAt": "2026-12-09T23:51:53.010Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7784,9 +7887,9 @@
   ],
   "moduleSources": {
     "schedule": {
-      "sourceAsOf": "2026-12-07",
-      "fetchedAt": "2026-12-07T13:02:03.381Z",
-      "compiledAt": "2026-12-07T13:02:03.381Z"
+      "sourceAsOf": "2026-12-09",
+      "fetchedAt": "2026-12-09T23:51:53.010Z",
+      "compiledAt": "2026-12-09T23:51:53.010Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
