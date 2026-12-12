@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-11",
   "fetchedAt": null,
   "week": 14,
   "byes": [
@@ -7424,7 +7424,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-09T23:51:53.010Z",
+  "compiledAt": "2026-12-12T00:09:33.273Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7887,9 +7887,9 @@
   ],
   "moduleSources": {
     "schedule": {
-      "sourceAsOf": "2026-12-09",
-      "fetchedAt": "2026-12-09T23:51:53.010Z",
-      "compiledAt": "2026-12-09T23:51:53.010Z"
+      "sourceAsOf": "2026-12-11",
+      "fetchedAt": "2026-12-12T00:09:33.273Z",
+      "compiledAt": "2026-12-12T00:09:33.273Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",

@@ -21,6 +21,8 @@ export function MarqueeGame({
   home: BroadcastTeam;
   venue?: string;
 }) {
+  const hasScore = game.status === "live" || game.status === "final";
+
   return (
     <section
       className="apex-marquee apex-enter"
@@ -61,7 +63,12 @@ export function MarqueeGame({
               <Tv size={15} aria-hidden="true" />
               {published(game.broadcast)}
               <span aria-hidden="true">·</span>
-              {kickoffTime(game)}
+              {hasScore ? (
+                <span aria-live="polite">
+                  {game.status === "live" ? "Live" : "Final"}
+                  {game.status === "live" && game.statusDetail !== "Live" ? ` · ${game.statusDetail}` : null}
+                </span>
+              ) : kickoffTime(game)}
             </span>
           </div>
           <div className="apex-marquee-actions">
@@ -94,6 +101,7 @@ export function MarqueeGame({
                     {team.shortName}
                   </span>
                 </a>
+                {hasScore && <strong>{published(index === 0 ? game.awayScore : game.homeScore)}</strong>}
                 <span>
                   {team.record || "Not published"}
                   <span aria-hidden="true"> · </span>
