@@ -92,7 +92,22 @@ test("server-renders the finished home utility", async () => {
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
 });
 
-test("the Worker can replace just the marquee with the 49ers–Giants cover", async () => {
+test("the reviewed Vikings–Patriots final renders without a live feed", async () => {
+  const home = await (await fetchRoute("/")).text();
+  const snapshot = currentSnapshot();
+  if (homeSlate(snapshot).some(game => game.id === "401873109")) {
+    const card = home.match(/<a class="apex-game-card__link" href="\/games\/401873109">([\s\S]*?)<\/a>/)?.[1];
+    assert.ok(card);
+    assert.match(card, /final/i);
+    assert.match(card, /<strong>10<\/strong>.*<strong>9<\/strong>/s);
+    assert.doesNotMatch(card, /8:15 PM ET/);
+  }
+  const game = await (await fetchRoute("/games/401873109")).text();
+  assert.match(game, /<title>[^<]*Minnesota Vikings 10, New England Patriots 9[^<]*Final score[^<]*<\/title>/);
+  assert.match(game, /Drake Maye as inactive before the December 10 game/);
+});
+
+test("the Worker can replace just the marquee with the 49ers-Giants cover", async () => {
   const preview = new Miniflare(convertV4MiniflareOptions({
     ...runtimeOptions,
     bindings: {

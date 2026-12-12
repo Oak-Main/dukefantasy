@@ -3,9 +3,11 @@
 import type { ReactNode } from "react";
 import { byeTeams, deskLead, fantasyResearchAsOf, refreshWeek, transactions, transactionCoverage } from "@/lib/content-refresh";
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
+import { applyLivePatch, patchGames } from "@/lib/live-scoreboard";
 import { FinalsStrip } from "./finals-strip";
 import { MarqueeGame } from "./marquee-game";
 import { WeekScoreboard } from "./week-scoreboard";
+import { useLiveScoreboard } from "./use-live-scoreboard";
 import {
   GamedayLane,
   RankingsLane,
@@ -20,10 +22,13 @@ export function BroadcastHomepage({
   onModeRequest: () => void;
   marquee?: ReactNode;
 }) {
-  const slate = weekGames(data.games, data.referenceDate);
+  const { patches } = useLiveScoreboard();
+  const scheduledSlate = weekGames(data.games, data.referenceDate);
+  const slate = patchGames(scheduledSlate, patches);
   const slateWeek = slate[0]?.week;
   const slateComplete = slate.length > 0 && slate.every((game) => game.status === "final");
-  const featured = featuredGame(slate, data.teams);
+  const selected = slateComplete ? undefined : featuredGame(scheduledSlate, data.teams);
+  const featured = selected && applyLivePatch(selected, patches.get(selected.id));
   const away = data.teams.find((team) => team.slug === featured?.awayTeamId);
   const home = data.teams.find((team) => team.slug === featured?.homeTeamId);
   const stadium =

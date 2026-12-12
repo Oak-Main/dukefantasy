@@ -660,6 +660,13 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         hero
       )}
       {gameId === fortyNinersGiantsGameId ? <FortyNinersGiantsStatus archived={game.status === "live" || game.status === "final"} /> : null}
+      {game.id === "401873109" && (
+        <section className="content-section" aria-labelledby="vikings-patriots-inactives">
+          <h2 id="vikings-patriots-inactives">Pregame inactive · Drake Maye</h2>
+          <p>New England listed quarterback Drake Maye as inactive before the December 10 game.</p>
+          <a href="https://www.patriots.com/news/week-14-inactives-vikings-at-patriots">Patriots’ official game-day inactive list</a>
+        </section>
+      )}
       {previewFeature ? <FeatureStats edition={previewFeature} /> : null}
       {feature ? <FeatureResult game={game} away={away} home={home} /> : null}
 
