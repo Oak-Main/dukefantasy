@@ -26,7 +26,7 @@ Rights classes: `R0_FIXTURE`, `R1_PUBLIC_DOMAIN`, `R2_LINK_ONLY`, `R3_CITED_FACT
 | Field | Record |
 |---|---|
 | Provider / dataset | TheSportsDB v1 `eventspastleague.php?id=4391` (last 15 NFL results), via `https://ingest.oakandmain.dev/data/thesportsdb/…` |
-| Use | Fallback finals (scores, final status) for the ticker overlay and finals strip; never in-progress state, never odds, images or marks |
+| Use | Second source for finals (Dec 2026): ESPN's final is shown as FINAL only when this feed reports the same game final with the same score; otherwise the game stays live and a mismatch is logged. Never shown on its own, never in-progress state, never odds, images or marks |
 | Quota | No calls from this site to TheSportsDB. The ingest worker polls the feed about hourly under the shared Premium key (100 requests/minute; ingest budget breaker at 30/minute) |
 | Rights / contract | TheSportsDB paid Premium tier (shared portfolio subscription, billed to sports-always.com; owner confirmed continuation 2026-11-26). The free key is non-commercial and must not be used. Terms not yet reviewed by counsel: queue for review |
 | Permitted uses | Public display of final scores on site pages. No export, SEO feed, social or model-training use recorded |
@@ -35,7 +35,7 @@ Rights classes: `R0_FIXTURE`, `R1_PUBLIC_DOMAIN`, `R2_LINK_ONLY`, `R3_CITED_FACT
 | Attribution | Not displayed today. Add "Scores: TheSportsDB" wherever a fallback source line is surfaced |
 | Secret location | None in this repo; the key lives only in the `trueapi-ingest` Worker's secrets |
 | Owner / reviewer | Owner: Oak and Main Developers LLC; reviewer: pending |
-| Kill switch | `DISABLE_TSDB_FALLBACK=true` (Worker var) restores ESPN-only behaviour |
+| Kill switch | None needed: if this feed fails, ESPN finals stay live until it answers (the old `DISABLE_TSDB_FALLBACK` var is no longer read) |
 | Next legal review | With the next provider-rights pass |
 
 Each future provider row must record quota, permitted public/SEO/social/export/model uses, caching/history, territory, attribution, contract version, stale threshold, hard expiry, secret location, owner, reviewer, kill switch, and next legal review.

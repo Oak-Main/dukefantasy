@@ -434,3 +434,11 @@ Cover-text contrast is ungated on this route: the release spec's route list omit
 An independent review of this change found a defect the captures had hidden. The phone `.mirror-plane` rule re-sets `top`, which overrode the reflection's own `top: auto`; with top, height and bottom all set the browser drops `bottom`, so the phone reflection rendered at the top of the cover, over its own plane, where it read as a specular streak in the capture. The mobile reflection rule now repeats `top: auto`, and the geometry was re-measured: on a 390px cover the plane ends at 778px and its reflection runs from 792px to 939px.
 
 The stage stays span-only, and the test now says so. `tests/rendered-html.test.mjs` slices the stage with a lazy `<div …>[\s\S]*?</div>` to assert that no image enters it, so a nested div would have truncated the slice and let the no-image assertion pass over a shorter string than the stage really is. The test now asserts that the slice contains every stage part and that nothing inside the stage opens another div.
+
+## December 11, 2026 — FINAL needs two sources
+
+The owner ruled that a game shows FINAL only when ESPN and a second source both report it final with the same score. The repo already reads TheSportsDB's NFL past-results feed through the ingest cache, reconciled to ESPN ids by `reconcileTsdbFinals`, so that is the second source; no new provider was added.
+
+`confirmFinals` in `lib/nfl-scoreboard.ts` runs in `/api/nfl-scoreboard` whenever ESPN reports a final. A confirmed final passes unchanged. An unconfirmed one is sent as `live` with ESPN's score and no status label, so the overlay keeps its live display. Differing final scores also stay live and are logged with both scores. Because the ingest copy refreshes about hourly, FINAL can now appear up to roughly an hour after the game ends; that is the accepted cost of the rule.
+
+The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one non-official source is not two. When ESPN is empty the route degrades and the live surfaces hide, as before the November fallback.

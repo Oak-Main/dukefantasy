@@ -246,3 +246,44 @@ export function reconcileTsdbFinals(
   }
   return [...out.values()].sort((a, b) => a.utc.localeCompare(b.utc) || a.id.localeCompare(b.id));
 }
+
+/* ------------------------------------------------- Two-source FINAL rule (Dec 2026)
+ *
+ * A game shows FINAL only when ESPN and a second source (TheSportsDB, read through
+ * the ingest cache and reconciled to ESPN ids by reconcileTsdbFinals) both report it
+ * final with the same score. Until then it keeps the live display: state "live" with
+ * ESPN's score and no status label. Final scores that differ also stay live, and the
+ * mismatch is reported through `onMismatch` so the route can log it.
+ */
+export interface FinalMismatch {
+  id: string;
+  espn: { away: number | null; home: number | null };
+  second: { away: number | null; home: number | null };
+}
+
+export function confirmFinals(
+  espnEvents: readonly NflGameEvent[],
+  secondFinals: readonly NflGameEvent[],
+  onMismatch: (mismatch: FinalMismatch) => void = () => {},
+): NflGameEvent[] {
+  const second = new Map(secondFinals.filter((event) => event.state === "final").map((event) => [event.id, event]));
+  return espnEvents.map((event) => {
+    if (event.state !== "final") return event;
+    const other = second.get(event.id);
+    const agrees =
+      other !== undefined &&
+      event.awayScore !== null &&
+      event.homeScore !== null &&
+      other.awayScore === event.awayScore &&
+      other.homeScore === event.homeScore;
+    if (agrees) return event;
+    if (other !== undefined) {
+      onMismatch({
+        id: event.id,
+        espn: { away: event.awayScore, home: event.homeScore },
+        second: { away: other.awayScore, home: other.homeScore },
+      });
+    }
+    return { ...event, state: "live", statusLabel: null };
+  });
+}
