@@ -184,3 +184,40 @@ test("fallback: overtime finals are labelled, duplicates collapse, output is ord
   assert.deepEqual(out.map((e) => e.id), ["401873003", "401873002"]);
   assert.equal(out[0].statusLabel, "Final/OT");
 });
+
+/* ------------------------------------------------- two-source FINAL rule */
+import { confirmFinals, type FinalMismatch, type NflGameEvent } from "../lib/nfl-scoreboard.ts";
+
+const espnFinal: NflGameEvent = {
+  id: "401873200", utc: "2026-12-13T18:00:00Z", home: "Bills", away: "Jets",
+  homeScore: 27, awayScore: 20, state: "final", statusLabel: "Final", venue: null,
+};
+const second = (away: number, home: number): NflGameEvent => ({ ...espnFinal, awayScore: away, homeScore: home, statusLabel: "Final" });
+
+test("two-source: ESPN final while the second source is not yet final stays live", () => {
+  const logged: FinalMismatch[] = [];
+  const [event] = confirmFinals([espnFinal], [], (m) => logged.push(m));
+  assert.equal(event.state, "live");
+  assert.equal(event.statusLabel, null);
+  assert.equal(event.awayScore, 20);
+  assert.equal(event.homeScore, 27);
+  assert.equal(logged.length, 0);
+});
+
+test("two-source: both final with the same score flips to FINAL", () => {
+  const [event] = confirmFinals([espnFinal], [second(20, 27)]);
+  assert.deepEqual(event, espnFinal);
+});
+
+test("two-source: final scores that differ stay live and log the mismatch", () => {
+  const logged: FinalMismatch[] = [];
+  const [event] = confirmFinals([espnFinal], [second(20, 24)], (m) => logged.push(m));
+  assert.equal(event.state, "live");
+  assert.deepEqual(logged, [{ id: "401873200", espn: { away: 20, home: 27 }, second: { away: 20, home: 24 } }]);
+});
+
+test("two-source: live and scheduled ESPN events pass through untouched", () => {
+  const live: NflGameEvent = { ...espnFinal, id: "2", state: "live", statusLabel: "Q3 5:42" };
+  const pre: NflGameEvent = { ...espnFinal, id: "3", state: "scheduled", homeScore: null, awayScore: null };
+  assert.deepEqual(confirmFinals([live, pre], []), [live, pre]);
+});
