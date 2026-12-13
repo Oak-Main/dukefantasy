@@ -269,3 +269,5 @@ The edition was rebuilt rather than patched. The first 2026-12-07 edition had be
 ## December 7, 2026 · Mirror cover graphic polish
 
 "Double down on graphic" was read as intensifying the mirror stage's own CSS-only treatment, not as a request for a generated illustration. The edition's art-free contract is asserted in the test suite, the brief's artwork restrictions would all apply to an illustration, and an illustration remains possible later behind `art`. If the owner meant an illustration, this change is the wrong direction and the cover's `art` field is where it would go.
+
+- 2026-12-13. Dec. 11 Week 14 designations represent the published pregame reports. The Sunday inactive lists and confirmed active reports are independent game-day evidence.

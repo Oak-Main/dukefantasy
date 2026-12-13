@@ -8,6 +8,7 @@ import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
 import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-giants-status";
 import { WeeklyInjuryReport } from "./weekly-injury-report";
+import { Week14SundayAvailability } from "./week14-sunday-availability";
 import {
   INJURY_CADENCE,
   INJURY_METHOD,
@@ -160,27 +161,17 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
   return (
     <div className="db-page inj-page">
       <DataBoardHero
-        eyebrow={`Injury desk · ${injuryResearch.week ? `Week ${injuryResearch.week}` : "Current week"} and archives`}
+        eyebrow="Injury desk · Week 14 and archives"
         title="The injury report, on the record."
-        description={
-          injuryResearch.week
-            ? `Week ${injuryResearch.week} announcements that two publishers carried are listed first, starters and key players ahead of the rest. Each designation describes the player on its source date, and a blank practice cell means no verified report.`
-            : "Each designation describes the player on its source date, and a blank practice cell means no verified report."
-        }
+        description="Check Sunday’s reported designations for Titans–Lions, Rams–49ers and Bills–Packers. Earlier injury reports retain their original dates."
         action={
-          injuryResearch.watch.length ? (
-            <a className="db-hero-link" href="#week-report">
-              Week {injuryResearch.week} report
-              <CalendarClock size={16} aria-hidden="true" />
-            </a>
-          ) : (
-            <a className="db-hero-link" href="#inj-cadence">
-              Review schedule
-              <CalendarClock size={16} aria-hidden="true" />
-            </a>
-          )
+          <a className="db-hero-link" href="#week14-sunday">
+            Week 14 Sunday report
+            <CalendarClock size={16} aria-hidden="true" />
+          </a>
         }
       />
+      <Week14SundayAvailability teamFilter={teamFilter} />
       <WeeklyInjuryReport teams={teams} teamFilter={teamFilter} />
       <FortyNinersGiantsStatus onInjuryBoard teamFilter={teamFilter} />
       <DataBoardSummary
@@ -188,7 +179,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
         caption={
           injuryResearch.asOf
             ? `${INJURY_METHOD.schedule} Full review as of ${injuryResearch.asOf}. Latest dated observation ${latestObservationDate ?? "not published"}; individual records retain their own source dates.`
-            : `${INJURY_METHOD.schedule} No complete 32-team review is published. The Week ${injuryResearch.week ?? "—"} report above is a dated two-source sweep, and ESPN base rows are the ${espnInjuriesAsOf ?? "unpublished"} snapshot. Latest dated observation ${latestObservationDate ?? "not published"}.`
+            : `${INJURY_METHOD.schedule} No complete 32-team review is published. The Week ${injuryResearch.week ?? "—"} report is a dated two-source sweep, and ESPN base rows are the ${espnInjuriesAsOf ?? "unpublished"} snapshot. Latest dated observation ${latestObservationDate ?? "not published"}.`
         }
         items={[
           { label: "Long-term ledger", value: ledgerRows.length, emphasis: true },
