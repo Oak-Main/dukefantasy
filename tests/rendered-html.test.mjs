@@ -465,6 +465,24 @@ test("critical product routes render dataset-backed content", async () => {
   }
 });
 
+test("Detroit game-day statuses and Dec. 11 designations are available on both routes", async () => {
+  for (const route of ["/injuries", "/games/401873117"]) {
+    const response = await fetchRoute(route);
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    const availability = html.match(/<section[^>]*id="week14-sunday"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(availability, route);
+    assert.match(availability, /dateTime="2026-12-13"/i);
+    assert.match(availability, /Jahmyr Gibbs[^<]*(?:<!-- -->[^<]*)*<strong>Inactive<\/strong>/);
+    assert.match(availability, /Isiah Pacheco[^<]*(?:<!-- -->[^<]*)*<strong>Active<\/strong>/);
+    assert.match(availability, /Penei Sewell[^<]*(?:<!-- -->[^<]*)*<strong>Out \(injured reserve\)<\/strong>/);
+    assert.match(availability, /inactives-lions-vs-titans-moore-gibbs-wagner/);
+    assert.match(availability, /game-inactives-week-14-titans-at-lions/);
+    assert.match(availability, /lions-vs-titans-injury-report-dec-11/);
+    assert.match(availability, /Jahmyr Gibbs[^<]*(?:<!-- -->[^<]*)*<strong>Questionable<\/strong>/);
+  }
+});
+
 test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);

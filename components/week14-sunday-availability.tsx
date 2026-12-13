@@ -11,6 +11,15 @@ const games = [
         slug: "detroit-lions", sourceLabel: "Lions",
         source: "https://www.detroitlions.com/news/lions-vs-titans-injury-report-dec-11-gibbs-sewell-moore",
         players: [["Jahmyr Gibbs", "Questionable"], ["Isiah Pacheco", "Questionable"], ["Penei Sewell", "Out"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Jahmyr Gibbs", "Inactive"], ["Isiah Pacheco", "Active"], ["Penei Sewell", "Out (injured reserve)"]],
+          sources: [
+            ["Lions game-day report", "https://www.detroitlions.com/news/inactives-lions-vs-titans-moore-gibbs-wagner"],
+            ["Titans inactives", "https://www.tennesseetitans.com/news/game-inactives-week-14-titans-at-lions"],
+          ],
+        },
       },
     ],
   },
@@ -61,7 +70,7 @@ export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?:
       <h2 id="week14-sunday-title">Week 14 Sunday injury designations</h2>
       <p>
         Selected designations from the <time dateTime={reportDate}>Dec. 11</time>{" "}
-        <a href={leagueReport}>NFL injury report</a>. Teams publish game-day inactives separately.
+        <a href={leagueReport}>NFL injury report</a>. Game-day updates carry their own date.
       </p>
       {!matchups.length && <p>No selected Week 14 Sunday designations for this team.</p>}
       <div className="research-card-grid">
@@ -71,6 +80,18 @@ export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?:
             <p>{game.broadcast}</p>
             {game.teams.filter((team) => !teamFilter || team.slug === teamFilter).map((team) => (
               <div key={team.slug}>
+                {"gameDay" in team && (
+                  <>
+                    <h4><time dateTime={team.gameDay.date}>{team.gameDay.label}</time> game-day status</h4>
+                    <ul>
+                      {team.gameDay.players.map(([name, status]) => <li key={name}>{name} · <strong>{status}</strong></li>)}
+                    </ul>
+                    <ul aria-label="Official game-day sources">
+                      {team.gameDay.sources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}
+                    </ul>
+                    <h4><time dateTime={reportDate}>Dec. 11</time> injury designations</h4>
+                  </>
+                )}
                 <ul>
                   {team.players.map(([name, status]) => <li key={name}>{name} · <strong>{status}</strong></li>)}
                 </ul>
