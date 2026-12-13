@@ -32,11 +32,27 @@ const games = [
         slug: "los-angeles-rams", sourceLabel: "Rams",
         source: "https://www.therams.com/news/rams-injury-report-week-14-2026-at-49ers-myles-garrett-josh-wallace-coleman-shelton",
         players: [["Myles Garrett", "Questionable"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Myles Garrett", "Not listed inactive"]],
+          sources: [
+            ["Rams official inactives", "https://www.therams.com/news/josh-wallace-and-omar-speights-among-rams-inactives-for-week-14-2026-at-49ers"],
+          ],
+        },
       },
       {
         slug: "san-francisco-49ers", sourceLabel: "49ers",
         source: "https://www.49ers.com/team/injury-report/",
         players: [["Mike Evans", "Questionable"], ["Deebo Samuel", "Questionable"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Mike Evans", "Active"], ["Deebo Samuel", "Active"]],
+          sources: [
+            ["49ers official game-day report", "https://www.49ers.com/news/deebo-samuel-sr-puni-active-vs-rams-week-14-inactives-larvssf"],
+          ],
+        },
       },
     ],
   },

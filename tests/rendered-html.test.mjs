@@ -483,6 +483,27 @@ test("Detroit game-day statuses and Dec. 11 designations are available on both r
   }
 });
 
+test("Rams–49ers game-day statuses retain the Dec. 11 designations on both routes", async () => {
+  for (const route of ["/injuries", "/games/401873120"]) {
+    const response = await fetchRoute(route);
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    const availability = html.match(/<section[^>]*id="week14-sunday"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(availability, route);
+    assert.match(availability, /dateTime="2026-12-13"/i);
+    assert.match(availability, /dateTime="2026-12-11"/i);
+    assert.match(availability, /Myles Garrett[^<]*(?:<!-- -->[^<]*)*<strong>Not listed inactive<\/strong>/);
+    for (const name of ["Mike Evans", "Deebo Samuel"]) {
+      assert.match(availability, new RegExp(`${name}[^<]*(?:<!-- -->[^<]*)*<strong>Active</strong>`));
+    }
+    for (const name of ["Myles Garrett", "Mike Evans", "Deebo Samuel"]) {
+      assert.match(availability, new RegExp(`${name}[^<]*(?:<!-- -->[^<]*)*<strong>Questionable</strong>`));
+    }
+    assert.match(availability, /josh-wallace-and-omar-speights-among-rams-inactives-for-week-14-2026-at-49ers/);
+    assert.match(availability, /deebo-samuel-sr-puni-active-vs-rams-week-14-inactives-larvssf/);
+  }
+});
+
 test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
