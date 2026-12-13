@@ -469,8 +469,10 @@ test("injury tables server-render complete mobile labels and scoped column relat
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Injury desk · Week 13 and archives/);
-  // The weekly report leads the page above the archived boards.
+  assert.match(html, /Injury desk · Week 14 and archives/);
+  assert.match(html, /id="week14-sunday"/);
+  assert.ok(html.indexOf('id="week14-sunday"') < html.indexOf('id="week-report"'));
+  // The prior weekly report and archived boards remain available.
   assert.match(html, /id="week-report"/);
   assert.match(html, /Week 13 injury report/);
   assert.doesNotMatch(html, /Injury desk · Verified weekly/);

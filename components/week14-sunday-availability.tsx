@@ -54,7 +54,7 @@ export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?:
   const matchups = games.filter((game) =>
     (!gameId || game.id === gameId) && (!teamFilter || game.teams.some((team) => team.slug === teamFilter))
   );
-  if (!matchups.length) return null;
+  if (gameId && !matchups.length) return null;
 
   return (
     <section className="apex-container db-section" id="week14-sunday" aria-labelledby="week14-sunday-title">
@@ -63,6 +63,7 @@ export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?:
         Selected designations from the <time dateTime={reportDate}>Dec. 11</time>{" "}
         <a href={leagueReport}>NFL injury report</a>. Teams publish game-day inactives separately.
       </p>
+      {!matchups.length && <p>No selected Week 14 Sunday designations for this team.</p>}
       <div className="research-card-grid">
         {matchups.map((game) => (
           <article className="research-card" key={game.id}>
