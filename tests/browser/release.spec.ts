@@ -254,7 +254,9 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.length).toBeGreaterThan(0);
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
-    expect(text).toMatch(/Injury desk · Week 13 and archives/i);
+    expect(text).toMatch(/Injury desk · Week 14 and archives/i);
+    expect(text).toMatch(/Week 14 Sunday injury designations/i);
+    expect(text).toMatch(/Week 13 injury report/i);
     expect(text).toMatch(/Week 13 injury report/);
     expect(text).toMatch(/Starters and key players/i);
     // The long-term ledger keeps its own October 20 review date.

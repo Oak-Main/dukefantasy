@@ -442,3 +442,5 @@ The owner ruled that a game shows FINAL only when ESPN and a second source both 
 `confirmFinals` in `lib/nfl-scoreboard.ts` runs in `/api/nfl-scoreboard` whenever ESPN reports a final. A confirmed final passes unchanged. An unconfirmed one is sent as `live` with ESPN's score and no status label, so the overlay keeps its live display. Differing final scores also stay live and are logged with both scores. Because the ingest copy refreshes about hourly, FINAL can now appear up to roughly an hour after the game ends; that is the accepted cost of the rule.
 
 The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one non-official source is not two. When ESPN is empty the route degrades and the live surfaces hide, as before the November fallback.
+
+- 2026-12-13. Published a dated Week 14 Sunday injury section on the injury desk and three matchup pages. Labels come from the NFL report and corresponding team sources. The Rams–49ers marquee and live feed remain on their established path.
