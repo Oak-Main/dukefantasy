@@ -77,6 +77,7 @@ export interface Game {
   /** Exact kickoff instant (UTC, ISO-8601) when the provider publishes one; orders games within a day. */
   kickoffUtc?: string;
   kickoffLabel: string;
+  sourceUrls?: string[];
   status: GameStatus;
   statusDetail: string;
   awayTeamId: string;

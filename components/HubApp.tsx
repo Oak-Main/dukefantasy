@@ -29,6 +29,7 @@ import { byeTeams, editionGames, refreshWeek } from "@/lib/content-refresh";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGames } from "@/lib/homepage-data";
 import { applyLivePatch, patchGames } from "@/lib/live-scoreboard";
+import { gameAnswer } from "@/lib/game-answer";
 import { getRosterPlayerBySlug } from "@/lib/player-records";
 import {
   continuousWeeks,
@@ -603,6 +604,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   const home = teamFor(game.homeTeamId);
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
   const previewFeature = game.status === "final" ? null : feature;
+  const verifiedAnswer = feature ? null : gameAnswer(game, away.name, home.name);
   const metrics = [
     ["Play value / drive", away.strength - 65, home.strength - 65],
     ["Successful play rate", 47, 51],
@@ -659,6 +661,21 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </FeatureCover>
       ) : (
         hero
+      )}
+      {verifiedAnswer && (
+        <section className="content-section" aria-label="Verified matchup facts">
+          <p>{verifiedAnswer}</p>
+          {!!game.sourceUrls?.length && (
+            <p>
+              Sources: {game.sourceUrls.map((url, index) => (
+                <span key={url}>
+                  {index > 0 && " · "}
+                  <a href={url}>{new URL(url).hostname === "site.api.espn.com" ? "ESPN scoreboard" : new URL(url).pathname.startsWith("/games/") ? "NFL game center" : "NFL schedule"}</a>
+                </span>
+              ))}
+            </p>
+          )}
+        </section>
       )}
       <Week14SundayAvailability gameId={gameId} />
       {gameId === fortyNinersGiantsGameId ? <FortyNinersGiantsStatus archived={game.status === "live" || game.status === "final"} /> : null}

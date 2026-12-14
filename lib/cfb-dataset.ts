@@ -109,6 +109,11 @@ export const games: Game[] = (nfl.schedule as Array<Record<string, unknown>>).ma
   date: `${g.date}T17:00:00.000Z`,
   kickoffUtc: (g.kickoffUtc as string | undefined) ?? undefined,
   kickoffLabel: g.kickoffLabel as string,
+  sourceUrls: Array.isArray(g.sources)
+    ? [...new Set(g.sources.filter((url): url is string =>
+        typeof url === "string" && /^https:\/\/(?:www\.nfl\.com|site\.api\.espn\.com)\//.test(url),
+      ))]
+    : [],
   status: (g.status === "final" ? "final" : "scheduled") as GameStatus,
   statusDetail: g.statusDetail as string,
   awayTeamId: g.awaySlug as string,

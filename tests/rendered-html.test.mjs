@@ -831,3 +831,18 @@ test("policy routes render their own content and the app ships no gtag snippet",
   assert.match(disclosure, /Qeeq/);
   assert.doesNotMatch(disclosure, /TRACKED AND EARNING|12.5-14.5%/);
 });
+
+test("corroborated matchup facts and discovery render before hydration", async () => {
+  const response = await fetchRoute("/games/401873122", { headers: productionHost });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map(([, value]) => JSON.parse(value));
+  const event = schemas.find(schema => schema["@type"] === "SportsEvent");
+  assert.ok(event);
+  assert.match(event.description, /December 13, 2026.*Buffalo Bills 40, Green Bay Packers 37/);
+  assert.match(html, /aria-label="Verified matchup facts"/);
+  assert.match(html, /href="https:\/\/www.nfl.com\/games\/bills-at-packers-2026-reg-14"/);
+  assert.match((await (await fetchRoute("/scores?week=14", { headers: productionHost })).text()), /<title>NFL Week 14 Scores &amp; Schedule/);
+  assert.match((await (await fetchRoute("/sitemap.xml", { headers: productionHost })).text()), /https:\/\/dukefantasy.com\/games\/401873122/);
+});

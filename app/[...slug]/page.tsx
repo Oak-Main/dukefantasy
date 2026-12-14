@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EditionStructuredData } from "@/components/edition-structured-data";
 import { HubApp } from "@/components/HubApp";
-import { coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
+import { broadcastAsOf, coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
 import { routeSearchCopy } from "@/lib/route-metadata";
 import { getFeatureEdition } from "@/lib/feature-editions";
 import { brand } from "@/lib/config";
+import { gameAnswer } from "@/lib/game-answer";
+import { requestedScoreboardWeek } from "@/lib/scoreboard";
 
 const staticRoots = new Set([
   "scores",
@@ -90,9 +92,10 @@ async function existingRouteMetadata({
       const title = result
         ? `${away.name} ${game.awayScore}, ${home.name} ${game.homeScore} | Final score`
         : `${away.name} at ${home.name} | Game preview`;
-      const description = result
+      const fallbackDescription = result
         ? `Final score from ${game.venue}: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}.`
         : `${away.name} visit ${home.name} at ${game.venue}. Kickoff: ${feature?.kickoffLine ?? game.kickoffLabel}.`;
+      const description = gameAnswer(game, away.name, home.name) ?? fallbackDescription;
       return { title, description };
     }
   }
@@ -197,7 +200,11 @@ async function existingRouteMetadata({
 export async function generateMetadata(props: RoutePageProps): Promise<Metadata> {
   const { slug } = await props.params;
   const path = `/${slug.join("/")}`;
-  const copy = routeSearchCopy[path];
+  const weekParam = path === "/scores" ? (await props.searchParams)?.week : undefined;
+  const week = typeof weekParam === "string" ? requestedScoreboardWeek(games, broadcastAsOf, weekParam) : null;
+  const copy = week != null && String(week) === weekParam
+    ? { title: `NFL Week ${week} Scores & Schedule`, description: `Verified NFL Week ${week} final scores, kickoff times, and TV channels on Duke Fantasy.` }
+    : routeSearchCopy[path];
   const existing = await existingRouteMetadata(props);
   const title = copy?.title ?? existing.title ?? `${slug[0].replaceAll("-", " ")} — NFL`;
   const description = copy?.description ?? existing.description ?? brand.description;
@@ -224,5 +231,31 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const { slug } = await params;
   if (!isKnownPath(slug)) notFound();
   const path = `/${slug.join("/")}`;
-  return <>{path === "/fantasy-desk" && <EditionStructuredData path="/fantasy-desk" />}<HubApp path={path} requestedWeek={slug[0] === "scores" ? (await searchParams)?.week : undefined} /></>;
+  const game = slug[0] === "games" ? getGame(slug[1]) : undefined;
+  const away = game ? getTeam(game.awayTeamId).name : "";
+  const home = game ? getTeam(game.homeTeamId).name : "";
+  const description = game && !getFeatureEdition(game.id) ? gameAnswer(game, away, home) : null;
+  const url = `${brand.siteUrl}${path}`;
+  return (
+    <>
+      {path === "/fantasy-desk" && <EditionStructuredData path="/fantasy-desk" />}
+      {game?.kickoffUtc && description && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SportsEvent",
+            "@id": `${url}#game`,
+            url,
+            name: `${away} ${game.neutralSite ? "vs." : "at"} ${home}`,
+            description,
+            sport: "American football",
+            startDate: game.kickoffUtc,
+            competitor: [away, home].map(name => ({ "@type": "SportsTeam", name })),
+            location: { "@type": "Place", name: game.venue, address: game.city || undefined },
+          }).replace(/</g, "\\u003c")}
+        </script>
+      )}
+      <HubApp path={path} requestedWeek={slug[0] === "scores" ? (await searchParams)?.week : undefined} />
+    </>
+  );
 }
