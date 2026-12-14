@@ -143,10 +143,10 @@ test("the Week 14 marquee keeps Rams–49ers across the live feed and reviewed f
       utc: "2026-12-13T21:25:00Z",
       away: "Los Angeles Rams",
       home: "San Francisco 49ers",
-      awayScore: 0,
-      homeScore: 7,
-      state: "live",
-      statusLabel: "1st quarter",
+      awayScore: isFinal ? fixture.awayScore : 0,
+      homeScore: isFinal ? fixture.homeScore : 7,
+      state: isFinal ? "final" : "live",
+      statusLabel: isFinal ? "Final" : "1st quarter",
       venue: "Levi's Stadium",
     }] } });
   });
