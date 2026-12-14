@@ -353,6 +353,21 @@ test("a Monday final and updated team records render from the verified snapshot"
   }
 });
 
+test("the score ticker leads with the latest kickoff among published finals", async () => {
+  const finals = currentSnapshot().schedule.filter(game => game.status === "final");
+  const latestKickoff = Math.max(...finals.map(game => Date.parse(game.kickoffUtc)).filter(Number.isFinite));
+  assert.ok(Number.isFinite(latestKickoff));
+  const latestIds = finals.filter(game => Date.parse(game.kickoffUtc) === latestKickoff).map(game => game.id);
+
+  const response = await fetchRoute("/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const first = html.match(/<a class="apex-ticker-game" href="\/games\/([^"]+)" aria-label="([^"]+)"/);
+  assert.ok(first, "top ticker has a game");
+  assert.ok(latestIds.includes(first[1]), "the most recent final should lead the ticker");
+  assert.match(first[2], /, final, \d+ to \d+$/);
+});
+
 test("Black Friday final and upcoming controls use the right score and status labels", async () => {
   const snapshot = currentSnapshot();
   const final = snapshot.schedule.find(game => game.id === "401873083");
