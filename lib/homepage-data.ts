@@ -49,7 +49,10 @@ export const homepageData: HomepageData = {
 export const tickerGames = [
   ...games
     .filter((game) => game.status === "final")
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .sort((a, b) =>
+      b.date.localeCompare(a.date) ||
+      (b.kickoffUtc ?? "").localeCompare(a.kickoffUtc ?? ""),
+    )
     .slice(0, 4),
   ...weekGames(games, datasetAsOf)
     .filter((game) => game.status !== "final")
