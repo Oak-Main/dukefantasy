@@ -483,6 +483,24 @@ test("Detroit game-day statuses and Dec. 11 designations are available on both r
   }
 });
 
+test("Buffalo and Green Bay publish sourced Dec. 13 statuses alongside Dec. 11 on both routes", async () => {
+  for (const route of ["/injuries", "/games/401873122"]) {
+    const response = await fetchRoute(route);
+    assert.equal(response.status, 200, route);
+    const html = (await response.text()).replaceAll("<!-- -->", "");
+    const report = html.match(/<section[^>]*id="week14-sunday"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(report, route);
+    assert.match(report, /dateTime="2026-12-13"/i);
+    assert.match(report, /Gregory Rousseau · <strong>Inactive<\/strong>/);
+    assert.match(report, /Josh Jacobs · <strong>Not listed inactive<\/strong>/);
+    assert.match(report, /buffalo-bills-inactives-at-packers-snf-week-14/);
+    assert.match(report, /packers-bills-week-14-inactives-dec-13-2026/);
+    assert.match(report, /dateTime="2026-12-11"/i);
+    assert.match(report, /Gregory Rousseau · <strong>Out<\/strong>/);
+    assert.match(report, /Josh Jacobs · <strong>Questionable<\/strong>/);
+  }
+});
+
 test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
