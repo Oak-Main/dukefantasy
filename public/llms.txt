@@ -1,0 +1,12 @@
+# Duke Fantasy
+
+> Independent NFL scores, schedules, matching game pages, and dated fantasy availability reporting.
+
+## Scores and availability
+
+- [NFL scores and schedule](https://dukefantasy.com/scores): Weekly final scores, kickoff times, and game links.
+- [NFL Week 14 score archive](https://dukefantasy.com/scores?week=14): Dated 2026 results and game detail links.
+- [Buffalo Bills at Green Bay Packers](https://dukefantasy.com/games/401873122): Final score, source links, and dated injury reporting.
+- [Pittsburgh Steelers at Jacksonville Jaguars](https://dukefantasy.com/games/401873123): Matchup status, time, broadcast, and source links.
+- [NFL injury desk](https://dukefantasy.com/injuries): Dated reports, game-day statuses, and in-game exits.
+- [Data sources](https://dukefantasy.com/data-sources): Verification, coverage, and freshness.

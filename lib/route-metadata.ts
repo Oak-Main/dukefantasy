@@ -2,9 +2,7 @@ import { injuryReportWeek, lastCompletedWeek, moduleSources, refreshAsOf, refres
 
 /* The injury route's copy follows the published module: a weekly report that
    covers the league cannot be titled for one game. */
-const injuryTitle = injuryReportWeek
-  ? `NFL Week ${injuryReportWeek} Injury Report: Starters, Key Players & Archive`
-  : "NFL Injury Report & Archive";
+const injuryTitle = "NFL Injury Report, Game-Day Inactives & Archive";
 /* Depth players are published too, so the description says the report leads with
    starters and key players rather than that it covers only them. The ledger
    sentence is dropped when the module publishes no review date instead of
@@ -13,7 +11,7 @@ const injuryCoverage = injuryReportWeek
   ? `Week ${injuryReportWeek} injury reporting with starters and key players first, each carried by at least two publisher families, plus archived reporting.`
   : "Dated injury reporting with archived coverage.";
 const injuryLedger = moduleSources.injuries.sourceAsOf ? ` The full ledger was reviewed ${moduleSources.injuries.sourceAsOf}.` : "";
-const injuryDescription = `${injuryCoverage}${injuryLedger}`;
+const injuryDescription = `Dated game-day inactives and in-game injury exits. ${injuryCoverage}${injuryLedger}`;
 
 export const routeSearchCopy: Record<string, { title: string; description: string }> = {
   "/": { title: `NFL Week ${refreshWeek} Schedule, Results & Fantasy Watch`, description: `Plan NFL Week ${refreshWeek} with kickoff times, TV networks, results, standings and sourced fantasy guidance. Latest verified update ${refreshAsOf}; module source dates vary.` },
