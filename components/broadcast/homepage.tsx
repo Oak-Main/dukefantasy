@@ -27,7 +27,9 @@ export function BroadcastHomepage({
   const slate = patchGames(scheduledSlate, patches);
   const slateWeek = slate[0]?.week;
   const slateComplete = slate.length > 0 && slate.every((game) => game.status === "final");
-  const selected = slateComplete ? undefined : featuredGame(scheduledSlate, data.teams);
+  // Keep the reviewed Week 14 marquee when a new edition includes its final.
+  const reviewedMarquee = scheduledSlate.find((game) => game.week === 14 && game.id === "401873120");
+  const selected = slateComplete ? undefined : reviewedMarquee ?? featuredGame(scheduledSlate, data.teams);
   const featured = selected && applyLivePatch(selected, patches.get(selected.id));
   const away = data.teams.find((team) => team.slug === featured?.awayTeamId);
   const home = data.teams.find((team) => team.slug === featured?.homeTeamId);
