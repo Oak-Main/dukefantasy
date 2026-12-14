@@ -4,6 +4,7 @@
     "includes": [
       "**",
       "!!dist/**",
+      "!!dist-aeo/**",
       "!!build/**",
       "!!.next/**",
       "!!node_modules/**",

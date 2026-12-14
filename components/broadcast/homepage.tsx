@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { byeTeams, deskLead, fantasyResearchAsOf, refreshWeek, transactions, transactionCoverage } from "@/lib/content-refresh";
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
 import { applyLivePatch, patchGames } from "@/lib/live-scoreboard";
+import { HOME_AEO_GUIDE } from "@/lib/aeo-content";
+import { AeoReferenceGuide } from "@/components/AeoReferenceGuide";
 import { FinalsStrip } from "./finals-strip";
 import { MarqueeGame } from "./marquee-game";
 import { WeekScoreboard } from "./week-scoreboard";
@@ -96,10 +98,11 @@ export function BroadcastHomepage({
         </section>
       </div>
       <section className="research-card-grid" aria-label="Verified NFL research">
-        <article className="research-card"><h2>NFL results & season leaders</h2><p>{data.games.filter(game => game.status === "final").length} completed games, 32 standings and the published yardage leaders. Each module retains its own source date.</p><a href="/scores">NFL scores →</a> <a href="/stats">Season leaders →</a></article>
-        <article className="research-card"><h2>Verified roster moves</h2><p>{transactions.length} dated announcements. {transactionCoverage}</p><a href="/transactions">Read the transaction wire →</a></article>
+        <div className="research-card"><h2>NFL results & season leaders</h2><p>{data.games.filter(game => game.status === "final").length} completed games, 32 standings and the published yardage leaders. Each module retains its own source date.</p><a href="/scores">NFL scores →</a> <a href="/stats">Season leaders →</a></div>
+        <div className="research-card"><h2>Verified roster moves</h2><p>{transactions.length} dated announcements. {transactionCoverage}</p><a href="/transactions">Read the transaction wire →</a></div>
       </section>
       <GamedayLane stadium={stadium} team={stadiumTeam} />
+      <AeoReferenceGuide guide={HOME_AEO_GUIDE} />
       <p className="apex-data-note">
         Independent NFL intelligence · Dataset compiled through{" "}
         {data.datasetAsOf} ·{" "}

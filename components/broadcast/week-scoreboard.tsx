@@ -31,7 +31,7 @@ function WeekGameCard({
 
   return (
     <>
-      <article className="apex-game-card apex-game-card--actions" {...actions.longPressProps}>
+      <div className="apex-game-card apex-game-card--actions" {...actions.longPressProps}>
         <a className="apex-game-card__link" href={`/games/${game.id}`}>
           <div className="apex-game-card-main">
             <div className="apex-game-card-top">
@@ -71,7 +71,7 @@ function WeekGameCard({
           label={`More actions for ${gameLabel}`}
           onClick={() => actions.setOpen(true)}
         />
-      </article>
+      </div>
       <GameActionSheet
         open={actions.open}
         onOpenChange={actions.setOpen}

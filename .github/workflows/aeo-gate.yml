@@ -1,0 +1,75 @@
+name: Oak & Main AEO Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aeo-gate:
+    name: CITABLE DOM, Markdown Mirrors & AEO Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python AEO dependencies
+        run: python -m pip install --upgrade pip beautifulsoup4 httpx
+
+      - name: Install and build dukefantasy
+        run: |
+          npm ci
+          npm run build
+
+      - name: Render SSR HTML snapshots into dist-aeo/
+        run: node scripts/render-aeo-html.mjs
+
+      - name: Compile CITABLE Markdown mirrors, llms.txt & kv_upload.json
+        run: |
+          python scripts/compile_md_mirrors.py \
+            --config aeo.config.json \
+            --dist-dir dist-aeo
+
+      - name: Run Deterministic Master AEO Build Linter
+        run: |
+          python scripts/aeo_build_linter.py \
+            --config aeo.config.json \
+            --dist-dir dist-aeo \
+            --mode master
+
+      - name: Run Gemini Cosine Similarity Gate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/aeo_cosine_gate.py \
+            --config aeo.config.json \
+            --dist-dir dist-aeo
+
+      - name: Run AEO Worker unit & Miniflare integration tests
+        run: |
+          node --experimental-strip-types --test tests/aeo-worker.test.ts
+          node --test --test-concurrency=1 tests/aeo-integration.test.mjs
+
+      - name: Upload kv_upload.json artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-kv-upload
+          path: dist-aeo/_aeo_kv/kv_upload.json
+          if-no-files-found: error

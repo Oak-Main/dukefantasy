@@ -1,0 +1,136 @@
+{
+  "version": 2,
+  "domain": "dukefantasy.com",
+  "origin": "https://dukefantasy.com",
+  "site_url": "https://dukefantasy.com",
+  "name": "Duke Fantasy",
+  "description": "Independent 2026 NFL schedule, scoreboard, injury-archive, and fantasy scoring reference workspace covering all 32 teams across the 272-game regular season in Clean Mode.",
+  "master_checks": true,
+  "stale_blacklist": [
+    "Red Mesa",
+    "Blue Ridge State",
+    "Lorem ipsum",
+    "TODO_FILL",
+    "Your site is taking shape",
+    "Starter Project",
+    "CLEAR YOUR SATURDAY",
+    "Researched null",
+    "Early half-PPR redraft edition"
+  ],
+  "canonical_facts": [
+    {
+      "id": "nfl-2026-schedule-272-games",
+      "value": "all 32 NFL teams across the 272-game 2026 regular season",
+      "jurisdiction": "US-NFL",
+      "applies_to": "2026 NFL regular-season schedule and team coverage",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "Official NFL 2026 Schedule",
+      "source_url": "https://www.nfl.com/schedules/2026/by-week/week-14"
+    },
+    {
+      "id": "nfl-90-minute-inactives-rule",
+      "value": "90 minutes before kickoff",
+      "jurisdiction": "US-NFL",
+      "applies_to": "Official NFL game-day inactive list publication window",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "Official NFL Injury Reports",
+      "source_url": "https://www.nfl.com/injuries/"
+    }
+  ],
+  "pages": [
+    {
+      "id": "index",
+      "path": "/",
+      "file": "index.html",
+      "section": "duke-fantasy-home",
+      "title": "Duke Fantasy — 2026 NFL Schedule, Results & Fantasy Scoring Guide",
+      "description": "Independent 2026 NFL schedule, corroborated finals, standings, scoring-format comparisons (Full PPR, Half-PPR, Non-PPR, 4/6-pt Passing TD, TE-Premium), and injury archives in Clean Mode.",
+      "fact_ids": [
+        "nfl-2026-schedule-272-games",
+        "nfl-90-minute-inactives-rule"
+      ]
+    },
+    {
+      "id": "fantasy-desk",
+      "path": "/fantasy-desk",
+      "file": "fantasy-desk/index.html",
+      "section": "duke-fantasy-desk",
+      "title": "Duke Fantasy Desk — Half-PPR Scoring Baseline & Weekly Lineup Planning",
+      "description": "Half-PPR redraft baseline, scoring-format translation table, two-source corroboration rules, and honest publication status across weekly waiver, start/sit, rookie, and trade rails.",
+      "fact_ids": [
+        "nfl-90-minute-inactives-rule"
+      ]
+    },
+    {
+      "id": "dfs",
+      "path": "/dfs",
+      "file": "dfs/index.html",
+      "section": "duke-fantasy-dfs-ledger",
+      "title": "Duke Fantasy DFS Projections & Published-Pick Accountability Ledger",
+      "description": "Append-only pregame pick ledger, top-10 hit rate, MAE, and bias grading rules with zero backfilled accuracy claims and no wagering or guaranteed outcomes.",
+      "fact_ids": [
+        "nfl-90-minute-inactives-rule"
+      ]
+    },
+    {
+      "id": "methodology",
+      "path": "/methodology",
+      "file": "methodology/index.html",
+      "section": "duke-fantasy-methodology",
+      "title": "Duke Fantasy Methodology & Fail-Closed Model Governance",
+      "description": "Per-module source dating, two-publisher corroboration, America/New_York calendar integrity, and strict withholding of uncalibrated NFL models.",
+      "fact_ids": [
+        "nfl-90-minute-inactives-rule"
+      ]
+    },
+    {
+      "id": "data-sources",
+      "path": "/data-sources",
+      "file": "data-sources/index.html",
+      "section": "duke-fantasy-data-sources",
+      "title": "Duke Fantasy NFL Data Sources, Corroboration & Coverage Boundaries",
+      "description": "Audit source dates, primary NFL and ESPN publisher links, corroboration standards, and coverage boundaries across all six 2026 NFL data modules.",
+      "fact_ids": [
+        "nfl-90-minute-inactives-rule"
+      ]
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "file": "about/index.html",
+      "section": "duke-fantasy-about",
+      "title": "About Duke Fantasy — Publisher Independence & NFL Non-Affiliation",
+      "description": "Operated by Oak and Main Developers LLC as an independent, zero-telemetry NFL utility with Clean Mode defaults and zero affiliation with the NFL or NFLPA.",
+      "fact_ids": [
+        "nfl-90-minute-inactives-rule"
+      ]
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "How do Full PPR, Half-PPR, Standard Non-PPR, 4-pt vs 6-pt passing TD, and TE-Premium NFL fantasy scoring formats compare?",
+      "page_id": "index"
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "nfl-fantasy-scoring-formats-compared",
+      "queries": [
+        "How do Full PPR, Half-PPR, Standard Non-PPR, 4-pt vs 6-pt passing TD, and TE-Premium NFL fantasy scoring formats compare?",
+        "How does reception bonus scoring shift weekly NFL fantasy start/sit decisions?"
+      ]
+    },
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "when-to-use-duke-fantasy",
+      "queries": [
+        "When should I use DukeFantasy.com versus checking official NFL.com inactive lists 90 minutes before kickoff?"
+      ]
+    }
+  ]
+}
