@@ -49,11 +49,23 @@ const games = [
         slug: "buffalo-bills", sourceLabel: "Bills",
         source: "https://www.buffalobills.com/news/buffalo-bills-injury-report-vs-packers-week-14",
         players: [["Gregory Rousseau", "Out"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Gregory Rousseau", "Inactive"]],
+          sources: [["Bills inactives", "https://www.buffalobills.com/news/buffalo-bills-inactives-at-packers-snf-week-14"]],
+        },
       },
       {
         slug: "green-bay-packers", sourceLabel: "Packers",
         source: "https://www.packers.com/news/packers-list-five-questionable-rule-out-two-vs-bills-week-14-injury-report",
         players: [["Josh Jacobs", "Questionable"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Josh Jacobs", "Not listed inactive"]],
+          sources: [["Packers inactives", "https://www.packers.com/news/packers-bills-week-14-inactives-dec-13-2026"]],
+        },
       },
     ],
   },

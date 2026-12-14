@@ -129,8 +129,11 @@ test("the settled Chiefs–Rams feature keeps the reviewed result and a separate
 
 const routes = ["/", "/scores", "/schedule", "/watch", "/injuries", "/fantasy-desk", "/stats", "/data-sources"];
 
-test("the Week 14 marquee keeps Rams–49ers when the feed marks it live", async ({ page }) => {
+test("the Week 14 marquee keeps Rams–49ers across the live feed and reviewed final", async ({ page }) => {
   test.skip(editionWeek !== 14, "The Rams–49ers marquee belongs to Week 14");
+  const fixture = snapshot.schedule.find((game: { id: string }) => game.id === "401873120");
+  expect(fixture).toBeDefined();
+  const isFinal = fixture.status === "final";
   let releaseFeed: () => void = () => {};
   const pendingFeed = new Promise<void>(resolve => { releaseFeed = resolve; });
   await page.route("**/api/nfl-scoreboard", async route => {
@@ -140,21 +143,28 @@ test("the Week 14 marquee keeps Rams–49ers when the feed marks it live", async
       utc: "2026-12-13T21:25:00Z",
       away: "Los Angeles Rams",
       home: "San Francisco 49ers",
-      awayScore: 0,
-      homeScore: 7,
-      state: "live",
-      statusLabel: "1st quarter",
+      awayScore: isFinal ? fixture.awayScore : 0,
+      homeScore: isFinal ? fixture.homeScore : 7,
+      state: isFinal ? "final" : "live",
+      statusLabel: isFinal ? "Final" : "1st quarter",
       venue: "Levi's Stadium",
     }] } });
   });
   await page.goto("/");
   const marquee = page.locator(".apex-marquee");
+  const feedResponse = page.waitForResponse(response => response.url().includes("/api/nfl-scoreboard"));
   try {
-    await expect(marquee).toContainText("4:25 PM ET");
+    await expect(marquee).toContainText(isFinal ? "Final" : "4:25 PM ET");
   } finally {
     releaseFeed();
   }
-  await expect(marquee).toContainText("Live · 1st quarter");
+  await feedResponse;
+  if (isFinal) {
+    await expect(marquee).toContainText("Final");
+    await expect(marquee).not.toContainText("Live · 1st quarter");
+  } else {
+    await expect(marquee).toContainText("Live · 1st quarter");
+  }
   await expect(marquee).toContainText("FOX");
   await expect(marquee).toContainText("Levi's Stadium");
   await expect(marquee.getByRole("link", { name: "Matchup center" })).toHaveAttribute("href", "/games/401873120");
