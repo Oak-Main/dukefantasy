@@ -31,3 +31,10 @@ Every agent response must include:
 9. Acceptance status: `PASS`, `PASS WITH CONDITIONS`, or `FAIL`.
 
 Return distilled evidence, never raw unbounded logs.
+
+## Master AEO Contract Addendum
+
+- The full Oak & Main Master AEO Contract is vendored at `.agent/rules/aeo-contract.md`.
+- Existing repository working rules, release verification gates, dataset provenance rules, Clean Mode defaults, NFL/NFLPA non-affiliation disclosures, and strict zero-telemetry posture in this `AGENTS.md` take **strict precedence** whenever any requirement conflicts.
+- All AEO/AX changes must preserve `htmlLimitedBots: /.*/`, existing Vinext/Next.js App Router routes and layouts, strict zero-telemetry (`AEO_MD_KV` only, no `AEO_DB` binding, HTTP `405` on `/_aeo/attribution`, zero GA4 scripts), and must pass `scripts/aeo_build_linter.py --mode master` alongside `npm run verify`.
+

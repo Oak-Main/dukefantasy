@@ -1,5 +1,9 @@
 # Assumptions register
 
+## December 14, 2026 — Wave 3 AEO/AX strict zero-telemetry posture
+
+`dukefantasy.com` pauses optional application analytics in `app/layout.tsx`, prohibits `gtag` snippets in `tests/rendered-html.test.mjs`, and measured `ga=False` on live probe. Accordingly, the Worker AX layer enforces Strict Zero-Telemetry Mode (`AEO_MD_KV` only, no `AEO_DB`, HTTP `405` on `/_aeo/attribution`, zero GA4) while preserving existing `/privacy` and `/cookies` disclosure text unchanged. Existing NFL/NFLPA non-affiliation, Clean Mode defaults, unpublished board disclosures, and December 31, 2026 layout freeze constraints remain strictly enforced.
+
 ## November 6, 2026 release scope
 
 The Week 10 edition is a November 12–16 preview, while Week 9 is only partly complete. The November 6 schedule review does not renew the October 20 full injury review, dated Week 8 designations, or other historical module dates. Jacksonville–Baltimore's November 5 pregame designations establish no Week 10 availability. Tuesday November 10 readiness is a tested capability until a real scheduled run writes verified data to the open draft on `automation/weekly-edition-2026-11-10`. PR #77 merged the reservation note only. A fixture replay or manual dispatch is not the scheduled observation.

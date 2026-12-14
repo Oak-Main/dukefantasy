@@ -1,6 +1,8 @@
+import { AeoStructuredData } from "@/components/AeoStructuredData";
 import { EditionStructuredData } from "@/components/edition-structured-data";
 import { homepageFeature } from "@/components/feature/homepage-feature";
 import { HubApp } from "@/components/HubApp";
+import { HOME_AEO_GUIDE } from "@/lib/aeo-content";
 import { routeSearchCopy } from "@/lib/route-metadata";
 import { brand } from "@/lib/config";
 
@@ -17,6 +19,7 @@ export default function Home() {
   return (
     <>
       <EditionStructuredData path="/" />
+      <AeoStructuredData guide={HOME_AEO_GUIDE} />
       <HubApp path="/" homepageLead={homepageFeature(process.env.DUKEFANTASY_HOMEPAGE_FEATURE)} />
     </>
   );

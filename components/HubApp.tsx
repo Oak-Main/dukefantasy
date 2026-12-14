@@ -68,6 +68,8 @@ import {
 import { BoardSkeleton } from "./polish/skeletons";
 import GamedayPlannerCard from "./GamedayPlannerCard";
 import { getFeatureEdition } from "@/lib/feature-editions";
+import { ABOUT_AEO_GUIDE, METHODOLOGY_AEO_GUIDE } from "@/lib/aeo-content";
+import { AeoReferenceGuide } from "./AeoReferenceGuide";
 import {
   FeatureCalls,
   FeatureCover,
@@ -1052,12 +1054,20 @@ function MethodologyPage() {
     ["DFS concept", "Floor, median, ceiling, volume, and availability projections would power the gated interface; none ship in this release. No trained projection model or backtest ships in this preview."],
   ];
   return (
-    <>
-      <PageHeading eyebrow="MODEL GOVERNANCE" title="Understand the number before you trust it." description="Every consequential estimate carries a model version, as-of time, source state, confidence, and accessible explanation." />
-      <section className="method-grid content-section">
+    <AeoReferenceGuide
+      guide={METHODOLOGY_AEO_GUIDE}
+      headingLevel="h1"
+      className="apex-citable apex-citable--page"
+    >
+      <section
+        id="methodology-modules"
+        className="method-grid content-section"
+        aria-label="Model governance modules"
+        data-aeo-interactive="true"
+      >
         {cards.map(([title, copy], index) => <article id={index === 1 ? "portal" : index === 3 ? "coaching" : undefined} key={title}><span>0{index + 1}</span><h2>{title}</h2><p>{copy}</p><a href="/data-sources">Inspect source policy →</a></article>)}
       </section>
-    </>
+    </AeoReferenceGuide>
   );
 }
 
@@ -1188,6 +1198,24 @@ function PolicyPage({ kind }: { kind: string }) {
     },
   };
   const page = content[kind] ?? content.about;
+  if (kind === "about") {
+    return (
+      <AeoReferenceGuide
+        guide={ABOUT_AEO_GUIDE}
+        headingLevel="h1"
+        className="apex-citable apex-citable--page"
+      >
+        <section
+          id="about-editorial-standards"
+          className="policy-content content-section"
+          aria-label="About Duke Fantasy editorial principles and contacts"
+          data-aeo-interactive="true"
+        >
+          {page.sections.map(([title, copy]) => <article key={title}><h2>{title}</h2><p>{copy}</p></article>)}
+        </section>
+      </AeoReferenceGuide>
+    );
+  }
   return (
     <>
       <PageHeading eyebrow={page.eyebrow} title={page.title} description={page.intro} />

@@ -8,7 +8,9 @@
  */
 
 import { DataBoardHero, DataBoardSummary, DataBoardEmpty, formatDataDate } from "./data-board-primitives";
+import { AeoReferenceGuide } from "./AeoReferenceGuide";
 import { EvidenceLinks } from "./evidence-links";
+import { FANTASY_DESK_AEO_GUIDE } from "@/lib/aeo-content";
 import type { BroadcastTeam } from "@/lib/homepage";
 import { deskLead, lastCompletedWeek, refreshWeek, weeklyDesk } from "@/lib/content-refresh";
 import {
@@ -183,11 +185,11 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
       {weeklyDesk && <section className="db-section" aria-label="Weekly lineup notes">
         <p>Desk review · {weeklyDesk.asOf}</p>
         <div className="db-ledger-grid">
-          {weeklyDesk.sections.map(section => <article className="db-mover-card" key={section.title}>
+          {weeklyDesk.sections.map(section => <div className="db-mover-card" key={section.title}>
             <h2 className="font-display">{section.title}</h2>
             <p>{section.text}</p>
             <ul>{section.sources.map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
-          </article>)}
+          </div>)}
         </div>
       </section>}
       <p>The desk uses a 12-team, one-QB half-PPR redraft format. Waiver candidates require a dated ESPN rostered percentage below 55%. Individual boards below show their publication status.</p>
@@ -219,6 +221,7 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
       {desk.rookie ? <RookieSection board={desk.rookie} /> : (
         <DataBoardEmpty title={lastCompletedWeek ? `Week ${lastCompletedWeek} rookie usage not published` : "Rookie usage not published"} description="Complete snap/route denominators are unavailable. Partial player rows do not establish comprehensive coverage." />
       )}
+      <AeoReferenceGuide guide={FANTASY_DESK_AEO_GUIDE} className="apex-lane apex-citable apex-citable--page" />
     </div>
   );
 }

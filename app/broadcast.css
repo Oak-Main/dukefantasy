@@ -491,3 +491,126 @@ body { overscroll-behavior-y: none; }
     overflow-wrap: anywhere;
   }
 }
+
+/* ---- Additive CITABLE AEO reference blocks (existing CSS tokens only) ---- */
+.apex-citable {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--foreground);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.apex-citable--page {
+  width: min(100% - var(--space-page) * 2, 1320px);
+  margin: 24px auto;
+}
+.apex-citable__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.apex-citable__header h1,
+.apex-citable__header h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 0;
+}
+.apex-citable__meta {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+.apex-citable .aeo-bluf {
+  color: var(--foreground);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.aeo-key-facts {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aeo-key-facts ul,
+.apex-citable__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.aeo-key-facts strong {
+  color: var(--foreground);
+}
+.aeo-key-facts a,
+.apex-citable__links a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.apex-citable__section {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.apex-citable__section h2,
+.apex-citable__section h3 {
+  font-size: 1.08rem;
+  color: var(--foreground);
+  margin: 0;
+}
+.apex-citable__section p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin: 0;
+}
+.apex-citable__table-wrap {
+  margin-top: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.apex-citable__table-wrap .data-table {
+  min-width: 640px;
+}
+.apex-citable__table-wrap .data-table th {
+  font-size: 0.78rem;
+  color: var(--foreground);
+  background: var(--surface-2);
+  padding: 12px 14px;
+}
+.apex-citable__table-wrap .data-table td {
+  font-size: 0.88rem;
+  color: var(--muted-foreground);
+  background: var(--surface);
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+.apex-citable__table-wrap .data-table td strong {
+  color: var(--foreground);
+}
+.apex-citable__table-wrap caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--foreground);
+  padding: 12px 14px 8px;
+  background: var(--surface-2);
+}
+.apex-citable__links {
+  font-size: 0.9rem;
+}

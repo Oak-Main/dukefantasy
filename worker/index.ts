@@ -4,10 +4,16 @@ import handler from "vinext/server/app-router-entry";
 import { isProductionLaunchReady } from "../lib/release-readiness";
 import { refreshAsOf, refreshRevision } from "../lib/content-refresh";
 import { buildIdentity } from "../lib/build-identity";
+import {
+  decorateHtmlResponse,
+  handleAeoRequest,
+  type AeoKvStore,
+} from "./aeo";
 
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  AEO_MD_KV?: AeoKvStore;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -41,8 +47,9 @@ function secureResponse(response: Response, url: URL, launchReady: boolean) {
   );
   secured.headers.set("Cross-Origin-Opener-Policy", "same-origin");
   // Indexing is gated on the production launch decision. Until every release
-  // gate is ready, the site stays out of search engines.
-  if (!launchReady) {
+  // gate is ready, the site stays out of search engines. Preserve explicit
+  // X-Robots-Tag headers (such as noindex on Markdown mirrors and /llms.txt).
+  if (!launchReady && !secured.headers.has("X-Robots-Tag")) {
     secured.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
   if (url.protocol === "https:") {
@@ -150,8 +157,14 @@ const worker = {
       );
     }
 
+    const aeoResponse = await handleAeoRequest(request, env);
+    if (aeoResponse) {
+      return secureResponse(aeoResponse, url, launchReady);
+    }
+
     const response = await handler.fetch(stripSpoofableAuthHeaders(request), env, ctx);
-    return secureResponse(response, url, launchReady);
+    const decorated = decorateHtmlResponse(request, response);
+    return secureResponse(decorated, url, launchReady);
   },
 };
 

@@ -1,5 +1,9 @@
 # Decision log
 
+## December 14, 2026 — CITABLE AEO landmarks, strict zero-telemetry Worker AX, and Markdown mirrors
+
+Add additive CITABLE `<article id="...">` reference blocks, NFL fantasy scoring-format comparison tables, conditional recommendation hooks, synchronized JSON-LD (`Organization`, `WebSite`, `WebApplication`, `FAQPage`), non-PII WebMCP lookup on `/search` (without `toolautosubmit`), and native Cloudflare Worker AX Markdown mirrors (`/llms.txt`, `/*.md`, `/aeo/*.md`, RFC 9110 quality-aware `Accept: text/markdown`, and `Link` alternate Markdown on mirrored HTML routes only) across `/`, `/fantasy-desk`, `/dfs`, `/methodology`, `/data-sources`, and `/about`. Enforce **Strict Zero-Telemetry Mode** in `worker/aeo.ts` and `wrangler.deploy.jsonc` (bind `AEO_MD_KV` only, omit `AEO_DB`, return HTTP `405` on `/_aeo/attribution`, ship zero GA4 scripts) consistent with `app/layout.tsx` pausing optional analytics and `tests/rendered-html.test.mjs` prohibiting `gtag` snippets. Release deployment remains direct `wrangler deploy --config wrangler.deploy.jsonc` via `.github/workflows/release-dukefantasy.yml`.
+
 ## November 9, 2026 — Replace the merged November 10 draft reservation
 
 PR #77 merged its reservation note before the scheduled run. The weekly workflow now prefers an open review and ignores merged PR history when selecting a destination. An open non-draft PR or a closed unmerged PR without an open replacement still stops the workflow. The branch-content and same-date verified-facts checks continue to protect existing edits. Use an open draft on `automation/weekly-edition-2026-11-10` under the existing Actions policy.

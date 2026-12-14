@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AeoStructuredData } from "@/components/AeoStructuredData";
 import { EditionStructuredData } from "@/components/edition-structured-data";
 import { HubApp } from "@/components/HubApp";
+import { AEO_GUIDES_BY_ROOT } from "@/lib/aeo-content";
 import { broadcastAsOf, coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
 import { routeSearchCopy } from "@/lib/route-metadata";
@@ -236,9 +238,11 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const home = game ? getTeam(game.homeTeamId).name : "";
   const description = game && !getFeatureEdition(game.id) ? gameAnswer(game, away, home) : null;
   const url = `${brand.siteUrl}${path}`;
+  const aeoGuide = slug.length === 1 ? AEO_GUIDES_BY_ROOT[slug[0]] : undefined;
   return (
     <>
       {path === "/fantasy-desk" && <EditionStructuredData path="/fantasy-desk" />}
+      {aeoGuide && <AeoStructuredData guide={aeoGuide} />}
       {game?.kickoffUtc && description && (
         <script type="application/ld+json">
           {JSON.stringify({

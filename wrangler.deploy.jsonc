@@ -11,6 +11,12 @@
     "directory": "./dist/client",
     "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "AEO_MD_KV",
+      "id": "acdfe3e449874e9482758b647bac0559"
+    }
+  ],
   "routes": [
     {
       "pattern": "dukefantasy.com",

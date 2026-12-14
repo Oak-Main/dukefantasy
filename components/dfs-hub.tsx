@@ -2,6 +2,8 @@
 
 import { CircleOff, ClipboardCheck, LineChart, ShieldCheck, Target } from "lucide-react";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
+import { AeoReferenceGuide } from "./AeoReferenceGuide";
+import { DFS_AEO_GUIDE } from "@/lib/aeo-content";
 import { refreshWeek } from "@/lib/content-refresh";
 import {
   ACCURACY_METHOD,
@@ -127,41 +129,41 @@ export function DfsHubPage() {
           </div>
         </div>
         <div className="xy-primer-grid dfs-method-grid">
-          <article className="xy-primer-card">
+          <div className="xy-primer-card">
             <span className="db-position-tag">GRADING</span>
             <h3>
               <ClipboardCheck size={16} aria-hidden="true" /> We grade only what we recommend
             </h3>
             <p>{ACCURACY_METHOD.grading}</p>
-          </article>
-          <article className="xy-primer-card">
+          </div>
+          <div className="xy-primer-card">
             <span className="db-position-tag">HIT RATE</span>
             <h3>
               <Target size={16} aria-hidden="true" /> Every top-10 pick grades
             </h3>
             <p>{ACCURACY_METHOD.hitRate}</p>
-          </article>
-          <article className="xy-primer-card">
+          </div>
+          <div className="xy-primer-card">
             <span className="db-position-tag">ERROR</span>
             <h3>
               <LineChart size={16} aria-hidden="true" /> Points error, not just ranks
             </h3>
             <p>{ACCURACY_METHOD.mae}</p>
-          </article>
-          <article className="xy-primer-card">
+          </div>
+          <div className="xy-primer-card">
             <span className="db-position-tag">BIAS</span>
             <h3>
               <CircleOff size={16} aria-hidden="true" /> Persistent leans get flagged
             </h3>
             <p>{ACCURACY_METHOD.bias}</p>
-          </article>
-          <article className="xy-primer-card">
+          </div>
+          <div className="xy-primer-card">
             <span className="db-position-tag">LEDGER</span>
             <h3>
               <ShieldCheck size={16} aria-hidden="true" /> One ledger, no rewrites
             </h3>
             <p>{ACCURACY_METHOD.ledger}</p>
-          </article>
+          </div>
         </div>
         <p className="apex-data-note">
           Corrections follow the site-wide policy — a materially wrong projection is corrected in
@@ -169,6 +171,7 @@ export function DfsHubPage() {
           <a href="/methodology">the methodology</a>.
         </p>
       </section>
+      <AeoReferenceGuide guide={DFS_AEO_GUIDE} className="apex-lane apex-citable apex-citable--page" />
     </div>
   );
 }
