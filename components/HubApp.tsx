@@ -670,7 +670,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
               Sources: {game.sourceUrls.map((url, index) => (
                 <span key={url}>
                   {index > 0 && " · "}
-                  <a href={url}>{new URL(url).hostname.endsWith("espn.com") ? "ESPN scoreboard" : index === 0 ? "NFL game center" : "NFL schedule"}</a>
+                  <a href={url}>{new URL(url).hostname === "site.api.espn.com" ? "ESPN scoreboard" : new URL(url).pathname.startsWith("/games/") ? "NFL game center" : "NFL schedule"}</a>
                 </span>
               ))}
             </p>
