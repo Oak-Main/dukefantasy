@@ -234,7 +234,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const game = slug[0] === "games" ? getGame(slug[1]) : undefined;
   const away = game ? getTeam(game.awayTeamId).name : "";
   const home = game ? getTeam(game.homeTeamId).name : "";
-  const description = game ? gameAnswer(game, away, home) : null;
+  const description = game && !getFeatureEdition(game.id) ? gameAnswer(game, away, home) : null;
   const url = `${brand.siteUrl}${path}`;
   return (
     <>
@@ -244,7 +244,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SportsEvent",
-            "@id": url + "#game",
+            "@id": `${url}#game`,
             url,
             name: `${away} ${game.neutralSite ? "vs." : "at"} ${home}`,
             description,

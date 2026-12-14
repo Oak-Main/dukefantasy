@@ -604,7 +604,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   const home = teamFor(game.homeTeamId);
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
   const previewFeature = game.status === "final" ? null : feature;
-  const verifiedAnswer = gameAnswer(game, away.name, home.name);
+  const verifiedAnswer = feature ? null : gameAnswer(game, away.name, home.name);
   const metrics = [
     ["Play value / drive", away.strength - 65, home.strength - 65],
     ["Successful play rate", 47, 51],
