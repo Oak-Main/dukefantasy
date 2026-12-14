@@ -483,6 +483,26 @@ test("Detroit game-day statuses and Dec. 11 designations are available on both r
   }
 });
 
+test("Rams–49ers game-day statuses retain the Dec. 11 designations on both routes", async () => {
+  for (const route of ["/injuries", "/games/401873120"]) {
+    const response = await fetchRoute(route);
+    assert.equal(response.status, 200, route);
+    const html = (await response.text()).replaceAll("<!-- -->", "");
+    const availability = html.match(/<section[^>]*id="week14-sunday"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(availability, route);
+    assert.match(availability, /dateTime="2026-12-13"/i);
+    assert.match(availability, /dateTime="2026-12-11"/i);
+    assert.match(availability, /Myles Garrett · <strong>Not listed inactive<\/strong>/);
+    assert.match(availability, /Mike Evans · <strong>Active<\/strong>/);
+    assert.match(availability, /Deebo Samuel Sr\. · <strong>Active<\/strong>/);
+    for (const name of ["Myles Garrett", "Mike Evans", "Deebo Samuel"]) {
+      assert.match(availability, new RegExp(`${name} · <strong>Questionable</strong>`));
+    }
+    assert.match(availability, /josh-wallace-and-omar-speights-among-rams-inactives-for-week-14-2026-at-49ers/);
+    assert.match(availability, /deebo-samuel-sr-puni-active-vs-rams-week-14-inactives-larvssf/);
+  }
+});
+
 test("Buffalo and Green Bay publish sourced Dec. 13 statuses alongside Dec. 11 on both routes", async () => {
   for (const route of ["/injuries", "/games/401873122"]) {
     const response = await fetchRoute(route);
@@ -498,6 +518,10 @@ test("Buffalo and Green Bay publish sourced Dec. 13 statuses alongside Dec. 11 o
     assert.match(report, /dateTime="2026-12-11"/i);
     assert.match(report, /Gregory Rousseau · <strong>Out<\/strong>/);
     assert.match(report, /Josh Jacobs · <strong>Questionable<\/strong>/);
+    assert.match(report, /<time dateTime="2026-12-13">Dec\. 13<\/time> in-game injury/i);
+    assert.match(report, /Tucker Kraft left with a knee injury and was ruled out for the rest of the game/);
+    assert.match(report, /LaFleur said it did not appear to be an ACL tear\. Week 15 availability is pending/);
+    assert.match(report, /game-recap-5-takeaways-from-packers-loss-to-bills-week-14-2026/);
   }
 });
 

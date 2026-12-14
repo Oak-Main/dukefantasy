@@ -32,11 +32,27 @@ const games = [
         slug: "los-angeles-rams", sourceLabel: "Rams",
         source: "https://www.therams.com/news/rams-injury-report-week-14-2026-at-49ers-myles-garrett-josh-wallace-coleman-shelton",
         players: [["Myles Garrett", "Questionable"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Myles Garrett", "Not listed inactive"]],
+          sources: [
+            ["Rams official inactives", "https://www.therams.com/news/josh-wallace-and-omar-speights-among-rams-inactives-for-week-14-2026-at-49ers"],
+          ],
+        },
       },
       {
         slug: "san-francisco-49ers", sourceLabel: "49ers",
         source: "https://www.49ers.com/team/injury-report/",
         players: [["Mike Evans", "Questionable"], ["Deebo Samuel", "Questionable"]],
+        gameDay: {
+          date: "2026-12-13",
+          label: "Dec. 13",
+          players: [["Mike Evans", "Active"], ["Deebo Samuel Sr.", "Active"]],
+          sources: [
+            ["49ers official game-day report", "https://www.49ers.com/news/deebo-samuel-sr-puni-active-vs-rams-week-14-inactives-larvssf"],
+          ],
+        },
       },
     ],
   },
@@ -66,6 +82,14 @@ const games = [
           players: [["Josh Jacobs", "Not listed inactive"]],
           sources: [["Packers inactives", "https://www.packers.com/news/packers-bills-week-14-inactives-dec-13-2026"]],
         },
+        inGame: {
+          date: "2026-12-13",
+          note: "Tucker Kraft left with a knee injury and was ruled out for the rest of the game. Afterward, Matt LaFleur said it did not appear to be an ACL tear. Week 15 availability is pending.",
+          sources: [
+            ["NFL Week 14 injury roundup", "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026"],
+            ["Packers postgame report", "https://www.packers.com/news/game-recap-5-takeaways-from-packers-loss-to-bills-week-14-2026"],
+          ],
+        },
       },
     ],
   },
@@ -92,6 +116,15 @@ export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?:
             <p>{game.broadcast}</p>
             {game.teams.filter((team) => !teamFilter || team.slug === teamFilter).map((team) => (
               <div key={team.slug}>
+                {"inGame" in team && (
+                  <>
+                    <h4><time dateTime={team.inGame.date}>Dec. 13</time> in-game injury</h4>
+                    <p>{team.inGame.note}</p>
+                    <ul aria-label="In-game injury sources">
+                      {team.inGame.sources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}
+                    </ul>
+                  </>
+                )}
                 {"gameDay" in team && (
                   <>
                     <h4><time dateTime={team.gameDay.date}>{team.gameDay.label}</time> game-day status</h4>
