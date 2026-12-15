@@ -836,6 +836,7 @@ test("corroborated matchup facts and discovery render before hydration", async (
   const response = await fetchRoute("/games/401873122", { headers: productionHost });
   assert.equal(response.status, 200);
   const html = await response.text();
+  assert.match(html, /<title>Buffalo Bills 40, Green Bay Packers 37 \| Final score · December 13, 2026/);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map(([, value]) => JSON.parse(value));
   const event = schemas.find(schema => schema["@type"] === "SportsEvent");
@@ -845,6 +846,24 @@ test("corroborated matchup facts and discovery render before hydration", async (
   assert.match(html, /href="https:\/\/www.nfl.com\/games\/bills-at-packers-2026-reg-14"/);
   assert.match((await (await fetchRoute("/scores?week=14", { headers: productionHost })).text()), /<title>NFL Week 14 Scores &amp; Schedule/);
   assert.match((await (await fetchRoute("/sitemap.xml", { headers: productionHost })).text()), /https:\/\/dukefantasy.com\/games\/401873122/);
+});
+
+test("the Dec. 14 Jacksonville final stays visible in the matchup, ticker and Week 14 archive", async () => {
+  const response = await fetchRoute("/games/401873123", { headers: productionHost });
+  assert.equal(response.status, 200);
+  const html = (await response.text()).replaceAll("<!-- -->", "");
+  const score = "Pittsburgh Steelers 9, Jacksonville Jaguars 27";
+  const date = "December 14, 2026";
+  assert.ok(html.includes(`<title>${score} | Final score · ${date}`));
+  assert.ok(html.includes(`<meta name="description" content="NFL Week 14 final on ${date}: ${score}`));
+  const facts = html.match(/<section[^>]+aria-label="Verified matchup facts"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(facts?.includes(`${date}: ${score}`));
+  assert.match(facts, /https:\/\/www\.nfl\.com\/games\/steelers-at-jaguars-2026-reg-14/);
+  const archive = await (await fetchRoute("/scores?week=14", { headers: productionHost })).text();
+  assert.match(archive, /href="\/games\/401873123" aria-label="Pittsburgh at Jacksonville, final, 9 to 27"/);
+  const archived = [...archive.matchAll(/<article class="game-card">([\s\S]*?)<\/article>/g)]
+    .find(([, row]) => row.includes('href="/games/401873123"'));
+  assert.match(archived?.[1], /class="status status--final">Final/);
 });
 
 test("Jacksonville's dated game-day list and earlier injury report server-render on both surfaces", async () => {

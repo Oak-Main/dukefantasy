@@ -38,7 +38,7 @@ const gamePageReportName = fortyNinersGiants?.status === "live" || fortyNinersGi
   ? "Archived pregame injury report: 49ers at Giants"
   : "Week 13 injury report: 49ers at Giants";
 const coveredTeams = new Set(research.watch.map((row: { team_slug: string }) => row.team_slug));
-const uncoveredTeam: string = editorial.byes.find((slug: string) => !coveredTeams.has(slug)) ?? "";
+const uncoveredTeam: string = snapshot.teams.find((team: { slug: string }) => !coveredTeams.has(team.slug))?.slug ?? "";
 
 test("Week 13 game-day lists and dated designations appear across the game and injury board", async ({ page }) => {
   await page.goto("/games/401873095");
@@ -88,7 +88,7 @@ test("Week 13 game-day lists and dated designations appear across the game and i
     expect(card).toContain("Green Bay");
   }
 
-  expect(uncoveredTeam, "a Week 13 bye team has no weekly report row").not.toBe("");
+  expect(uncoveredTeam, "the archived report has a team without a published observation").not.toBe("");
   await filter.selectOption(uncoveredTeam);
   await expect(weeklyCards).toHaveCount(0);
   await expect(page.locator("#week-report")).toContainText(/No Week \d+ injuries published for this team\./);
