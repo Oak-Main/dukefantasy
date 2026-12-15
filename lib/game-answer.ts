@@ -1,10 +1,14 @@
 import type { Game } from "./types";
 
+export function formatGameDate(date: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+  }).format(new Date(date));
+}
+
 export function gameAnswer(game: Game, away: string, home: string): string | null {
   if (game.provenance.verificationStatus !== "corroborated") return null;
-  const date = new Intl.DateTimeFormat("en-US", {
-    year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
-  }).format(new Date(game.date));
+  const date = formatGameDate(game.date);
   if (game.status === "final" && game.awayScore != null && game.homeScore != null) {
     return `NFL Week ${game.week} final on ${date}: ${away} ${game.awayScore}, ${home} ${game.homeScore} at ${game.venue}.`;
   }

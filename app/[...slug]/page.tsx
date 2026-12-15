@@ -9,7 +9,7 @@ import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
 import { routeSearchCopy } from "@/lib/route-metadata";
 import { getFeatureEdition } from "@/lib/feature-editions";
 import { brand } from "@/lib/config";
-import { gameAnswer } from "@/lib/game-answer";
+import { formatGameDate, gameAnswer } from "@/lib/game-answer";
 import { requestedScoreboardWeek } from "@/lib/scoreboard";
 
 const staticRoots = new Set([
@@ -92,7 +92,7 @@ async function existingRouteMetadata({
       const result = game.status === "final";
       const feature = getFeatureEdition(detail);
       const title = result
-        ? `${away.name} ${game.awayScore}, ${home.name} ${game.homeScore} | Final score`
+        ? `${away.name} ${game.awayScore}, ${home.name} ${game.homeScore} | Final score · ${formatGameDate(game.date)}`
         : `${away.name} at ${home.name} | Game preview`;
       const fallbackDescription = result
         ? `Final score from ${game.venue}: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}.`
