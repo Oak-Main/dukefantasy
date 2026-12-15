@@ -8,6 +8,7 @@ import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
 import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-giants-status";
 import { WeeklyInjuryReport } from "./weekly-injury-report";
+import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import {
   INJURY_CADENCE,
@@ -172,6 +173,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
         }
       />
       <Week14SundayAvailability teamFilter={teamFilter} />
+      <Week14JacksonvilleAvailability teamFilter={teamFilter} />
       <WeeklyInjuryReport teams={teams} teamFilter={teamFilter} />
       <FortyNinersGiantsStatus onInjuryBoard teamFilter={teamFilter} />
       <DataBoardSummary
