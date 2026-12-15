@@ -846,3 +846,22 @@ test("corroborated matchup facts and discovery render before hydration", async (
   assert.match((await (await fetchRoute("/scores?week=14", { headers: productionHost })).text()), /<title>NFL Week 14 Scores &amp; Schedule/);
   assert.match((await (await fetchRoute("/sitemap.xml", { headers: productionHost })).text()), /https:\/\/dukefantasy.com\/games\/401873122/);
 });
+
+test("Jacksonville's dated game-day list and earlier injury report server-render on both surfaces", async () => {
+  for (const path of ["/games/401873123", "/injuries"]) {
+    const response = await fetchRoute(path);
+    assert.equal(response.status, 200, path);
+    const html = (await response.text()).replaceAll("<!-- -->", "");
+    const section = html.match(/<section[^>]*id="week14-jacksonville"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section, path);
+    const [gameDay, earlier] = section.split('<time dateTime="2026-12-12">');
+    assert.match(gameDay, /<time dateTime="2026-12-14">Dec\. 14<\/time> game-day inactives/);
+    assert.deepEqual([...gameDay.matchAll(/<li>(.*?) · <strong>Inactive<\/strong>/g)].map(([, name]) => name),
+      ["Parker Washington", "CJ Williams", "Jalen Huskey", "Chris Rodriguez Jr.", "Kaevon Merriweather", "Bryan Thomas Jr.", "Albert Regis"]);
+    assert.match(gameDay, /Bhayshul Tuten and J\.K\. Dobbins were active/);
+    assert.match(gameDay, /in-and-out-2026-week-14-tuten-active-washington-inactive-for-jaguars-vs-steelers/);
+    assert.match(earlier, /Parker Washington · <strong>Out<\/strong>/);
+    assert.match(earlier, /Bhayshul Tuten · <strong>Questionable<\/strong>/);
+    assert.doesNotMatch(section, /Week 15|in-game injury/);
+  }
+});

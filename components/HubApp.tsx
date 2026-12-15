@@ -54,6 +54,7 @@ import { CoachingLedger } from "./coaching-ledger";
 import { DfsHubPage } from "./dfs-hub";
 import { InjuryReportPage } from "./injury-report-page";
 import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants-status";
+import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import { FantasyDeskPage } from "./fantasy-desk-page";
 import { XAndYsPage } from "./x-and-ys";
@@ -680,6 +681,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </section>
       )}
       <Week14SundayAvailability gameId={gameId} />
+      <Week14JacksonvilleAvailability matchupId={gameId} />
       {gameId === fortyNinersGiantsGameId ? <FortyNinersGiantsStatus archived={game.status === "live" || game.status === "final"} /> : null}
       {game.id === "401873109" && (
         <section className="content-section" aria-labelledby="vikings-patriots-inactives">
