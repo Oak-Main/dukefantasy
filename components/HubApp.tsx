@@ -56,6 +56,7 @@ import { InjuryReportPage } from "./injury-report-page";
 import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants-status";
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
+import { Week15Availability } from "./week15-availability";
 import { FantasyDeskPage } from "./fantasy-desk-page";
 import { XAndYsPage } from "./x-and-ys";
 import { TeamHub } from "./team-hub/team-hub";
@@ -678,6 +679,14 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
               ))}
             </p>
           )}
+        </section>
+      )}
+      <Week15Availability gameId={gameId} />
+      {gameId === "401873126" && (
+        <section className="content-section" aria-labelledby="bills-week15-scenario">
+          <h2 id="bills-week15-scenario">AFC East clinching scenario</h2>
+          <p>Buffalo’s Dec. 18 playoff update says a win or tie against Chicago, or a New England loss or tie at Kansas City, would secure the division title.</p>
+          <a href="https://www.buffalobills.com/news/week-15-afc-playoff-picture-2026-who-bills-fans-should-root-for">Bills’ Friday playoff scenarios</a>
         </section>
       )}
       <Week14SundayAvailability gameId={gameId} />
