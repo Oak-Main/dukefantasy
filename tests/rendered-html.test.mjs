@@ -540,11 +540,35 @@ test("Buffalo and Green Bay publish sourced Dec. 13 statuses alongside Dec. 11 o
   }
 });
 
+test("Week 15 final and dated team announcements agree across the home, game and injury pages", async () => {
+  const main = (await (await fetchRoute("/")).text()).replaceAll("<!-- -->", "");
+  assert.match(main, /Trevor Lawrence out; Quinn Ewers confirmed to start/);
+  const sf = (await (await fetchRoute("/games/401873124")).text()).replaceAll("<!-- -->", "");
+  assert.match(sf, /San Francisco 49ers 31, Los Angeles Chargers 21/);
+  const sfCard = sf.match(/<section[^>]+id="week15-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(sfCard, /Dec\. 17<\/time> game-day status/);
+  assert.match(sfCard, /Mike Evans · <strong>Active<\/strong>/);
+  assert.match(sfCard, /Deebo Samuel Sr\. · <strong>Active<\/strong>/);
+  assert.match(sfCard, /Dec\. 18<\/time> postgame injury update/);
+  assert.match(sfCard, /Left Achilles tendinitis/);
+  assert.match(sfCard, /Week 16 availability is pending/);
+  const jax = (await (await fetchRoute("/games/401873132")).text()).replaceAll("<!-- -->", "");
+  const jaxCard = jax.match(/<section[^>]+id="week15-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(jaxCard, /Trevor Lawrence · <strong>Out<\/strong> \(concussion\)/);
+  assert.match(jaxCard, /Quinn Ewers · <strong>Confirmed starter<\/strong>/);
+  assert.doesNotMatch(jaxCard, /Mike Evans/);
+  const bills = await (await fetchRoute("/games/401873126")).text();
+  assert.match(bills, /AFC East clinching scenario/);
+  assert.match(bills, /win or tie against Chicago/);
+});
+
 test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Injury desk · Week 14 and archives/);
+  assert.match(html, /Injury desk · Week 15 and archives/);
+  assert.match(html, /id="week15-availability"/);
+  assert.ok(html.indexOf('id="week15-availability"') < html.indexOf('id="week14-sunday"'));
   assert.match(html, /id="week14-sunday"/);
   assert.ok(html.indexOf('id="week14-sunday"') < html.indexOf('id="week-report"'));
   // The prior weekly report and archived boards remain available.

@@ -10,6 +10,7 @@ import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-gi
 import { WeeklyInjuryReport } from "./weekly-injury-report";
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
+import { Week15Availability, week15AvailabilityDate } from "./week15-availability";
 import {
   INJURY_CADENCE,
   INJURY_METHOD,
@@ -155,23 +156,24 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
     );
   }, [baseWatch, teamFilter]);
 
-  const latestObservationDate = [fortyNinersGiantsReportDate, ...practiceReports.map((row) => row.date), ...injuryResearch.watch.map((row) => row.designationDate).filter((date): date is string => Boolean(date)), ...reserveStatuses.map((row) => row.asOf).filter((date): date is string => Boolean(date))].sort().at(-1) ?? null;
+  const latestObservationDate = [week15AvailabilityDate, fortyNinersGiantsReportDate, ...practiceReports.map((row) => row.date), ...injuryResearch.watch.map((row) => row.designationDate).filter((date): date is string => Boolean(date)), ...reserveStatuses.map((row) => row.asOf).filter((date): date is string => Boolean(date))].sort().at(-1) ?? null;
   const next = nextInjurySlot();
   const researchLive = injuryResearch.watch.length > 0 || injuryResearch.ledger.length > 0;
 
   return (
     <div className="db-page inj-page">
       <DataBoardHero
-        eyebrow="Injury desk · Week 14 and archives"
+        eyebrow="Injury desk · Week 15 and archives"
         title="The injury report, on the record."
-        description="Check Sunday’s reported designations for Titans–Lions, Rams–49ers and Bills–Packers. Earlier injury reports retain their original dates."
+        description="Review Jacksonville’s Friday quarterback announcement and San Francisco’s Thursday game-day status and Friday injury update. Earlier injury reports retain their original dates."
         action={
-          <a className="db-hero-link" href="#week14-sunday">
-            Week 14 Sunday report
+          <a className="db-hero-link" href="#week15-availability">
+            Week 15 team updates
             <CalendarClock size={16} aria-hidden="true" />
           </a>
         }
       />
+      <Week15Availability teamFilter={teamFilter} />
       <Week14SundayAvailability teamFilter={teamFilter} />
       <Week14JacksonvilleAvailability teamFilter={teamFilter} />
       <WeeklyInjuryReport teams={teams} teamFilter={teamFilter} />

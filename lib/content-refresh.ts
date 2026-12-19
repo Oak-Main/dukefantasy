@@ -46,7 +46,7 @@ export const lastCompletedWeek = firstIncomplete === undefined ? nfl.season.week
 export const seasonFinals = nfl.schedule.filter(game => game.status === "final").length;
 const deskNote = editorial.deskNote;
 export const weeklyDesk = deskNote.week === refreshWeek && deskNote.asOf === refreshAsOf ? deskNote : null;
-export const deskLead = weeklyDesk?.lead ?? `Week ${refreshWeek} has ${editionGames.length} games. Check the earliest kickoff before setting lineups and consult each team's latest injury report. Player decisions await the next desk review.`;
+export const deskLead = weeklyDesk?.lead ?? `Week ${refreshWeek} has ${editionGames.length} games. Check your league or contest's published lineup deadline and each team's latest injury report. Player decisions await the next desk review.`;
 export interface ModuleSource { sourceAsOf: string | null; fetchedAt: string | null; compiledAt: string | null }
 export const moduleSources: Record<string, ModuleSource> = editorial.moduleSources;
 export const fantasyResearchAsOf = moduleSources.fantasy.sourceAsOf;

@@ -61,6 +61,7 @@ test("Week 13 game-day lists and dated designations appear across the game and i
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
   const latestObservation = [
+    "2026-12-18",
     "2026-12-06",
     ...editorial.practiceReports.map((row: { date: string }) => row.date),
     ...research.watch.map((row: { designation_date?: string }) => row.designation_date).filter(Boolean),
@@ -264,7 +265,10 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.length).toBeGreaterThan(0);
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
-    expect(text).toMatch(/Injury desk · Week 14 and archives/i);
+    expect(text).toMatch(/Injury desk · Week 15 and archives/i);
+    expect(text).toMatch(/Week 15 team availability and injury updates/i);
+    expect(text).toMatch(/Trevor Lawrence\s*·\s*Out/);
+    expect(text).toMatch(/Quinn Ewers\s*·\s*Confirmed starter/);
     expect(text).toMatch(/Week 14 Sunday injury designations/i);
     expect(text).toMatch(/Week 13 injury report/i);
     expect(text).toMatch(/Week 13 injury report/);
