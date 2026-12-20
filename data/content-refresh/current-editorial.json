@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-20T21:13:54.054Z",
+  "compiledAt": "2026-12-20T21:27:57.891Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7885,8 +7885,8 @@
   "moduleSources": {
     "schedule": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T21:13:54.054Z",
-      "compiledAt": "2026-12-20T21:13:54.054Z"
+      "fetchedAt": "2026-12-20T21:27:57.891Z",
+      "compiledAt": "2026-12-20T21:27:57.891Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -9927,5 +9927,46 @@
         ]
       }
     ]
-  }
+  },
+  "confirmedPlayoffClinches": [
+    {
+      "teamSlug": "jacksonville-jaguars",
+      "week": 15,
+      "kind": "division_title",
+      "heading": "Jacksonville clinched the AFC South",
+      "detail": "Jacksonville's 16\u201310 win over Houston secured the AFC South title and a playoff berth.",
+      "confirmedAt": "2026-12-20T21:16:29.99Z",
+      "triggerGameIds": [
+        "401873132"
+      ],
+      "officialSource": "https://www.nfl.com/news/jaguars-clinch-afc-south-win-texans",
+      "sources": [
+        "https://www.nfl.com/news/jaguars-clinch-afc-south-win-texans",
+        "https://media.nfl.com/football-information/2026/playoff-scenarios/week-15-playoff-scenarios",
+        "https://www.nfl.com/games/jaguars-at-texans-2026-reg-15",
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873132"
+      ]
+    },
+    {
+      "teamSlug": "carolina-panthers",
+      "week": 15,
+      "kind": "division_title",
+      "heading": "Carolina clinched the NFC South",
+      "detail": "Carolina's 45\u201320 win over Cincinnati plus Tampa Bay's 32\u201320 loss to New Orleans secured the NFC South title and a playoff berth.",
+      "confirmedAt": "2026-12-20T21:21:08.157Z",
+      "triggerGameIds": [
+        "401873129",
+        "401873134"
+      ],
+      "officialSource": "https://www.nfl.com/news/panthers-clinch-nfc-south-win-bengals-buccaneers-loss",
+      "sources": [
+        "https://www.nfl.com/news/panthers-clinch-nfc-south-win-bengals-buccaneers-loss",
+        "https://media.nfl.com/football-information/2026/playoff-scenarios/week-15-playoff-scenarios",
+        "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
+        "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873129",
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873134"
+      ]
+    }
+  ]
 }
