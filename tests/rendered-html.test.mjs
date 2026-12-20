@@ -557,9 +557,13 @@ test("Week 15 final and dated team announcements agree across the home, game and
   assert.match(jaxCard, /Trevor Lawrence · <strong>Out<\/strong> \(concussion\)/);
   assert.match(jaxCard, /Quinn Ewers · <strong>Confirmed starter<\/strong>/);
   assert.doesNotMatch(jaxCard, /Mike Evans/);
-  const bills = await (await fetchRoute("/games/401873126")).text();
-  assert.match(bills, /AFC East clinching scenario/);
-  assert.match(bills, /win or tie against Chicago/);
+  const seattle = (await (await fetchRoute("/games/401873125")).text()).replaceAll("<!-- -->", "");
+  assert.match(seattle, /Seattle Seahawks 25, Philadelphia Eagles 17/);
+  const bills = (await (await fetchRoute("/games/401873126")).text()).replaceAll("<!-- -->", "");
+  assert.match(bills, /Buffalo clinches the AFC East/);
+  assert.match(bills, /34–28 victory over Chicago/);
+  assert.match(bills, /buffalo-bills-clinch-2026-afc-east-title/);
+  assert.match(bills, /nfl.com\/games\/bears-at-bills-2026-reg-15/);
 });
 
 test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
