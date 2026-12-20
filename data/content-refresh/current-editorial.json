@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-20T16:50:12.138Z",
+  "compiledAt": "2026-12-20T20:04:22.514Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7885,8 +7885,8 @@
   "moduleSources": {
     "schedule": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T16:50:12.138Z",
-      "compiledAt": "2026-12-20T16:50:12.138Z"
+      "fetchedAt": "2026-12-20T20:04:22.514Z",
+      "compiledAt": "2026-12-20T20:04:22.514Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -7910,8 +7910,8 @@
     },
     "inactives": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T16:49:41.605Z",
-      "compiledAt": "2026-12-20T16:50:12.138Z"
+      "fetchedAt": "2026-12-20T20:01:13Z",
+      "compiledAt": "2026-12-20T20:04:22.514Z"
     }
   },
   "inactives": [
@@ -9648,6 +9648,160 @@
         "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
         "https://www.fftoday.com/nfl/26-inactives-wk15.html",
         "https://thesportswire.net/nfl/inactives/#2026-15-bal-pit"
+      ]
+    },
+    {
+      "gameId": "401873135",
+      "week": 15,
+      "teamSlug": "new-york-jets",
+      "publishedAt": "2026-12-20T19:35:00Z",
+      "checkedAt": "2026-12-20T19:42:43.954Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Jack Heflin",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jaden Keller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tim Patrick",
+          "designation": "inactive"
+        },
+        {
+          "name": "Trevin Wallace",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jelani Woods",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.newyorkjets.com/news/jets-vs-cardinals-nfl-game-inactives-12-20-2026",
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
+        "https://thesportswire.net/nfl/inactives/#2026-15-nyj-ari"
+      ]
+    },
+    {
+      "gameId": "401873135",
+      "week": 15,
+      "teamSlug": "arizona-cardinals",
+      "publishedAt": "2026-12-20T19:35:05.117Z",
+      "checkedAt": "2026-12-20T19:42:43.954Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Josh Johnson",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Joey Aguilar",
+          "designation": "inactive"
+        },
+        {
+          "name": "Wydett Williams Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Teagan Quitoriano",
+          "designation": "inactive"
+        },
+        {
+          "name": "Riley Wilson III",
+          "designation": "inactive"
+        },
+        {
+          "name": "Hayden Conner",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jared Harrison-Hunte",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.azcardinals.com/news/carson-beck-active-for-cardinals-as-backup-qb-against-jets",
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
+        "https://thesportswire.net/nfl/inactives/#2026-15-nyj-ari"
+      ]
+    },
+    {
+      "gameId": "401873137",
+      "week": 15,
+      "teamSlug": "las-vegas-raiders",
+      "publishedAt": "2026-12-20T19:55:11.69Z",
+      "checkedAt": "2026-12-20T19:58:12Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Dont'e Thornton Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jack Bech",
+          "designation": "inactive"
+        },
+        {
+          "name": "Darrell Luter Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Dalton Johnson",
+          "designation": "inactive"
+        },
+        {
+          "name": "Carter Runyon",
+          "designation": "inactive"
+        },
+        {
+          "name": "JJ Pegues",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.raiders.com/news/las-vegas-raiders-week-15-inactives-vs-denver-broncos",
+        "https://thesportswire.net/nfl/inactives/#2026-15-den-lv"
+      ]
+    },
+    {
+      "gameId": "401873137",
+      "week": 15,
+      "teamSlug": "denver-broncos",
+      "publishedAt": "2026-12-20T19:55:01.346Z",
+      "checkedAt": "2026-12-20T20:01:13Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Jonathon Cooper",
+          "designation": "inactive"
+        },
+        {
+          "name": "Sam Ehlinger",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Lil'Jordan Humphrey",
+          "designation": "inactive"
+        },
+        {
+          "name": "Taylor Rapp",
+          "designation": "inactive"
+        },
+        {
+          "name": "Kage Casey",
+          "designation": "inactive"
+        },
+        {
+          "name": "Dallen Bentley",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.denverbroncos.com/news/broncos-announce-inactive-players-for-week-15-game-vs-raiders",
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season"
       ]
     }
   ],
