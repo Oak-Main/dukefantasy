@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-20T20:04:22.514Z",
+  "compiledAt": "2026-12-20T20:14:09.453Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7885,8 +7885,8 @@
   "moduleSources": {
     "schedule": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T20:04:22.514Z",
-      "compiledAt": "2026-12-20T20:04:22.514Z"
+      "fetchedAt": "2026-12-20T20:14:09.453Z",
+      "compiledAt": "2026-12-20T20:14:09.453Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -7910,8 +7910,8 @@
     },
     "inactives": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T20:01:13Z",
-      "compiledAt": "2026-12-20T20:04:22.514Z"
+      "fetchedAt": "2026-12-20T20:10:58Z",
+      "compiledAt": "2026-12-20T20:14:09.453Z"
     }
   },
   "inactives": [
@@ -9802,6 +9802,86 @@
       "sources": [
         "https://www.denverbroncos.com/news/broncos-announce-inactive-players-for-week-15-game-vs-raiders",
         "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season"
+      ]
+    },
+    {
+      "gameId": "401873136",
+      "week": 15,
+      "teamSlug": "dallas-cowboys",
+      "publishedAt": "2026-12-20T20:07:01.965Z",
+      "checkedAt": "2026-12-20T20:10:58Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Alijah Clark",
+          "designation": "inactive"
+        },
+        {
+          "name": "Justin Barron",
+          "designation": "inactive"
+        },
+        {
+          "name": "Elijah Klein",
+          "designation": "inactive"
+        },
+        {
+          "name": "Camden Brown",
+          "designation": "inactive"
+        },
+        {
+          "name": "Anthony Smith",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jake Ferguson",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
+        "https://thesportswire.net/nfl/inactives/#2026-15-dal-lar"
+      ]
+    },
+    {
+      "gameId": "401873136",
+      "week": 15,
+      "teamSlug": "los-angeles-rams",
+      "publishedAt": "2026-12-20T20:07:01.965Z",
+      "checkedAt": "2026-12-20T20:10:58Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Ty Simpson",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Josh Wallace",
+          "designation": "inactive"
+        },
+        {
+          "name": "Maximus Pulley",
+          "designation": "inactive"
+        },
+        {
+          "name": "Omar Speights",
+          "designation": "inactive"
+        },
+        {
+          "name": "Larrell Murchison",
+          "designation": "inactive"
+        },
+        {
+          "name": "Brennan Presley",
+          "designation": "inactive"
+        },
+        {
+          "name": "Desjuan Johnson",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
+        "https://thesportswire.net/nfl/inactives/#2026-15-dal-lar"
       ]
     }
   ],
