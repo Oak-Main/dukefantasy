@@ -732,10 +732,12 @@ test("each game's published inactive list is available on the exact matchup", as
   const section = html.match(/<section[^>]+id="inactives"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
   assert.match(section, /Verified game-day inactives/);
   assert.match(section, /Complete team list/);
-  const decoded = section.replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
-  assert.ok(decoded.includes(report.sources[0]));
-  if (report.players.length) assert.ok(decoded.includes(report.players[0].name));
-  assert.ok(decoded.includes(report.checkedAt));
+  const escapeHtml = value => value.replace(/[&"'<>]/g, char => ({
+    "&": "&amp;", '"': "&quot;", "'": "&#x27;", "<": "&lt;", ">": "&gt;",
+  })[char]);
+  assert.ok(section.includes(escapeHtml(report.sources[0])));
+  if (report.players.length) assert.ok(section.includes(escapeHtml(report.players[0].name)));
+  assert.ok(section.includes(report.checkedAt));
 });
 
 test("Week 8 watch never relabels historical in-game OUT as a current designation", async () => {
