@@ -684,9 +684,9 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
       <Week15Availability gameId={gameId} />
       {gameId === "401873126" && (
         <section className="content-section" aria-labelledby="bills-week15-scenario">
-          <h2 id="bills-week15-scenario">AFC East clinching scenario</h2>
-          <p>Buffalo’s Dec. 18 playoff update says a win or tie against Chicago, or a New England loss or tie at Kansas City, would secure the division title.</p>
-          <a href="https://www.buffalobills.com/news/week-15-afc-playoff-picture-2026-who-bills-fans-should-root-for">Bills’ Friday playoff scenarios</a>
+          <h2 id="bills-week15-scenario">Buffalo clinches the AFC East</h2>
+          <p>Buffalo secured the 2026 AFC East title with its 34–28 victory over Chicago on Saturday, Dec. 19. The Bills confirmed the division title in their postgame announcement.</p>
+          <p><a href="https://www.buffalobills.com/news/buffalo-bills-clinch-2026-afc-east-title">Bills’ official division title announcement</a> · <a href="https://www.nfl.com/games/bears-at-bills-2026-reg-15">NFL Game Center</a> · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/playoff-scenarios/12%2015%2026%20-%20Week%2015%20Playoff%20Scenarios.pdf">NFL Week 15 playoff scenarios</a></p>
         </section>
       )}
       <Week14SundayAvailability gameId={gameId} />

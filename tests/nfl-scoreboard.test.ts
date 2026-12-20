@@ -246,7 +246,10 @@ test("an exact published official final corroborates ESPN while the second feed 
   assert.equal(logged.length, 1);
 });
 
-test("the published Seattle–Philadelphia game carries official final evidence", () => {
-  assert.deepEqual(publishedOfficialFinals(nfl.schedule).find(game => game.id === "401873125"),
-    { id: "401873125", awayScore: 25, homeScore: 17 });
+test("the published Saturday NFL games carry official final evidence", () => {
+  const saturday = publishedOfficialFinals(nfl.schedule).filter(game => ["401873125", "401873126"].includes(game.id));
+  assert.deepEqual(saturday, [
+    { id: "401873125", awayScore: 25, homeScore: 17 },
+    { id: "401873126", awayScore: 28, homeScore: 34 },
+  ]);
 });
