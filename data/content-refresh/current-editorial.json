@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-20",
   "fetchedAt": null,
   "week": 15,
   "byes": [],
@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-20T04:40:54.090Z",
+  "compiledAt": "2026-12-20T16:50:12.138Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7884,9 +7884,9 @@
   ],
   "moduleSources": {
     "schedule": {
-      "sourceAsOf": "2026-12-19",
-      "fetchedAt": "2026-12-20T04:40:54.090Z",
-      "compiledAt": "2026-12-20T04:40:54.090Z"
+      "sourceAsOf": "2026-12-20",
+      "fetchedAt": "2026-12-20T16:50:12.138Z",
+      "compiledAt": "2026-12-20T16:50:12.138Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -7909,9 +7909,9 @@
       "compiledAt": "2026-10-20T19:20:03.528Z"
     },
     "inactives": {
-      "sourceAsOf": "2026-10-25",
-      "fetchedAt": "2026-10-25T12:33:16.120Z",
-      "compiledAt": "2026-10-25T12:38:43.316Z"
+      "sourceAsOf": "2026-12-20",
+      "fetchedAt": "2026-12-20T16:49:41.605Z",
+      "compiledAt": "2026-12-20T16:50:12.138Z"
     }
   },
   "inactives": [
@@ -9028,6 +9028,626 @@
         "https://www.dallascowboys.com/news/updates-october-2026",
         "https://www.bleedinggreennation.com/news/188220/eagles-cowboys-inactives-saquon-barkley-will-play",
         "https://www.fftoday.com/nfl/26-inactives-wk7.html"
+      ]
+    },
+    {
+      "gameId": "401873127",
+      "week": 15,
+      "teamSlug": "atlanta-falcons",
+      "publishedAt": "2026-12-20T16:29:51.127Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Jack Strand",
+          "designation": "inactive"
+        },
+        {
+          "name": "Olamide Zaccheaus",
+          "designation": "inactive"
+        },
+        {
+          "name": "Billy Bowman Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Robert Longerbeam",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jam Miller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Cameron Williams",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.atlantafalcons.com/news/atlanta-falcons-week-15-inactives-vs-washington-commanders",
+        "https://thesportswire.net/nfl/inactives/#2026-15-atl-was"
+      ]
+    },
+    {
+      "gameId": "401873127",
+      "week": 15,
+      "teamSlug": "washington-commanders",
+      "publishedAt": "2026-12-20T16:31:23.288Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Athan Kaliakmanis",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Fabian Moreau",
+          "designation": "inactive"
+        },
+        {
+          "name": "Robert Henry Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tanoa Togiai",
+          "designation": "inactive"
+        },
+        {
+          "name": "Esa Pole",
+          "designation": "inactive"
+        },
+        {
+          "name": "Charles Omenihu",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.commanders.com/news/inactives-commanders-vs-falcons-week-15",
+        "https://thesportswire.net/nfl/inactives/#2026-15-atl-was"
+      ]
+    },
+    {
+      "gameId": "401873129",
+      "week": 15,
+      "teamSlug": "cincinnati-bengals",
+      "publishedAt": "2026-12-20T16:32:40.61Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Jalen Davis",
+          "designation": "inactive"
+        },
+        {
+          "name": "Brian Parker II",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jacob Bayer",
+          "designation": "inactive"
+        },
+        {
+          "name": "Mitch Tinsley",
+          "designation": "inactive"
+        },
+        {
+          "name": "Landon Robinson",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.bengals.com/news/bengals-panthers-inactives-week-15-2026",
+        "https://thesportswire.net/nfl/inactives/#2026-15-cin-car"
+      ]
+    },
+    {
+      "gameId": "401873129",
+      "week": 15,
+      "teamSlug": "carolina-panthers",
+      "publishedAt": "2026-12-20T16:33:03.016Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Haynes King",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Devin Lloyd",
+          "designation": "inactive"
+        },
+        {
+          "name": "Sam Hecht",
+          "designation": "inactive"
+        },
+        {
+          "name": "Darren Waller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Patrick Jones II",
+          "designation": "inactive"
+        },
+        {
+          "name": "TeRah Edwards",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.panthers.com/news/week-15-inactives-vs-cincinnati-darren-waller-out-again-this-week",
+        "https://www.bengals.com/news/bengals-panthers-inactives-week-15-2026"
+      ]
+    },
+    {
+      "gameId": "401873130",
+      "week": 15,
+      "teamSlug": "cleveland-browns",
+      "publishedAt": "2026-12-20T16:30:10.188Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Isaiah Bond",
+          "designation": "inactive"
+        },
+        {
+          "name": "Quinshon Judkins",
+          "designation": "inactive"
+        },
+        {
+          "name": "Taylen Green",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Justin Jefferson",
+          "designation": "inactive"
+        },
+        {
+          "name": "Toriano Pride Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Mike Hall Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Parker Brailsford",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.clevelandbrowns.com/news/browns-announce-inactives-for-week-15-vs-the-giants",
+        "https://thesportswire.net/nfl/inactives/#2026-15-cle-nyg",
+        "https://www.giants.com/news/inactives-who-s-in-who-s-out-for-giants-vs-browns"
+      ]
+    },
+    {
+      "gameId": "401873131",
+      "week": 15,
+      "teamSlug": "indianapolis-colts",
+      "publishedAt": "2026-12-20T16:32:30.951Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Arden Key",
+          "designation": "inactive"
+        },
+        {
+          "name": "Drew Ogletree",
+          "designation": "inactive"
+        },
+        {
+          "name": "Shane Buechele",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Kenneth Harris",
+          "designation": "inactive"
+        },
+        {
+          "name": "Easton Kilty",
+          "designation": "inactive"
+        },
+        {
+          "name": "Wanya Morris",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tim Smith",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.colts.com/news/colts-announce-7-inactive-players-for-week-15-game-vs-tennessee-titans",
+        "https://thesportswire.net/nfl/inactives/#2026-15-ind-ten",
+        "https://www.tennesseetitans.com/news/game-inactives-week-15-titans-vs-colts"
+      ]
+    },
+    {
+      "gameId": "401873131",
+      "week": 15,
+      "teamSlug": "tennessee-titans",
+      "publishedAt": "2026-12-20T16:30:07.271Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Corey Thornton",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tatum Bethune",
+          "designation": "inactive"
+        },
+        {
+          "name": "Truman Jones",
+          "designation": "inactive"
+        },
+        {
+          "name": "Chandler Zavala",
+          "designation": "inactive"
+        },
+        {
+          "name": "DeMonte Capehart",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.tennesseetitans.com/news/game-inactives-week-15-titans-vs-colts",
+        "https://thesportswire.net/nfl/inactives/#2026-15-ind-ten"
+      ]
+    },
+    {
+      "gameId": "401873132",
+      "week": 15,
+      "teamSlug": "jacksonville-jaguars",
+      "publishedAt": "2026-12-20T16:30:22.945Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Trevor Lawrence",
+          "designation": "inactive"
+        },
+        {
+          "name": "CJ Williams",
+          "designation": "inactive"
+        },
+        {
+          "name": "Albert Regis",
+          "designation": "inactive"
+        },
+        {
+          "name": "Bryan Thomas Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jalen McLeod",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jalen Huskey",
+          "designation": "inactive"
+        },
+        {
+          "name": "Kaevon Merriweather",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.jaguars.com/news/in-and-out-2026-week-15-lawrence-out",
+        "https://thesportswire.net/nfl/inactives/#2026-15-jax-hou"
+      ]
+    },
+    {
+      "gameId": "401873132",
+      "week": 15,
+      "teamSlug": "houston-texans",
+      "publishedAt": "2026-12-20T16:30:09.129Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Kayshon Boutte",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jake Hansen",
+          "designation": "inactive"
+        },
+        {
+          "name": "Ed Ingram",
+          "designation": "inactive"
+        },
+        {
+          "name": "Wyatt Teller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Marlin Klein",
+          "designation": "inactive"
+        },
+        {
+          "name": "Logan Hall",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.houstontexans.com/news/inactives-week-15-vs-jacksonville-jaguars",
+        "https://thesportswire.net/nfl/inactives/#2026-15-jax-hou"
+      ]
+    },
+    {
+      "gameId": "401873133",
+      "week": 15,
+      "teamSlug": "miami-dolphins",
+      "publishedAt": "2026-12-20T16:33:54.514Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Ollie Gordon II",
+          "designation": "inactive"
+        },
+        {
+          "name": "Dante Trader Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Brady Cook",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Marcellas Dial Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Christian Haynes",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.packers.com/news/packers-dolphins-week-15-inactives-dec-20-2026",
+        "https://thesportswire.net/nfl/inactives/#2026-15-mia-gb"
+      ]
+    },
+    {
+      "gameId": "401873133",
+      "week": 15,
+      "teamSlug": "green-bay-packers",
+      "publishedAt": "2026-12-20T16:30:00Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Brandon Cisse",
+          "designation": "inactive"
+        },
+        {
+          "name": "MarShawn Lloyd",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jager Burton",
+          "designation": "inactive"
+        },
+        {
+          "name": "Aaron Banks",
+          "designation": "inactive"
+        },
+        {
+          "name": "Donovan Jennings",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tanner Arkin",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.packers.com/news/packers-dolphins-week-15-inactives-dec-20-2026",
+        "https://thesportswire.net/nfl/inactives/#2026-15-mia-gb"
+      ]
+    },
+    {
+      "gameId": "401873134",
+      "week": 15,
+      "teamSlug": "new-orleans-saints",
+      "publishedAt": "2026-12-20T16:30:11.854Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Tyler Shough",
+          "designation": "inactive"
+        },
+        {
+          "name": "Bryce Lance",
+          "designation": "inactive"
+        },
+        {
+          "name": "Barion Brown",
+          "designation": "inactive"
+        },
+        {
+          "name": "Pete Werner",
+          "designation": "inactive"
+        },
+        {
+          "name": "Martin Emerson Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Asim Richards",
+          "designation": "inactive"
+        },
+        {
+          "name": "Nathan Shepherd",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.neworleanssaints.com/news/new-orleans-saints-inactives-tampa-bay-buccaneers-2026-nfl-week-15",
+        "https://www.buccaneers.com/news/saints-bucs-inactives-alex-anzalone-cleared-to-play"
+      ]
+    },
+    {
+      "gameId": "401873134",
+      "week": 15,
+      "teamSlug": "tampa-bay-buccaneers",
+      "publishedAt": "2026-12-20T16:31:11.419Z",
+      "checkedAt": "2026-12-20T16:40:49.300Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Bucky Irving",
+          "designation": "inactive"
+        },
+        {
+          "name": "Elijah Roberts",
+          "designation": "inactive"
+        },
+        {
+          "name": "Justin Skule",
+          "designation": "inactive"
+        },
+        {
+          "name": "Easton Stick",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Antoine Winfield Jr.",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.buccaneers.com/news/saints-bucs-inactives-alex-anzalone-cleared-to-play",
+        "https://thesportswire.net/nfl/inactives/#2026-15-no-tb",
+        "https://www.neworleanssaints.com/news/new-orleans-saints-inactives-tampa-bay-buccaneers-2026-nfl-week-15"
+      ]
+    },
+    {
+      "gameId": "401873128",
+      "week": 15,
+      "teamSlug": "pittsburgh-steelers",
+      "publishedAt": "2026-12-20T16:30:00Z",
+      "checkedAt": "2026-12-20T16:44:53.262Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Chris Boswell",
+          "designation": "inactive"
+        },
+        {
+          "name": "Kaden Wetjen",
+          "designation": "inactive"
+        },
+        {
+          "name": "Drew Allar",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Sean Murphy-Bunting",
+          "designation": "inactive"
+        },
+        {
+          "name": "Eli Heidenreich",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jack Sawyer",
+          "designation": "inactive"
+        },
+        {
+          "name": "Esezi Otomewo",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.steelers.com/news/steelers-inactives-for-week-15-vs-baltimore",
+        "https://thesportswire.net/nfl/inactives/#2026-15-bal-pit"
+      ]
+    },
+    {
+      "gameId": "401873130",
+      "week": 15,
+      "teamSlug": "new-york-giants",
+      "publishedAt": "2026-12-20T16:30:00Z",
+      "checkedAt": "2026-12-20T16:44:53.262Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "J.C. Davis",
+          "designation": "inactive"
+        },
+        {
+          "name": "Francis Mauigoa",
+          "designation": "inactive"
+        },
+        {
+          "name": "Von Miller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Darnell Mooney",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tavierre Thomas",
+          "designation": "inactive"
+        },
+        {
+          "name": "Dominic Zvada",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.giants.com/news/inactives-who-s-in-who-s-out-for-giants-vs-browns",
+        "https://www.fftoday.com/nfl/26-inactives-wk15.html"
+      ]
+    },
+    {
+      "gameId": "401873128",
+      "week": 15,
+      "teamSlug": "baltimore-ravens",
+      "publishedAt": "2026-12-20T16:40:00.495Z",
+      "checkedAt": "2026-12-20T16:49:41.605Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Nate Wiggins",
+          "designation": "inactive"
+        },
+        {
+          "name": "Adam Randall",
+          "designation": "inactive"
+        },
+        {
+          "name": "Rayshawn Jenkins",
+          "designation": "inactive"
+        },
+        {
+          "name": "Keyon Martin",
+          "designation": "inactive"
+        },
+        {
+          "name": "Emery Jones Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Aeneas Peebles",
+          "designation": "inactive"
+        },
+        {
+          "name": "John Jenkins",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
+        "https://www.fftoday.com/nfl/26-inactives-wk15.html",
+        "https://thesportswire.net/nfl/inactives/#2026-15-bal-pit"
       ]
     }
   ],

@@ -59,12 +59,13 @@ test("reserve eligibility statuses remain separate from the injury ledger and ca
 });
 
 test("inactives retain week/game identity and at least two publishers", () => {
+  assert.ok(inactiveReports.some(report => report.week === 7), "historical Week 7 lists remain available");
   for (const report of inactiveReports) {
-    const game=games.find(game => game.id===report.gameId);
-    assert.equal(report.week,7);
-    assert.equal(game?.week,7);
-    assert.ok(game && [game.homeTeamId,game.awayTeamId].includes(report.teamSlug));
-    assert.ok(new Set(report.sources.map(url => new URL(url).hostname)).size>=2);
+    const game = games.find(game => game.id === report.gameId);
+    assert.ok(Number.isInteger(report.week) && report.week >= 1 && report.week <= refreshWeek);
+    assert.equal(game?.week, report.week);
+    assert.ok(game && [game.homeTeamId, game.awayTeamId].includes(report.teamSlug));
+    assert.ok(new Set(report.sources.map(url => new URL(url).hostname)).size >= 2);
   }
 });
 
