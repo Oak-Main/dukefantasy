@@ -25,7 +25,7 @@ export function Week15Availability({ gameId, teamFilter = "" }: { gameId?: strin
               <li>Trevor Lawrence · <strong>Out</strong> (concussion).</li>
               <li>Quinn Ewers · <strong>Confirmed starter</strong> at quarterback.</li>
             </ul>
-            <p>Sunday, Dec. 20 at 1 p.m. ET / 10 a.m. PT on CBS. Game-day inactives will be published separately.</p>
+            <p>Sunday, Dec. 20 at 1 p.m. ET / 10 a.m. PT on CBS. Official game-day inactive lists appear separately on the matchup and injury pages.</p>
             <p><a href={jaxSource}>Jaguars’ Friday quarterback announcement</a> · <a href="https://www.nfl.com/schedules/2026/by-week/week-15">NFL schedule</a></p>
           </article>
         )}

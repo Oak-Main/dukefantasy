@@ -15,6 +15,8 @@
  *   node scripts/refresh-weekly-edition.mjs --week=10 [--date=YYYY-MM-DD]
  *   node scripts/refresh-weekly-edition.mjs --week=10 --dry-run
  *   node scripts/refresh-weekly-edition.mjs --week=10 --revise-current
+ *   node scripts/refresh-weekly-edition.mjs --week=10 --game-day-review [--inactives-file=reviewed.json]
+ * A current game-day review may retain active fixtures without baked live scores.
  *
  * The script writes data/content-refresh/<date>/ and repoints the manifest.
  * It never merges, never deploys and never touches editorial prose: dated desk notes are selected separately from the schedule.
@@ -26,6 +28,7 @@ import { fileURLToPath } from "node:url";
 import { fetchNflGame, fetchNflWeek } from "./nfl-week-source.mjs";
 import { publicationWindow, resolveBroadcast, retimeUnpublished, selectSlate } from "./weekly-slate.mjs";
 import { materializeVerifiedSnapshot } from "./verified-snapshot.mjs";
+import { isEvidenceTimestamp } from "./week7-publication-dates.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file) => JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -55,6 +58,15 @@ const arg = (name, fallback = null) => {
 };
 const dryRun = argv.includes("--dry-run");
 const reviseCurrent = argv.includes("--revise-current");
+const gameDayReview = argv.includes("--game-day-review");
+const inactivesFile = arg("inactives-file");
+if (inactivesFile && (!gameDayReview || dryRun)) {
+  throw new Error("--inactives-file requires a publishing game-day review");
+}
+const incomingInactives = inactivesFile ? JSON.parse(readFileSync(inactivesFile, "utf8")) : [];
+if (!Array.isArray(incomingInactives) || (inactivesFile && !incomingInactives.length)) {
+  throw new Error("A game-day inactive input must contain reviewed team lists");
+}
 
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 const STANDINGS_URL = "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&level=3";
@@ -193,6 +205,9 @@ if (requestedWeek != null && (!/^\d+$/.test(requestedWeekArg) || requestedWeek <
   throw new Error(`--week must be an official week between 1 and ${totalWeeks}`);
 }
 if (releaseDate < manifest.sourceAsOf) throw new Error("Cannot replace a newer edition");
+if (gameDayReview && releaseDate !== publicationWindow(null).day) {
+  throw new Error("A game-day review must use the current Pacific date");
+}
 const existingEdition = existsSync(join(root, "data/content-refresh", releaseDate));
 const sameEdition = releaseDate === manifest.sourceAsOf && manifest.snapshot === releaseDate + "/snapshot.json" &&
   (requestedWeek == null || requestedWeek === editorial.week);
@@ -396,7 +411,13 @@ for (const game of espnGames) {
   const sources = [nfl.weekUrl, espnUrl];
   const verifiedFields = ["opponents", "date", "kickoff"];
   if (tv.broadcast) verifiedFields.push("primary_network");
-  if (nfl.status === "in_progress" || game.status === "in_progress") {
+  const eitherActive = nfl.status === "in_progress" || game.status === "in_progress";
+  const eitherFinal = game.status === "final" || nfl.status === "final" || Boolean(nfl.finalScoreLink);
+  // An explicit game-day review can retain a currently underway, nonfinal fixture
+  // with only its verified kickoff fields. The live overlay supplies its scores.
+  const retainActive = gameDayReview && game.week === dataWeek && !eitherFinal &&
+    Date.parse(game.kickoffUtc) <= Date.now();
+  if (eitherActive && !retainActive) {
     problems.push(`${game.id}: an active game must finish before a static edition can publish`);
   } else if (game.status !== "final" && (nfl.status === "final" || nfl.finalScoreLink)) {
     problems.push(`${game.id}: final status disagrees`);
@@ -553,6 +574,7 @@ const review = {
   retrievedAt,
   sourceAsOf: releaseDate,
   completedWeek,
+  ...(gameDayReview ? { gameDayReview: true } : {}),
   baseline: sameDayReview?.baseline ?? {
     snapshot: manifest.snapshot,
     week: editorial.week,
@@ -601,8 +623,36 @@ const espnVerification = {
   ],
 };
 
+// Retain previously verified team lists and replace only the exact fixture/team
+// entry with a more recently checked list. The staged materializer checks
+// completeness, publisher families and report times against the exact matchup.
+const inactiveKey = report => JSON.stringify([report.gameId, report.teamSlug]);
+const reviewedInactives = new Map((editorial.inactives ?? []).map(report => [inactiveKey(report), report]));
+const incomingKeys = new Set();
+for (const report of incomingInactives) {
+  const game = schedule.find(row => row.id === report?.gameId);
+  if (!game || game.week !== report.week || ![dataWeek, editionWeek].includes(report.week) ||
+      ![game.awaySlug, game.homeSlug].includes(report.teamSlug) || !isEvidenceTimestamp(report.checkedAt)) {
+    throw new Error("Inactive input must identify an exact current-slate team and retrieval timestamp");
+  }
+  const key = inactiveKey(report);
+  if (incomingKeys.has(key)) throw new Error("Duplicate game-day inactive input");
+  incomingKeys.add(key);
+  const previous = reviewedInactives.get(key);
+  if (previous && (Date.parse(report.checkedAt) < Date.parse(previous.checkedAt) ||
+      (report.checkedAt === previous.checkedAt && JSON.stringify(previous) !== JSON.stringify(report)))) {
+    throw new Error("Inactive input cannot replace a more recently checked or conflicting list");
+  }
+  reviewedInactives.set(key, report);
+}
+const inactiveRows = [...reviewedInactives.values()];
+const latestInactive = incomingInactives.length
+  ? inactiveRows.reduce((newest, report) => Date.parse(report.checkedAt) > Date.parse(newest.checkedAt) ? report : newest)
+  : null;
+
 const nextEditorial = {
   ...editorial,
+  ...(latestInactive ? { inactives: inactiveRows } : {}),
   week: editionWeek,
   asOf: releaseDate,
   compiledAt: retrievedAt,
@@ -610,6 +660,11 @@ const nextEditorial = {
   moduleSources: {
     ...editorial.moduleSources,
     schedule: { sourceAsOf: releaseDate, fetchedAt: retrievedAt, compiledAt: retrievedAt },
+    ...(latestInactive ? { inactives: {
+      sourceAsOf: new Intl.DateTimeFormat("en-CA", { timeZone: PT_ZONE }).format(new Date(latestInactive.checkedAt)),
+      fetchedAt: latestInactive.checkedAt,
+      compiledAt: retrievedAt,
+    } } : {}),
   },
 };
 
@@ -633,7 +688,7 @@ const nextManifest = {
 const facts = rows => rows.map(g => [g.id, g.week, g.kickoffUtc, g.timeTbd, g.awaySlug, g.homeSlug,
   g.status, g.statusDetail, g.awayScore, g.homeScore, g.broadcast, g.venue, g.neutral_site, g.city, g.country,
   g.indoor_provider_value, g.networks, g.verified_fields, g.source_conflicts, g.sources]);
-if (!dryRun && editorial.week === editionWeek && previousSnapshot.season.currentWeek === dataWeek &&
+if (!dryRun && !gameDayReview && editorial.week === editionWeek && previousSnapshot.season.currentWeek === dataWeek &&
     JSON.stringify(facts(previousSnapshot.schedule)) === JSON.stringify(facts(schedule))) {
   console.log("Schedule, scores and coverage are unchanged; nothing to propose.");
   process.exit(0);

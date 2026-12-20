@@ -8,12 +8,18 @@ globalThis.Date = class extends RealDate {
   static now() { return now; }
 };
 const teams = new Map(baseline.teams.map(team => [team.slug, team]));
-const games = baseline.schedule.map(game => game.week === 9 &&
-  (process.env.FIXTURE_PARTIAL_FINALS !== "true" || game.id === "401873037") ?
-  { ...game, status: "final", awayScore: 17, homeScore: 13 } : game);
+const games = baseline.schedule.map(game => {
+  if (process.env.FIXTURE_GAME_DAY_LIVE === "true" && game.id === "401873051") {
+    return { ...game, status: "in_progress", awayScore: null, homeScore: null };
+  }
+  if (game.week === 9 && (process.env.FIXTURE_PARTIAL_FINALS !== "true" || game.id === "401873037")) {
+    return { ...game, status: "final", awayScore: 17, homeScore: 13 };
+  }
+  return game;
+});
 const event = game => ({
   id: game.id, week: { number: game.week }, date: game.kickoffUtc,
-  status: { type: { state: game.status === "final" ? "post" : "pre", completed: game.status === "final", detail: game.status === "final" ? "Final" : game.statusDetail } },
+  status: { type: { state: game.status === "final" ? "post" : game.status === "in_progress" ? "in" : "pre", completed: game.status === "final", detail: game.status === "final" ? "Final" : game.statusDetail } },
   competitions: [{
     timeValid: !game.timeTbd, neutralSite: game.neutral_site,
     broadcasts: [{ names: game.id === "401873042" ? ["FOX"] : game.networks ?? (game.broadcast ? [game.broadcast] : []) }],
@@ -27,7 +33,7 @@ const event = game => ({
 function leagueGame(game) {
   return {
     id: game.id, week: game.week, date: game.kickoffUtc,
-    status: ((process.env.FIXTURE_PHASE === "true" && game.week === 9) || (process.env.FIXTURE_LIVE_NONFINAL === "true" && game.week === 10)) ? "IN_PROGRESS" : "SCHEDULED",
+    status: (game.status === "in_progress" || (process.env.FIXTURE_PHASE === "true" && game.week === 9) || (process.env.FIXTURE_LIVE_NONFINAL === "true" && game.week === 10)) ? "IN_PROGRESS" : "SCHEDULED",
     awayTeam: { fullName: teams.get(game.awaySlug).name }, homeTeam: { fullName: teams.get(game.homeSlug).name },
     broadcastInfo: { homeNetworkChannels: game.broadcast ? [game.broadcast] : [] },
     externalIds: [{ source: "slug", id: game.id }],

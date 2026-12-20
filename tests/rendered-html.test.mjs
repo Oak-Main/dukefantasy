@@ -725,6 +725,21 @@ test("an official in-game status replaces a likelihood badge instead of inventin
   assert.doesNotMatch(text, /remainder of this game/);
 });
 
+test("each game's published inactive list is available on the exact matchup", async () => {
+  const editorial = JSON.parse(readFileSync(new URL("../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
+  const report = editorial.inactives.at(-1);
+  const html = (await (await fetchRoute(`/games/${report.gameId}`)).text()).replaceAll("<!-- -->", "");
+  const section = html.match(/<section[^>]+id="inactives"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(section, /Verified game-day inactives/);
+  assert.match(section, /Complete team list/);
+  const escapeHtml = value => value.replace(/[&"'<>]/g, char => ({
+    "&": "&amp;", '"': "&quot;", "'": "&#x27;", "<": "&lt;", ">": "&gt;",
+  })[char]);
+  assert.ok(section.includes(escapeHtml(report.sources[0])));
+  if (report.players.length) assert.ok(section.includes(escapeHtml(report.players[0].name)));
+  assert.ok(section.includes(report.checkedAt));
+});
+
 test("Week 8 watch never relabels historical in-game OUT as a current designation", async () => {
   const response = await fetchRoute("/injuries");
   const html = await response.text();

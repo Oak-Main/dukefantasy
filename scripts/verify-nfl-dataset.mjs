@@ -86,7 +86,11 @@ for (const game of snapshot.schedule) {
     flexed += 1;
     fail(`${game.id}: kickoff changed from ${game.kickoffUtc} to ${ev.date}; refresh before release`);
   }
-  if (ev && ev.status?.type?.state === "post" && ev.status?.type?.completed !== false) {
+  const freshFinal = ev?.status?.type?.state === "post" && ev.status.type.completed !== false;
+  if (game.status === "final" && ev && !freshFinal) {
+    fail(`${game.id}: a baked final is no longer final in the fresh ESPN response`);
+  }
+  if (freshFinal) {
     // A game the snapshot still holds as unplayed went final after compile: that is the
     // snapshot being behind (counted below, exit 2), not a score disagreement.
     if (game.status !== "final") continue;

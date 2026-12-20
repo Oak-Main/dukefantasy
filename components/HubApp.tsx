@@ -57,6 +57,8 @@ import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import { Week15Availability } from "./week15-availability";
+import { GameDayInactiveLists } from "./game-day-inactive-lists";
+import { ConfirmedPlayoffClinches } from "./confirmed-playoff-clinches";
 import { FantasyDeskPage } from "./fantasy-desk-page";
 import { XAndYsPage } from "./x-and-ys";
 import { TeamHub } from "./team-hub/team-hub";
@@ -682,6 +684,8 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </section>
       )}
       <Week15Availability gameId={gameId} />
+      <GameDayInactiveLists gameId={gameId} />
+      <ConfirmedPlayoffClinches gameId={gameId} />
       {gameId === "401873126" && (
         <section className="content-section" aria-labelledby="bills-week15-scenario">
           <h2 id="bills-week15-scenario">Buffalo clinches the AFC East</h2>
@@ -1262,7 +1266,7 @@ function CommercialPage({ kind }: { kind: "advertise" | "partnerships" | "media-
 }
 
 function CFPBracketPage() {
-  return <><PageHeading eyebrow="NFL POSTSEASON" title="NFL playoff bracket" description="The NFL postseason has seven teams per conference. A verified seeding board with division and wild-card tiebreakers is not published yet." /><section className="content-section"><a href="/conferences">View current AFC and NFC division standings →</a></section></>;
+  return <><PageHeading eyebrow="NFL POSTSEASON" title="NFL playoff bracket" description="The NFL postseason has seven teams per conference. A verified seeding board with division and wild-card tiebreakers is not published yet." /><ConfirmedPlayoffClinches /><section className="content-section"><a href="/conferences">View current AFC and NFC division standings →</a></section></>;
 }
 
 function ConferenceHubPage({ slug }: { slug: string }) {
