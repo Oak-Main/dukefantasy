@@ -891,7 +891,7 @@ test("corroborated matchup facts and discovery render before hydration", async (
   assert.match((await (await fetchRoute("/sitemap.xml", { headers: productionHost })).text()), /https:\/\/dukefantasy.com\/games\/401873122/);
 });
 
-test("the Dec. 14 Jacksonville final stays visible in the matchup, ticker and Week 14 archive", async () => {
+test("the Dec. 14 Jacksonville final remains in its matchup and archive as the ticker rolls forward", async () => {
   const response = await fetchRoute("/games/401873123", { headers: productionHost });
   assert.equal(response.status, 200);
   const html = (await response.text()).replaceAll("<!-- -->", "");
@@ -902,11 +902,19 @@ test("the Dec. 14 Jacksonville final stays visible in the matchup, ticker and We
   const facts = html.match(/<section[^>]+aria-label="Verified matchup facts"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(facts?.includes(`${date}: ${score}`));
   assert.match(facts, /https:\/\/www\.nfl\.com\/games\/steelers-at-jaguars-2026-reg-14/);
-  const archive = await (await fetchRoute("/scores?week=14", { headers: productionHost })).text();
-  assert.match(archive, /href="\/games\/401873123" aria-label="Pittsburgh at Jacksonville, final, 9 to 27"/);
+  const archive = (await (await fetchRoute("/scores?week=14", { headers: productionHost })).text()).replaceAll("<!-- -->", "");
+  const recentFinals = currentSnapshot().schedule
+    .filter(game => game.status === "final")
+    .sort((a, b) => b.date.localeCompare(a.date) ||
+      (b.kickoffUtc ?? "").localeCompare(a.kickoffUtc ?? ""))
+    .slice(0, 4);
+  const isRecent = recentFinals.some(game => game.id === "401873123");
+  assert.equal(/href="\/games\/401873123" aria-label="Pittsburgh at Jacksonville, final, 9 to 27"/.test(archive), isRecent);
   const archived = [...archive.matchAll(/<article class="game-card">([\s\S]*?)<\/article>/g)]
     .find(([, row]) => row.includes('href="/games/401873123"'));
-  assert.match(archived?.[1], /class="status status--final">Final/);
+  assert.ok(archived, "the historical game remains in the Week 14 archive");
+  assert.match(archived[1], /class="status status--final">Final/);
+  assert.match(archived[1], /<strong>Pittsburgh<\/strong>[\s\S]*?<b>9<\/b>[\s\S]*?<strong>Jacksonville<\/strong>[\s\S]*?<b>27<\/b>/);
 });
 
 test("Jacksonville's dated game-day list and earlier injury report server-render on both surfaces", async () => {
