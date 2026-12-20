@@ -277,3 +277,5 @@ The edition was rebuilt rather than patched. The first 2026-12-07 edition had be
 - 2026-12-13. Dec. 11 Week 14 designations represent the published pregame reports. The Sunday inactive lists and confirmed active reports are independent game-day evidence.
 
 - 2026-12-19. An owner-authorized same-date score revision keeps the existing edition date and week. It recomputes the reviewed schedule and standings, compares every prior final with the new snapshot and retains the preceding dated baseline. The official game-center final recorded in the current two-publisher dataset may corroborate the exact matching ESPN final in the scoreboard.
+
+- December 19 Pacific, Week 15 game windows: official inactive publication is matchup-specific, generally 90 minutes before kickoff. A Friday designation or absence from an inactive list is insufficient to assert availability. The current Pacific-date game-day review may compile confirmed finals while verified nonfinal games retain only kickoff fields; release the latest inactives and clinches only when matching official evidence exists.

@@ -59,7 +59,11 @@ export function materializeVerifiedSnapshot(root) {
       throw new Error("Official injury designations require a valid status, matching report week and dated source");
     }
   }
+  const inactiveReportKeys = new Set();
   for (const report of editorial.inactives ?? []) {
+    const reportKey = JSON.stringify([report.gameId, report.teamSlug]);
+    if (inactiveReportKeys.has(reportKey)) throw new Error("Duplicate team inactive report for a fixture");
+    inactiveReportKeys.add(reportKey);
     const game = snapshot.schedule.find(game => String(game.id) === report.gameId);
     if (!game || game.week !== report.week || ![game.awaySlug, game.homeSlug].includes(report.teamSlug)) throw new Error("Inactive report references the wrong game, team or official week");
     if (!report.complete || !Array.isArray(report.players) || new Set(report.players.map(player => player.name)).size !== report.players.length || report.players.some(player => !player.name || !["inactive", "emergency_qb"].includes(player.designation))) throw new Error("Inactive lists must be complete, unique and distinguish emergency quarterbacks");
@@ -67,6 +71,33 @@ export function materializeVerifiedSnapshot(root) {
     checkedTimestamp(report.publishedAt); checkedTimestamp(report.checkedAt);
     const published = Date.parse(report.publishedAt), checked = Date.parse(report.checkedAt);
     if (!Number.isFinite(published) || !Number.isFinite(checked) || published > checked || checked > Date.now() || published > Date.parse(game.kickoffUtc) || published < Date.parse(game.kickoffUtc) - 2 * 3_600_000) throw new Error("Inactive lists require actual pre-kickoff publication and retrieval times");
+  }
+  const clinchKeys = new Set();
+  for (const claim of editorial.confirmedPlayoffClinches ?? []) {
+    const key = JSON.stringify([claim.teamSlug, claim.kind]);
+    const team = snapshot.teams.find(row => row.slug === claim.teamSlug);
+    if (clinchKeys.has(key) || !team || !Number.isInteger(claim.week) ||
+        !["division_title", "playoff_berth"].includes(claim.kind) ||
+        typeof claim.heading !== "string" || !claim.heading.trim() ||
+        typeof claim.detail !== "string" || !claim.detail.trim()) {
+      throw new Error("Playoff clinches require a unique team, official week, kind and confirmation");
+    }
+    clinchKeys.add(key);
+    if (!Array.isArray(claim.sources) || new Set(claim.sources.map(publisher)).size < 2 ||
+        !claim.sources.some(url => /^https:\/\/(www\.|media\.)?nfl\.com\//.test(url)) ||
+        !claim.sources.includes(claim.officialSource)) {
+      throw new Error("Confirmed playoff clinches require an official source, league evidence and two publisher families");
+    }
+    checkedTimestamp(claim.confirmedAt);
+    if (!Array.isArray(claim.triggerGameIds) || !claim.triggerGameIds.length ||
+        new Set(claim.triggerGameIds).size !== claim.triggerGameIds.length ||
+        claim.triggerGameIds.some(id => {
+          const game = snapshot.schedule.find(row => row.id === id);
+          return !game || game.week !== claim.week || game.status !== "final" ||
+            Date.parse(game.kickoffUtc) > Date.parse(claim.confirmedAt);
+        })) {
+      throw new Error("A confirmed playoff clinch requires its actual completed triggering fixture or fixtures");
+    }
   }
   if (snapshot.teams.length !== 32 || snapshot.schedule.length !== 272 || new Set(snapshot.schedule.map(g => g.id)).size !== 272) {
     throw new Error("Incomplete verified NFL snapshot; keeping the previous generated file");

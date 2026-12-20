@@ -6,6 +6,11 @@ on:
         description: "Full, reviewed commit SHA currently on main"
         required: true
         type: string
+      game_day_review:
+        description: "Allow nonfinal active fixtures only in an explicitly reviewed current game-day edition"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -35,7 +40,21 @@ jobs:
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
       - name: Check current NFL and ESPN source agreement
-        run: node scripts/refresh-weekly-edition.mjs --week= --dry-run
+        env:
+          GAME_DAY_REVIEW: ${{ inputs.game_day_review }}
+        run: |
+          args=(--week= --dry-run)
+          if [[ "$GAME_DAY_REVIEW" == "true" ]]; then
+            node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const manifest = JSON.parse(readFileSync("data/content-refresh/current.json", "utf8"));
+              const reviewPath = "data/content-refresh/" + manifest.snapshot.replace("snapshot.json", "review.json");
+              const review = JSON.parse(readFileSync(reviewPath, "utf8"));
+              if (review.gameDayReview !== true) throw new Error("Explicit game-day edition review required");
+            '
+            args+=(--game-day-review)
+          fi
+          node scripts/refresh-weekly-edition.mjs "${args[@]}"
       - run: npm run cf:types && npm run dataset:verify:pinned && npm run release:preflight
       - name: Confirm main still points to the reviewed revision
         env:

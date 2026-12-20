@@ -277,7 +277,8 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(text).toMatch(/2026-10-20/);
     expect(text).not.toMatch(/Verified weekly/i);
     expect(text).toMatch(/Official Week 13 in-game status: OUT/);
-    expect(text).toMatch(/no Week 8 game-day inactive lists/);
+    expect(text).toMatch(/Verified game-day inactives/);
+    expect(text).toMatch(/Historical Week 7 lists remain available/);
   } else if (path === "/fantasy-desk") {
     expect(text).toMatch(new RegExp(`Week ${editionWeek} waiver board not published`, "i"));
     expect(text).toMatch(new RegExp(`Week ${completedWeek} rookie usage not published`, "i"));

@@ -3,7 +3,8 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { CalendarClock, RefreshCw, ShieldCheck } from "lucide-react";
 import type { BroadcastTeam } from "@/lib/homepage";
-import { inactiveReports, practiceReports, reserveStatuses } from "@/lib/content-refresh";
+import { practiceReports, reserveStatuses } from "@/lib/content-refresh";
+import { GameDayInactiveLists } from "./game-day-inactive-lists";
 import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
 import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-giants-status";
@@ -227,16 +228,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
         </p>
       </section>
 
-      <section className="apex-container db-section" id="inactives" aria-labelledby="inactives-title">
-        <h2 id="inactives-title">Verified Week 7 game-day inactives</h2>
-        <p>Historical Week 7 lists remain available. This archive contains no Week 8 game-day inactive lists. Each published list was confirmed through two sources. A player omitted from a list was not automatically confirmed active.</p>
-        {inactiveReports.length ? <div className="research-card-grid">{inactiveReports.filter(report => !teamFilter || report.teamSlug === teamFilter).map(report => <article className="research-card" key={report.gameId + report.teamSlug}>
-          <h3>{teamBySlug.get(report.teamSlug)?.name ?? report.teamSlug}</h3>
-          <p>Week {report.week} · Published <time dateTime={report.publishedAt}>{report.publishedAt}</time> · {report.complete ? "Complete team list" : "Partial list"}</p>
-          <ul>{report.players.map(player => <li key={player.name}>{player.name}{player.designation === "emergency_qb" ? " — emergency third QB (conditional eligibility)" : " — inactive"}</li>)}</ul>
-          <EvidenceLinks urls={report.sources} /><a href={`/games/${report.gameId}`}>Game details</a>
-        </article>)}</div> : <p className="db-empty">Verified Week 7 inactive lists are not published yet. They will appear after official game-day reports are corroborated.</p>}
-      </section>
+      <GameDayInactiveLists teamFilter={teamFilter} />
       <section className="apex-container db-section" aria-labelledby="dated-practice-title">
         <h2 id="dated-practice-title">Dated practice reports — historical weeks retained</h2>
         {practiceReports.filter(report => !teamFilter || report.team_slug === teamFilter).map(report => <article className="research-card" key={report.team_slug + report.player + report.date}>

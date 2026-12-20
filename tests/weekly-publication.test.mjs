@@ -92,6 +92,22 @@ test("incomplete or misidentified inactive lists cannot publish", () => {
   for (const patch of [{ complete: false }, { week: inactiveWeek + 1 }, { sources: [] }, { publishedAt: "2026-10-23T00:16:00Z", checkedAt: "2026-10-23T00:16:01Z" }]) {
     withCandidate(edit => edit("data/content-refresh/current-editorial.json", doc => Object.assign(doc.inactives[0], patch)));
   }
+  withCandidate(edit => edit("data/content-refresh/current-editorial.json", doc => doc.inactives.push(doc.inactives[0])));
+});
+
+test("playoff claims require an official confirmation and completed triggering games", () => {
+  const pending = snapshot.schedule.find(game => game.week === weekInPlay && game.status !== "final");
+  const claim = {
+    teamSlug: pending.awaySlug, week: pending.week, kind: "playoff_berth",
+    heading: "Example postseason berth", detail: "Synthetic gate input",
+    confirmedAt: manifest.cutoffUtc, triggerGameIds: [pending.id],
+    officialSource: "https://www.nfl.com/standings/playoff-picture",
+    sources: ["https://www.nfl.com/standings/playoff-picture", "https://www.espn.com/test-confirmation"],
+  };
+  withCandidate(edit => edit("data/content-refresh/current-editorial.json", doc => { doc.confirmedPlayoffClinches = [claim]; }));
+  withCandidate(edit => edit("data/content-refresh/current-editorial.json", doc => {
+    doc.confirmedPlayoffClinches = [{ ...claim, triggerGameIds: [snapshot.schedule.find(game => game.status === "final").id], sources: ["https://www.espn.com/test-confirmation"] }];
+  }));
 });
 
 test("future, impossible, wrong-team or wrong-week practices fail atomically", () => {
@@ -195,6 +211,35 @@ test("November 10 replay writes a verifiable draft, rejects conflicting finals, 
       assert.equal(broken.status, 1); assert.match(broken.stderr, message);
       assert.equal(existsSync(join(root, "data/content-refresh/2026-11-10")), false);
     }
+    const liveReview = run("refresh-weekly-edition.mjs", ["--week=", "--game-day-review", "--dry-run"], {
+      FIXTURE_GAME_DAY_LIVE: "true", FIXTURE_CLOCK: "2026-11-10T02:00:00Z",
+    });
+    assert.equal(liveReview.status, 0, liveReview.stdout + liveReview.stderr);
+    assert.match(liveReview.stdout, /Dry run/);
+    assert.equal(existsSync(join(root, "data/content-refresh/2026-11-09")), false);
+    const previousManifest = read("data/content-refresh/current.json");
+    const previousEditorial = read("data/content-refresh/current-editorial.json");
+    const activeEdition = run("refresh-weekly-edition.mjs", ["--week=", "--game-day-review"], {
+      FIXTURE_GAME_DAY_LIVE: "true", FIXTURE_CLOCK: "2026-11-10T02:00:00Z",
+    });
+    assert.equal(activeEdition.status, 0, activeEdition.stdout + activeEdition.stderr);
+    const activeSnapshot = read("data/content-refresh/2026-11-09/snapshot.json");
+    const activeGame = activeSnapshot.schedule.find(game => game.id === "401873051");
+    assert.equal(activeGame.status, "in_progress");
+    assert.equal(activeGame.awayScore, null);
+    assert.equal(activeGame.homeScore, null);
+    assert.match(activeGame.statusDetail, /at 8:15 PM EST/);
+    assert.equal(read("data/content-refresh/2026-11-09/review.json").gameDayReview, true);
+    const activeGate = run("verify-weekly-edition.mjs", [], { FIXTURE_CLOCK: "2026-11-10T02:01:00Z" });
+    assert.equal(activeGate.status, 0, activeGate.stdout + activeGate.stderr);
+    const activePinned = run("verify-nfl-dataset.mjs", ["--evidence", "data/content-refresh/2026-11-09/espn-verification.json"], { FIXTURE_CLOCK: "2026-11-10T02:01:00Z" });
+    assert.equal(activePinned.status, 0, activePinned.stdout + activePinned.stderr);
+    write("data/content-refresh/current.json", previousManifest);
+    write("data/content-refresh/current-editorial.json", previousEditorial);
+    rmSync(join(root, "data/content-refresh/2026-11-09"), { recursive: true, force: true });
+    const contradictory = run("refresh-weekly-edition.mjs", ["--week=", "--game-day-review", "--dry-run"], { FIXTURE_PHASE: "true" });
+    assert.equal(contradictory.status, 1);
+    assert.match(contradictory.stderr, /an active game/);
     const entry = read("data/content-refresh/current.json");
     const injuryInput = read("data/injury-research/current.json");
     write("data/injury-research/current.json", { ...injuryInput, week: 16 });
@@ -211,11 +256,27 @@ test("November 10 replay writes a verifiable draft, rejects conflicting finals, 
     assert.equal(partialSnapshot.schedule.filter(g => g.week === 9 && g.status === "final").length, 1);
     assert.equal(read("data/content-refresh/2026-11-10/review.json").completedWeek, 8);
     assert.equal(read("data/injury-research/current.json").as_of, injuryInput.as_of);
-    const partialManifest = read("data/content-refresh/current.json");
+    const initialPartialManifest = read("data/content-refresh/current.json");
     const earlyRetry = run("refresh-weekly-edition.mjs", [], { FIXTURE_CLOCK: "2026-11-10T15:00:00Z" });
     assert.equal(earlyRetry.status, 0);
     assert.match(earlyRetry.stdout, /already has an edition/);
-    assert.deepEqual(read("data/content-refresh/current.json"), partialManifest);
+    assert.deepEqual(read("data/content-refresh/current.json"), initialPartialManifest);
+    const verifiedList = {
+      gameId: "401873051", week: 9, teamSlug: "buffalo-bills", complete: true,
+      publishedAt: "2026-11-10T00:00:00Z", checkedAt: "2026-11-10T00:05:00Z",
+      players: [{ name: "Example Player", designation: "inactive" }],
+      sources: ["https://www.buffalobills.com/news/test-inactive-list", "https://www.espn.com/test-inactive-list"],
+    };
+    write("reviewed-inactives.json", [verifiedList]);
+    const inactiveReview = run("refresh-weekly-edition.mjs", ["--week=", "--revise-current", "--game-day-review", "--inactives-file=reviewed-inactives.json"], {
+      FIXTURE_PARTIAL_FINALS: "true", FIXTURE_CLOCK: "2026-11-10T14:30:00Z",
+    });
+    assert.equal(inactiveReview.status, 0, inactiveReview.stdout + inactiveReview.stderr);
+    assert.equal(read("data/content-refresh/2026-11-10/review.json").gameDayReview, true);
+    assert.deepEqual(read("data/content-refresh/current-editorial.json").inactives, [verifiedList]);
+    assert.equal(read("data/content-refresh/current-editorial.json").moduleSources.inactives.sourceAsOf, "2026-11-09");
+    const partialManifest = read("data/content-refresh/current.json");
+    assert.ok(Date.parse(partialManifest.cutoffUtc) > Date.parse(initialPartialManifest.cutoffUtc));
     const ok = run("refresh-weekly-edition.mjs", ["--week=", "--revise-current"], { FIXTURE_CLOCK: "2026-11-10T15:00:00Z" });
     assert.equal(ok.status, 0, ok.stdout + ok.stderr);
     const dir = "data/content-refresh/2026-11-10";
@@ -233,6 +294,9 @@ test("November 10 replay writes a verifiable draft, rejects conflicting finals, 
       const gate = run(script, args, { FIXTURE_CLOCK: "2026-11-10T15:01:00Z" });
       assert.equal(gate.status, 0, gate.stdout + gate.stderr);
     }
+    const regressed = run("verify-nfl-dataset.mjs", [], { FIXTURE_PARTIAL_FINALS: "true", FIXTURE_CLOCK: "2026-11-10T15:01:00Z" });
+    assert.equal(regressed.status, 1);
+    assert.match(regressed.stdout, /a baked final is no longer final/);
     const beforeRetry = readFileSync(join(root, dir, "snapshot.json"), "utf8");
     const retry = run("refresh-weekly-edition.mjs"); assert.equal(retry.status, 0); assert.match(retry.stdout, /already has an edition/);
     assert.equal(readFileSync(join(root, dir, "snapshot.json"), "utf8"), beforeRetry);

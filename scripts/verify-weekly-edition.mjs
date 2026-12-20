@@ -66,6 +66,13 @@ assert.equal(snapshot.season.weeks, 18, "The regular season is 18 weeks");
 validatePublicationDates({ injury, editorial }, manifest);
 assert.ok(isEvidenceTimestamp(manifest.sourceCutoffs.coreDatasetUtc) && Date.parse(manifest.sourceCutoffs.coreDatasetUtc) <= Date.parse(manifest.cutoffUtc));
 assert.equal(review.cutoffUtc, manifest.cutoffUtc);
+if (review.gameDayReview) {
+  assert.equal(review.gameDayReview, true, "Game-day review marker must be explicit");
+  for (const game of snapshot.schedule.filter(row => row.status === "in_progress")) {
+    assert.ok(Date.parse(game.kickoffUtc) <= Date.parse(review.cutoffUtc), "An active fixture cannot precede its kickoff");
+    assert.ok(game.awayScore == null && game.homeScore == null, "Game-day editions must never bake active scores");
+  }
+}
 assert.equal(manifest.sourceCutoffs.completeInjuryReviewDate, injury.as_of);
 assert.equal(editorial.moduleSources.schedule.sourceAsOf, snapshot.sourceAsOf);
 assert.equal(editorial.moduleSources.injuries.sourceAsOf, injury.as_of);
