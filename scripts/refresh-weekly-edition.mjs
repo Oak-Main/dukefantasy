@@ -14,6 +14,7 @@
  * Usage:
  *   node scripts/refresh-weekly-edition.mjs --week=10 [--date=YYYY-MM-DD]
  *   node scripts/refresh-weekly-edition.mjs --week=10 --dry-run
+ *   node scripts/refresh-weekly-edition.mjs --week=10 --revise-current
  *
  * The script writes data/content-refresh/<date>/ and repoints the manifest.
  * It never merges, never deploys and never touches editorial prose: dated desk notes are selected separately from the schedule.
@@ -53,6 +54,7 @@ const arg = (name, fallback = null) => {
   return hit ? hit.slice(name.length + 3) : fallback;
 };
 const dryRun = argv.includes("--dry-run");
+const reviseCurrent = argv.includes("--revise-current");
 
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 const STANDINGS_URL = "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&level=3";
@@ -191,13 +193,21 @@ if (requestedWeek != null && (!/^\d+$/.test(requestedWeekArg) || requestedWeek <
   throw new Error(`--week must be an official week between 1 and ${totalWeeks}`);
 }
 if (releaseDate < manifest.sourceAsOf) throw new Error("Cannot replace a newer edition");
-if (!dryRun && existsSync(join(root, "data/content-refresh", releaseDate))) {
-  if (releaseDate !== manifest.sourceAsOf || (requestedWeek != null && requestedWeek !== editorial.week)) {
-    throw new Error("The dated edition already exists; review it before making corrections");
-  }
+const existingEdition = existsSync(join(root, "data/content-refresh", releaseDate));
+const sameEdition = releaseDate === manifest.sourceAsOf && manifest.snapshot === releaseDate + "/snapshot.json" &&
+  (requestedWeek == null || requestedWeek === editorial.week);
+if (reviseCurrent && (!existingEdition || !sameEdition)) {
+  throw new Error("--revise-current requires the current dated edition and its existing week");
+}
+if (!dryRun && existingEdition && !reviseCurrent) {
+  if (!sameEdition) throw new Error("The dated edition already exists; review it before making corrections");
   console.log("This date already has an edition; nothing to propose.");
   process.exit(0);
 }
+const sameDayReview = reviseCurrent ? read("data/content-refresh/" + releaseDate + "/review.json") : null;
+const priorFinals = previousSnapshot.schedule.filter(game => game.status === "final")
+  .map(game => [game.id, game.week, game.awayScore, game.homeScore, game.status]);
+const priorFinalsDigest = createHash("sha256").update(JSON.stringify(priorFinals)).digest("hex");
 
 /* ------------------------------------------------------- primary: ESPN */
 
@@ -266,6 +276,7 @@ const { weekInPlay: dataWeek, completedWeek, editionWeek } =
 // The weeks this edition publishes: the week that just finished and the two
 // weeks the edition covers. Anything earlier was published before and stays.
 const published = new Set([editionWeek - 2, editionWeek - 1, editionWeek].filter(week => week >= 1));
+if (sameDayReview) for (const week of sameDayReview.totals.publishedWeeks) published.add(week);
 for (const prior of previousSnapshot.schedule) {
   if (prior.week < editionWeek - 2 && prior.status !== "final" && espnGames.find(game => game.id === prior.id)?.status === "final") published.add(prior.week);
 }
@@ -459,6 +470,15 @@ if (problems.length) {
   process.exit(1);
 }
 schedule.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id));
+if (sameDayReview) {
+  const byId = new Map(schedule.map(game => [game.id, game]));
+  for (const [id, week, away, home, status] of priorFinals) {
+    const game = byId.get(id);
+    if (game?.status !== status || game.week !== week || game.awayScore !== away || game.homeScore !== home) {
+      throw new Error(id + ": current edition's verified final changed");
+    }
+  }
+}
 
 /* --------------------------------------------------------- standings */
 
@@ -533,20 +553,17 @@ const review = {
   retrievedAt,
   sourceAsOf: releaseDate,
   completedWeek,
-  baseline: {
+  baseline: sameDayReview?.baseline ?? {
     snapshot: manifest.snapshot,
     week: editorial.week,
     sourceAsOf: manifest.sourceAsOf,
-    finalsDigest: createHash("sha256")
-      .update(
-        JSON.stringify(
-          previousSnapshot.schedule
-            .filter((game) => game.status === "final")
-            .map((game) => [game.id, game.week, game.awayScore, game.homeScore, game.status]),
-        ),
-      )
-      .digest("hex"),
+    finalsDigest: priorFinalsDigest,
   },
+  ...(sameDayReview ? { revision: {
+    priorCutoffUtc: manifest.cutoffUtc,
+    finalIds: priorFinals.map(([id]) => id),
+    finalsDigest: priorFinalsDigest,
+  } } : {}),
   expected: { games: schedule.length, teams: teams.length, weeks: totalWeeks },
   totals: {
     finals: finals.length,
@@ -680,21 +697,25 @@ Review the dated desk notes and scoped injury coverage before publication.
 
   materializeVerifiedSnapshot(outputRoot);
   const paths = [`data/content-refresh/${releaseDate}`, "data/content-refresh/current-editorial.json", "lib/nfl-generated.ts", "data/content-refresh/current.json"];
-  const backups = new Map();
+  const installed = [];
   try {
     for (const file of paths) {
       const destination = join(root, file);
-      // The new immutable date has no previous value. Back up existing pointers
-      // so a failed filesystem operation can restore the complete prior edition.
-      const backup = join(outputRoot, "backup-" + backups.size);
-      if (existsSync(destination)) copyFileSync(destination, backup);
-      renameSync(join(outputRoot, file), destination);
-      backups.set(destination, existsSync(backup) ? backup : null);
+      const staged = join(outputRoot, file);
+      const backup = existsSync(destination) ? join(outputRoot, "backup-" + installed.length) : null;
+      if (backup) renameSync(destination, backup);
+      try {
+        renameSync(staged, destination);
+      } catch (error) {
+        if (backup) renameSync(backup, destination);
+        throw error;
+      }
+      installed.push({ destination, staged, backup });
     }
   } catch (error) {
-    for (const [destination, backup] of [...backups].reverse()) {
+    for (const { destination, staged, backup } of installed.reverse()) {
+      renameSync(destination, staged);
       if (backup) renameSync(backup, destination);
-      else rmSync(destination, { recursive: true, force: true });
     }
     throw error;
   }

@@ -186,7 +186,8 @@ test("fallback: overtime finals are labelled, duplicates collapse, output is ord
 });
 
 /* ------------------------------------------------- two-source FINAL rule */
-import { confirmFinals, type FinalMismatch, type NflGameEvent } from "../lib/nfl-scoreboard.ts";
+import { confirmFinals, publishedOfficialFinals, type FinalMismatch, type NflGameEvent } from "../lib/nfl-scoreboard.ts";
+import nfl from "../lib/nfl-generated.ts";
 
 const espnFinal: NflGameEvent = {
   id: "401873200", utc: "2026-12-13T18:00:00Z", home: "Bills", away: "Jets",
@@ -220,4 +221,32 @@ test("two-source: live and scheduled ESPN events pass through untouched", () => 
   const live: NflGameEvent = { ...espnFinal, id: "2", state: "live", statusLabel: "Q3 5:42" };
   const pre: NflGameEvent = { ...espnFinal, id: "3", state: "scheduled", homeScore: null, awayScore: null };
   assert.deepEqual(confirmFinals([live, pre], []), [live, pre]);
+});
+
+test("an exact published official final corroborates ESPN while the second feed is behind", () => {
+  const reviewed = {
+    id: espnFinal.id, status: "final", awayScore: 20, homeScore: 27,
+    verification: "two_publishers", verified_fields: ["final_status", "away_score", "home_score"],
+    sources: ["https://www.nfl.com/games/jets-at-bills-2026-reg-15",
+      "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=15"],
+  };
+  const official = publishedOfficialFinals([
+    reviewed,
+    { ...reviewed, id: "1", status: "scheduled" },
+    { ...reviewed, id: "2", sources: ["https://www.nfl.com/schedules/2026/by-week/week-15"] },
+    { ...reviewed, id: "3", verified_fields: ["final_status"] },
+    { ...reviewed, id: "4", verification: "single_source" },
+  ]);
+  assert.deepEqual(official, [{ id: espnFinal.id, awayScore: 20, homeScore: 27 }]);
+  assert.deepEqual(confirmFinals([espnFinal], [], undefined, official), [espnFinal]);
+  assert.equal(confirmFinals([espnFinal], [], undefined, [{ ...official[0], homeScore: 21 }])[0].state, "live");
+  assert.equal(confirmFinals([espnFinal], [], undefined, [{ ...official[0], id: "other" }])[0].state, "live");
+  const logged: FinalMismatch[] = [];
+  assert.deepEqual(confirmFinals([espnFinal], [second(20, 24)], m => logged.push(m), official), [espnFinal]);
+  assert.equal(logged.length, 1);
+});
+
+test("the published Seattle–Philadelphia game carries official final evidence", () => {
+  assert.deepEqual(publishedOfficialFinals(nfl.schedule).find(game => game.id === "401873125"),
+    { id: "401873125", awayScore: 25, homeScore: 17 });
 });

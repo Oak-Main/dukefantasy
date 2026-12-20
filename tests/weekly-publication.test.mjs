@@ -203,8 +203,7 @@ test("November 10 replay writes a verifiable draft, rejects conflicting finals, 
     assert.equal(existsSync(join(root, "data/content-refresh/2026-11-10")), false);
     write("data/injury-research/current.json", injuryInput);
     // Thursday's one final must not mark the whole week complete. Run the
-    // actual generator in this isolated tree, then restore its input pointers.
-    const editorialInput = read("data/content-refresh/current-editorial.json");
+    // actual generator and follow with an explicitly reviewed same-day revision.
     const partial = run("refresh-weekly-edition.mjs", ["--week="], { FIXTURE_PARTIAL_FINALS: "true" });
     assert.equal(partial.status, 0, partial.stdout + partial.stderr);
     const partialSnapshot = read("data/content-refresh/2026-11-10/snapshot.json");
@@ -212,21 +211,27 @@ test("November 10 replay writes a verifiable draft, rejects conflicting finals, 
     assert.equal(partialSnapshot.schedule.filter(g => g.week === 9 && g.status === "final").length, 1);
     assert.equal(read("data/content-refresh/2026-11-10/review.json").completedWeek, 8);
     assert.equal(read("data/injury-research/current.json").as_of, injuryInput.as_of);
-    rmSync(join(root, "data/content-refresh/2026-11-10"), { recursive: true });
-    write("data/content-refresh/current.json", entry);
-    write("data/content-refresh/current-editorial.json", editorialInput);
-    const ok = run("refresh-weekly-edition.mjs", ["--week="]);
+    const partialManifest = read("data/content-refresh/current.json");
+    const earlyRetry = run("refresh-weekly-edition.mjs", [], { FIXTURE_CLOCK: "2026-11-10T15:00:00Z" });
+    assert.equal(earlyRetry.status, 0);
+    assert.match(earlyRetry.stdout, /already has an edition/);
+    assert.deepEqual(read("data/content-refresh/current.json"), partialManifest);
+    const ok = run("refresh-weekly-edition.mjs", ["--week=", "--revise-current"], { FIXTURE_CLOCK: "2026-11-10T15:00:00Z" });
     assert.equal(ok.status, 0, ok.stdout + ok.stderr);
     const dir = "data/content-refresh/2026-11-10";
     const review = read(dir + "/review.json");
     assert.equal(review.week, 10); assert.equal(review.completedWeek, 9);
+    assert.equal(review.baseline.snapshot, "2026-11-05/snapshot.json");
+    assert.equal(review.revision.priorCutoffUtc, partialManifest.cutoffUtc);
+    assert.equal(review.revision.finalIds.length, partialSnapshot.schedule.filter(g => g.status === "final").length);
     assert.equal(review.totals.finals, 136); assert.equal(review.totals.weekFinals, 15);
     assert.equal(review.gameEvidence["401873042"].primaryUSNetwork, "CBS");
     assert.equal(read("data/content-refresh/current.json").sourceCutoffs.completeInjuryReviewDate, "2026-10-20");
     assert.match(readFileSync(join(root, dir, "pr-body.md"), "utf8"), /Week 9 finals backfilled: 15/);
     for (const script of ["verify-weekly-edition.mjs", "verify-nfl-dataset.mjs"]) {
       const args = script === "verify-nfl-dataset.mjs" ? ["--evidence", dir + "/espn-verification.json"] : [];
-      const gate = run(script, args); assert.equal(gate.status, 0, gate.stdout + gate.stderr);
+      const gate = run(script, args, { FIXTURE_CLOCK: "2026-11-10T15:01:00Z" });
+      assert.equal(gate.status, 0, gate.stdout + gate.stderr);
     }
     const beforeRetry = readFileSync(join(root, dir, "snapshot.json"), "utf8");
     const retry = run("refresh-weekly-edition.mjs"); assert.equal(retry.status, 0); assert.match(retry.stdout, /already has an edition/);

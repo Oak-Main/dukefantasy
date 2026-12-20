@@ -448,3 +448,5 @@ The owner ruled that a game shows FINAL only when ESPN and a second source both 
 The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one non-official source is not two. When ESPN is empty the route degrades and the live surfaces hide, as before the November fallback.
 
 - 2026-12-13. Published a dated Week 14 Sunday injury section on the injury desk and three matchup pages. Labels come from the NFL report and corresponding team sources. The Rams–49ers marquee and live feed remain on their established path.
+
+- 2026-12-19. Allow an explicit current-date Week 15 revision when another verified game finishes on the same Pacific calendar day. The prior dated baseline and existing verified final scores remain covered by the revision receipt and gate. The regular automatic refresh still skips an already published date. The live NFL scoreboard can use an exact published NFL game-center final with matching ESPN scores as its second source while TheSportsDB's cache catches up. Seattle–Philadelphia was confirmed 25–17 in the [NFL Game Center](https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15) and ESPN fixture 401873125.

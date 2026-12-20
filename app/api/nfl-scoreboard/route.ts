@@ -1,6 +1,7 @@
 import {
   confirmFinals,
   mapEspnScoreboard,
+  publishedOfficialFinals,
   reconcileTsdbFinals,
   scoreboardWindowDays,
   type EspnRawEvent,
@@ -21,13 +22,11 @@ import nfl from "@/lib/nfl-generated";
  * per minute. Browsers additionally keep the response for 30s via
  * Cache-Control.
  *
- * Two-source FINAL (Dec 2026): a game is sent as final only when ESPN and
- * TheSportsDB (via the portfolio's TrueAPI ingest cache, finals only, reconciled
- * to the dataset's ESPN ids by reconcileTsdbFinals) both report it final with the
- * same score. Until then it is sent as live with ESPN's score (confirmFinals).
- * Differing final scores stay live and are logged. When ESPN answers no events at
- * all, nothing is sent: TheSportsDB alone is one source, so it no longer posts
- * finals on its own.
+ * Two-source FINAL (Dec 2026): ESPN's final score requires corroboration from
+ * TheSportsDB (via the portfolio's TrueAPI ingest cache) or a matching final
+ * already reviewed and published with official NFL game-center evidence.
+ * Unconfirmed finals remain live with ESPN's score. Provider mismatches are
+ * logged. When ESPN answers no events at all, nothing is sent.
  *
  * Degradation is by design: missing upstream or malformed payloads return 200
  * with an empty event list so the live surfaces hide their sections instead of
@@ -94,8 +93,8 @@ async function fetchScoreboard(nowMs: number): Promise<NflScoreboardPayload> {
   if (espnEvents.length === 0) return degradedPayload(nowMs);
   const secondFinals = espnEvents.some((event) => event.state === "final") ? await fetchTsdbFinals() : [];
   const events = confirmFinals(espnEvents, secondFinals, (mismatch) => {
-    console.warn("nfl-scoreboard: final score mismatch, keeping live", JSON.stringify(mismatch));
-  });
+    console.warn("nfl-scoreboard: provider final score mismatch", JSON.stringify(mismatch));
+  }, publishedOfficialFinals(nfl.schedule));
   return {
     events,
     asOf: new Date(nowMs).toISOString(),

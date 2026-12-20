@@ -218,6 +218,22 @@ for (const [id, gameWeek, awayScore, homeScore, status] of previousFinals) {
   assert.equal(game.homeScore, homeScore, `${id}: a published score changed`);
 }
 
+if (review.revision) {
+  const { priorCutoffUtc, finalIds, finalsDigest } = review.revision;
+  assert.ok(isEvidenceTimestamp(priorCutoffUtc) && Date.parse(priorCutoffUtc) < Date.parse(review.cutoffUtc),
+    "A current-date revision needs the preceding release cutoff");
+  assert.ok(Array.isArray(finalIds) && finalIds.length >= previousFinals.length && new Set(finalIds).size === finalIds.length,
+    "A current-date revision must retain prior final identities");
+  assert.ok(previousFinals.every(([id]) => finalIds.includes(id)), "A current-date revision omitted a previously published final");
+  const revisedPrior = finalIds.map(id => {
+    const game = currentById.get(id);
+    assert.ok(game?.status === "final", `${id}: current-date published final regressed`);
+    return [id, game.week, game.awayScore, game.homeScore, game.status];
+  });
+  assert.equal(createHash("sha256").update(JSON.stringify(revisedPrior)).digest("hex"), finalsDigest,
+    "A current-date revision changed a previously published final");
+}
+
 /* ---- the desk write-up stays the owner's slot ---------------------------- */
 
 for (const key of ["waiver", "start_sit", "rookie", "trade"]) {

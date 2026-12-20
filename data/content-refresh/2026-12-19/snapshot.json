@@ -341,7 +341,7 @@
       "division": "NFC East",
       "color": "#004C54",
       "logo": "/logos/philadelphia-eagles.png",
-      "record": "4-9"
+      "record": "4-10"
     },
     {
       "id": "23",
@@ -380,7 +380,7 @@
       "division": "NFC West",
       "color": "#002244",
       "logo": "/logos/seattle-seahawks.png",
-      "record": "8-5"
+      "record": "9-5"
     },
     {
       "id": "27",
@@ -5974,7 +5974,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6019,7 +6019,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6064,7 +6064,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6109,7 +6109,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6154,7 +6154,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6199,7 +6199,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6244,7 +6244,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6289,7 +6289,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6334,7 +6334,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6379,7 +6379,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6424,7 +6424,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6469,7 +6469,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6514,7 +6514,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6560,7 +6560,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-13",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.388Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.752Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6605,7 +6605,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6650,7 +6650,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6695,7 +6695,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6740,7 +6740,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6785,7 +6785,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6830,7 +6830,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6875,7 +6875,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6920,7 +6920,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -6965,7 +6965,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7010,7 +7010,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7055,7 +7055,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7100,7 +7100,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7145,7 +7145,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7190,7 +7190,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7235,7 +7235,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-14",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.543Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.811Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7280,7 +7280,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7304,10 +7304,10 @@
       "homeSlug": "philadelphia-eagles",
       "awayAbbr": "SEA",
       "homeAbbr": "PHI",
-      "status": "scheduled",
-      "statusDetail": "Sat, December 19th at 5:00 PM EST",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "final",
+      "statusDetail": "Final",
+      "awayScore": 25,
+      "homeScore": 17,
       "broadcast": "FOX",
       "venue": "Lincoln Financial Field",
       "networks": [
@@ -7321,16 +7321,20 @@
       "kickoff_et": "Sat, December 19, 5:00 PM ET",
       "kickoff_pt": "Sat, Dec 19, 2:00 PM PT",
       "sources": [
+        "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
         "date",
         "kickoff",
-        "primary_network"
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
       ],
       "weather": null
     },
@@ -7365,7 +7369,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7406,7 +7410,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7447,7 +7451,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7488,7 +7492,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7529,7 +7533,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7570,7 +7574,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7611,7 +7615,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7652,7 +7656,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7693,7 +7697,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7734,7 +7738,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7775,7 +7779,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7816,7 +7820,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7857,7 +7861,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -7898,7 +7902,7 @@
         "https://www.nfl.com/schedules/2026/by-week/week-15",
         "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100"
       ],
-      "source_retrieved_at": "2026-12-19T15:25:53.642Z",
+      "source_retrieved_at": "2026-12-20T01:04:52.874Z",
       "verification": "two_publishers",
       "verified_fields": [
         "opponents",
@@ -9002,11 +9006,11 @@
     "philadelphia-eagles": {
       "slug": "philadelphia-eagles",
       "wins": 4,
-      "losses": 9,
+      "losses": 10,
       "ties": 0,
-      "pf": 244,
-      "pa": 341,
-      "record": "4-9"
+      "pf": 261,
+      "pa": 366,
+      "record": "4-10"
     },
     "pittsburgh-steelers": {
       "slug": "pittsburgh-steelers",
@@ -9028,12 +9032,12 @@
     },
     "seattle-seahawks": {
       "slug": "seattle-seahawks",
-      "wins": 8,
+      "wins": 9,
       "losses": 5,
       "ties": 0,
-      "pf": 314,
-      "pa": 215,
-      "record": "8-5"
+      "pf": 339,
+      "pa": 232,
+      "record": "9-5"
     },
     "tampa-bay-buccaneers": {
       "slug": "tampa-bay-buccaneers",
@@ -10125,10 +10129,10 @@
     "asOf": "2026-10-20",
     "entries": []
   },
-  "generatedAt": "2026-12-19T15:25:59.978Z",
+  "generatedAt": "2026-12-20T01:04:58.330Z",
   "sourceAsOf": "2026-12-19",
-  "fetchedAt": "2026-12-19T15:25:59.978Z",
-  "verification": "Schedule, results and standings refreshed from ESPN and NFL.com at 2026-12-19T15:25:59.978Z. 209 season finals, 15 Week 14 finals and Week 15 fixtures carried two publisher families.",
-  "compiledAt": "2026-12-19T15:25:59.978Z",
+  "fetchedAt": "2026-12-20T01:04:58.330Z",
+  "verification": "Schedule, results and standings refreshed from ESPN and NFL.com at 2026-12-20T01:04:58.330Z. 210 season finals, 15 Week 14 finals and Week 15 fixtures carried two publisher families.",
+  "compiledAt": "2026-12-20T01:04:58.330Z",
   "collectedOn": "2026-12-19"
 }

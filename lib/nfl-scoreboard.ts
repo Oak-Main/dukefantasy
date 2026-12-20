@@ -249,11 +249,11 @@ export function reconcileTsdbFinals(
 
 /* ------------------------------------------------- Two-source FINAL rule (Dec 2026)
  *
- * A game shows FINAL only when ESPN and a second source (TheSportsDB, read through
- * the ingest cache and reconciled to ESPN ids by reconcileTsdbFinals) both report it
- * final with the same score. Until then it keeps the live display: state "live" with
- * ESPN's score and no status label. Final scores that differ also stay live, and the
- * mismatch is reported through `onMismatch` so the route can log it.
+ * A game shows FINAL when ESPN and a second source report the same final
+ * score. TheSportsDB supplies the regular second feed. An already published
+ * official NFL game-center result independently reviewed against ESPN may also
+ * corroborate that exact result. Otherwise an ESPN final keeps the live
+ * display with its score and no status label. Provider mismatches are logged.
  */
 export interface FinalMismatch {
   id: string;
@@ -261,22 +261,47 @@ export interface FinalMismatch {
   second: { away: number | null; home: number | null };
 }
 
+type FinalScore = Pick<NflGameEvent, "id" | "awayScore" | "homeScore">;
+
+interface PublishedGame {
+  id: string;
+  status: string;
+  awayScore: number | null;
+  homeScore: number | null;
+  verification?: string;
+  verified_fields?: readonly string[];
+  sources?: readonly string[];
+}
+
+/** Only an exact final with the reviewed status, scores and NFL game-center
+ * evidence can corroborate ESPN while the live second feed catches up. */
+export function publishedOfficialFinals(games: readonly PublishedGame[]): FinalScore[] {
+  return games.flatMap(game => {
+    if (game.status !== "final" || game.verification !== "two_publishers" ||
+        !["final_status", "away_score", "home_score"].every(field => game.verified_fields?.includes(field)) ||
+        !game.sources?.some(url => /^https:\/\/www\.nfl\.com\/games\/[a-z0-9-]+\/?$/.test(url)) ||
+        !game.sources?.some(url => url.startsWith("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard")) ||
+        game.awayScore == null || !Number.isInteger(game.awayScore) || game.awayScore < 0 ||
+        game.homeScore == null || !Number.isInteger(game.homeScore) || game.homeScore < 0) return [];
+    return [{ id: game.id, awayScore: game.awayScore, homeScore: game.homeScore }];
+  });
+}
+
 export function confirmFinals(
   espnEvents: readonly NflGameEvent[],
   secondFinals: readonly NflGameEvent[],
   onMismatch: (mismatch: FinalMismatch) => void = () => {},
+  publishedFinals: readonly FinalScore[] = [],
 ): NflGameEvent[] {
   const second = new Map(secondFinals.filter((event) => event.state === "final").map((event) => [event.id, event]));
+  const published = new Map(publishedFinals.map(event => [event.id, event]));
   return espnEvents.map((event) => {
     if (event.state !== "final") return event;
+    const matches = (other: FinalScore | undefined) =>
+      other !== undefined && event.awayScore !== null && event.homeScore !== null &&
+      other.awayScore === event.awayScore && other.homeScore === event.homeScore;
     const other = second.get(event.id);
-    const agrees =
-      other !== undefined &&
-      event.awayScore !== null &&
-      event.homeScore !== null &&
-      other.awayScore === event.awayScore &&
-      other.homeScore === event.homeScore;
-    if (agrees) return event;
+    if (matches(other)) return event;
     if (other !== undefined) {
       onMismatch({
         id: event.id,
@@ -284,6 +309,7 @@ export function confirmFinals(
         second: { away: other.awayScore, home: other.homeScore },
       });
     }
+    if (matches(published.get(event.id))) return event;
     return { ...event, state: "live", statusLabel: null };
   });
 }
