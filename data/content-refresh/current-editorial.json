@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-20T16:45:47.876Z",
+  "compiledAt": "2026-12-20T16:50:12.138Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7885,8 +7885,8 @@
   "moduleSources": {
     "schedule": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T16:45:47.876Z",
-      "compiledAt": "2026-12-20T16:45:47.876Z"
+      "fetchedAt": "2026-12-20T16:50:12.138Z",
+      "compiledAt": "2026-12-20T16:50:12.138Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -7910,8 +7910,8 @@
     },
     "inactives": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T16:44:53.262Z",
-      "compiledAt": "2026-12-20T16:45:47.876Z"
+      "fetchedAt": "2026-12-20T16:49:41.605Z",
+      "compiledAt": "2026-12-20T16:50:12.138Z"
     }
   },
   "inactives": [
@@ -9605,6 +9605,49 @@
       "sources": [
         "https://www.giants.com/news/inactives-who-s-in-who-s-out-for-giants-vs-browns",
         "https://www.fftoday.com/nfl/26-inactives-wk15.html"
+      ]
+    },
+    {
+      "gameId": "401873128",
+      "week": 15,
+      "teamSlug": "baltimore-ravens",
+      "publishedAt": "2026-12-20T16:40:00.495Z",
+      "checkedAt": "2026-12-20T16:49:41.605Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Nate Wiggins",
+          "designation": "inactive"
+        },
+        {
+          "name": "Adam Randall",
+          "designation": "inactive"
+        },
+        {
+          "name": "Rayshawn Jenkins",
+          "designation": "inactive"
+        },
+        {
+          "name": "Keyon Martin",
+          "designation": "inactive"
+        },
+        {
+          "name": "Emery Jones Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Aeneas Peebles",
+          "designation": "inactive"
+        },
+        {
+          "name": "John Jenkins",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
+        "https://www.fftoday.com/nfl/26-inactives-wk15.html",
+        "https://thesportswire.net/nfl/inactives/#2026-15-bal-pit"
       ]
     }
   ],

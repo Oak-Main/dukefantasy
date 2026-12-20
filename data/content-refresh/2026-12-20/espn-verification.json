@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "cutoffUtc": "2026-12-20T16:45:47.876Z",
-  "compiledAt": "2026-12-20T16:45:47.876Z",
+  "cutoffUtc": "2026-12-20T16:50:12.138Z",
+  "compiledAt": "2026-12-20T16:50:12.138Z",
   "responses": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=1&limit=100",
-      "checkedAt": "2026-12-20T16:45:42.362Z",
-      "documentSha256": "fa395ca078a212c71a06b81187ab72f9e26bd73acd044fcc66ddd8018d2e0d52",
-      "rawSha256": "70a2f61a908ea4a930c89fcf9966f16f0dace38b86f3604519284f2919a2f0f8",
+      "checkedAt": "2026-12-20T16:50:07.372Z",
+      "documentSha256": "dade487e9853d848682f6dc34ba7f415009da8ac2e6034206b8a0b8cf7a47e18",
+      "rawSha256": "4ce725a29f2137ed6edf0d927bddba56967d1cac19e806e52a4de639597c1f0c",
       "document": {
         "leagues": [
           {
@@ -1426,14 +1426,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 The San Francisco 49ers enjoyed every moment of their weeklong Australian adventure. They gradually adjusted their body clocks, enjoyed Melbourne's sights and tastes \u2014 and then they dominated a division rival in the NFL's first regular-season game...",
                     "shortLinkText": "49ers rout Rams 27-7 in NFL's first Australia game behind Brock Purdy's 3 TD passes"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -9906,7 +9906,7 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=2&limit=100",
-      "checkedAt": "2026-12-20T16:45:42.552Z",
+      "checkedAt": "2026-12-20T16:50:07.443Z",
       "documentSha256": "381a943e268c3d04bee97de1b6e56ea6aa74fd4e8a0525838c1c00ee4823405f",
       "rawSha256": "c56f89a9189fb7ec8c0761930150ad9625e7d8de7a9c58ca2a6f2e9e6dc2b1c2",
       "document": {
@@ -19814,9 +19814,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=3&limit=100",
-      "checkedAt": "2026-12-20T16:45:42.641Z",
-      "documentSha256": "3ccc91bc0616f35774fac764c3bc34ff70e213fcb0fb18c5168f8f5574dabfd0",
-      "rawSha256": "602b291061101a08c82d073ec4757c97085114bde814da60562c6b63d4598203",
+      "checkedAt": "2026-12-20T16:50:07.511Z",
+      "documentSha256": "681a123bd32de7b855d38bf3e362219bf1987d2d5b18f3a745da2aab72554fec",
+      "rawSha256": "4ddf03ea27f3fcbe4a212135c7fd9e7d8fc19f64ee394328570ade91ac9f71a1",
       "document": {
         "leagues": [
           {
@@ -29592,14 +29592,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Case Keenum was on target and on time all night long.",
                     "shortLinkText": "Case Keenum drives Chicago to 3 touchdowns as the Bears beat the Eagles 27-7"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -29682,9 +29682,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=4&limit=100",
-      "checkedAt": "2026-12-20T16:45:42.726Z",
-      "documentSha256": "70c4559880f02529bc5b5834587a8924a2f3f5b10c500160b8a557fc0e38fd65",
-      "rawSha256": "04d095f636391ed1f2038372f6578d8f884078ae3d5ba72322229daad7f096eb",
+      "checkedAt": "2026-12-20T16:50:07.610Z",
+      "documentSha256": "5ad98c0138c616c19552ea4326f93893ade9f0cf065ec2fa91e3f2cf64ef36af",
+      "rawSha256": "b52050b3b7f947b3dd4a5f246825414ff5428c3f43237ef02d938665cdb98851",
       "document": {
         "leagues": [
           {
@@ -31104,14 +31104,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Sip some tea, score some touchdowns.",
                     "shortLinkText": "Tea time as Jonathan Taylor runs for 2 TDs and Colts beat Commanders 30-13 in London"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -33551,14 +33551,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Jameis Winston showed off the good, bad and ugly of his football career and it required another late defensive stand to get it done. It was far from a masterpiece, but the New York Giants will take it.",
                     "shortLinkText": "Winston throws 3 TD passes and Banks' pick-6 seals Giants' 36-24 win over Cardinals"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -36595,14 +36595,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Kyler Murray and the Minnesota Vikings ' offense would've appreciated a touchdown for their progress down the stretch, but there was only one way to truly secure this victory.",
                     "shortLinkText": "Unbeaten Vikings keep Dolphins winless with dominant defense, Reichard's kicks, Hockenson's catches"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -37192,14 +37192,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Patrick Mahomes said he loves playing in Allegiant Stadium, and it's no wonder, given his perfect record in one of the NFL's newer venues.",
                     "shortLinkText": "Chiefs beat the Raiders 30-27 to move to 4-0 behind Patrick Mahomes and Kenneth Walker III"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -37789,14 +37789,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Once the San Francisco 49ers got going on offense, Brock Purdy and crew once again couldn't be stopped.",
                     "shortLinkText": "Brock Purdy throws 2 TD passes to lead the undefeated 49ers past the Broncos 24-14"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -39672,7 +39672,7 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=5&limit=100",
-      "checkedAt": "2026-12-20T16:45:42.873Z",
+      "checkedAt": "2026-12-20T16:50:07.719Z",
       "documentSha256": "1dc64dc2102f1aba438706df99f7b1086ef02079a3aecaf1665042891b05f8d7",
       "rawSha256": "50d60265ac829852d380e7c853ef55e3b6cbd52ed885070192a5d45078197f03",
       "document": {
@@ -49113,9 +49113,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=6&limit=100",
-      "checkedAt": "2026-12-20T16:45:42.954Z",
-      "documentSha256": "be4b23f7ef7c92d119ee1325af75178e9ff234bed5c0e1953b347627fc088754",
-      "rawSha256": "dc432571f3c358e10f996091db8a5e6c7f0a4267220681469c7def361cca1895",
+      "checkedAt": "2026-12-20T16:50:07.809Z",
+      "documentSha256": "05d0399665557ab35249e0190808f6379f0dfead22cf09779c97c260e670fcad",
+      "rawSha256": "229e07feb336e82a5163069773aad4ebff5d90e6a69141426d9f40c63e0bc7ce",
       "document": {
         "leagues": [
           {
@@ -52440,14 +52440,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 The Tennessee Titans went from winless to party time in a jiffy Sunday.",
                     "shortLinkText": "Titans use special teams plays and defense to rally past Colts 26-20 for 1st win of the season"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -53634,14 +53634,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Tyler Shough and the New Orleans Saints fell behind by 10 points, went up 24 and still needed to make a stop on fourth down in the end zone to hold on. They'll take it.",
                     "shortLinkText": "Tyler Shough and Saints score 34 consecutive points, hold on to beat Giants 34-27 and end skid"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -54839,14 +54839,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 The way Aaron Rodgers sees it, the Pittsburgh Steelers took a significant step with their first road win of the season.",
                     "shortLinkText": "Rodgers throws 2 late TD passes as Steelers storm back to beat Buccaneers 26-19 in OT"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -57845,14 +57845,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Brock Purdy and the offense staked San Francisco to a big lead. The defense made sure the 49ers remained undefeated.",
                     "shortLinkText": "Purdy and the 49ers build a big lead and hold on to beat the Commanders 23-17"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -57935,7 +57935,7 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.047Z",
+      "checkedAt": "2026-12-20T16:50:07.906Z",
       "documentSha256": "b5cc72e4d5bc4fb637ea54326f3722676cc006fe9a93c1418bcc7cdba61e3e87",
       "rawSha256": "5424ba37a6726eed11eaccc7ac90aef7018771fe8ebf88f527376b4fc2d73a19",
       "document": {
@@ -66763,9 +66763,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=8&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.149Z",
-      "documentSha256": "868f165691d5afc58d7b67da7d94cdba41dbad3a438a3d9335d078f9ff2c5833",
-      "rawSha256": "76c1f4c2b89453899489e7df98c84dbe60c0faaf962b411b37d1a82e51b8ffdf",
+      "checkedAt": "2026-12-20T16:50:08.011Z",
+      "documentSha256": "90370588502bb2d9819288648e854a4cb75155a1862e0126687d0aa367c04df0",
+      "rawSha256": "6d980f954a727409aaf8550a0559c9d21ddba78fb22d45ede091229a88088f38",
       "document": {
         "leagues": [
           {
@@ -68889,14 +68889,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Bengals defensive tackle Dexter Lawrence had some simple advice for Joe Burrow as the franchise quarterback prepared to take the field with Cincinnati trailing the Tennessee Titans by a touchdown in the fourth quarter.",
                     "shortLinkText": "Joe Burrow throws 5 TD passes, then runs for score in OT as Bengals rally for 43-36 win over Titans"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -72484,14 +72484,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 The Jacksonville Jaguars' latest home blowout gave them a three-game lead in the AFC South \u2014 and put them in a spot they haven't been in since 1999.",
                     "shortLinkText": "Jaguars deliver big plays on both sides of the ball in 42-7 romp over rebuilding Colts"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -75471,14 +75471,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Jeffery Simmons ran out of the tunnel for the first time since joining the Chicago Bears with a new uniform, orange sleeves and a wide smile as he welcomed the move that put right into contention...",
                     "shortLinkText": "Caleb Williams and Jeffery Simmons lead the Bears past the Seahawks 34-17"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -75561,9 +75561,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=9&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.347Z",
-      "documentSha256": "1f19a312f7b1ed25b3b7d0632b504b20c846c4e73c2fd5164ab7125cecb59827",
-      "rawSha256": "dabff420d9a8527b2ffac3cb7511e5595f601624e16f1940658fcff5073e946a",
+      "checkedAt": "2026-12-20T16:50:08.097Z",
+      "documentSha256": "7a58e0116e0fff1919a032deb91997453559966fad4af884ea4905877716348f",
+      "rawSha256": "8fbff048e7b02d89434c7d1b3a29df1aa77fd2aa63ff8e2981c0c891281aa4d6",
       "document": {
         "leagues": [
           {
@@ -77632,14 +77632,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 With the Dallas Cowboys trailing by three points and on the verge of yet another fourth-quarter collapse, Dak Prescott needed 29 seconds to bail them out.",
                     "shortLinkText": "Javonte Williams' late TD run helps Cowboys avoid another 4th-quarter collapse and beat Colts 27-23"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -84211,14 +84211,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Caleb Williams and the Chicago Bears played one of their worst games of the season \u2014 and won.",
                     "shortLinkText": "Williams connects with Loveland to set up Santos' winning field goal as Bears edge Buccaneers 27-24"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -84918,9 +84918,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=10&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.444Z",
-      "documentSha256": "0b917428229d6290afddefc2245a6fc027f2e09a0a3c3ac3f9fc349383883fa5",
-      "rawSha256": "95d1533ccdd737e3441dca0899f5f8c13e18e26096caa88154534bddae4cd969",
+      "checkedAt": "2026-12-20T16:50:08.188Z",
+      "documentSha256": "6c6fb64edd6e3aa1f7386b4f418ada0810ecbe5f4e2a0b4c66d4c9439ea8bba7",
+      "rawSha256": "738e2f98e823d529847c95fe6ae4cd7af2b78ecf0c10cf2675b9af6b35b82833",
       "document": {
         "leagues": [
           {
@@ -87037,14 +87037,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Some new names had the Kansas City Chiefs looking very young \u2014 and very strong.",
                     "shortLinkText": "Mahomes throws 5 TD passes and rookie Johnson runs for 101 yards as Chiefs overwhelm Falcons 35-13"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -89425,14 +89425,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 The Indianapolis Colts got the respite they needed.",
                     "shortLinkText": "Colts' struggling offense does just enough to beat Dolphins 24-22 and snap 5-game skid"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -93708,9 +93708,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=11&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.515Z",
-      "documentSha256": "3154697146d887b91c8893bbfde64990bd9b38d0972f963a4e8c96644d4a3ac5",
-      "rawSha256": "ea59cff309ac84e7bf89d6bbda5ef8f4ff8406622ba3572bffecae354ac8fa94",
+      "checkedAt": "2026-12-20T16:50:08.265Z",
+      "documentSha256": "8430e4f51bc88b030f68c98407ed8cccc0ec9cafe4d04d9f34464ac61089d508",
+      "rawSha256": "7f9045083bd8d746cf95e052ae7bf358729e35550b7ab20269352dd785f553de",
       "document": {
         "leagues": [
           {
@@ -96470,14 +96470,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 When one touchdown became two and three and so on, all the way to six, Dak Prescott said the conversation was the same for the offense of the Dallas Cowboys: Just keeping doing it.",
                     "shortLinkText": "Dak Prescott accounts for 5 TDs as the Cowboys roll to a 51-30 victory over the Titans"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -100649,14 +100649,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 After J.J. McCarthy and the New York Giants sputtered for much of the fourth quarter, Jaguars coach Liam Coen decided to kick a late field goal because he was confident Jacksonville would get the ball back with a chance to win.",
                     "shortLinkText": "Giants intercept Trevor Lawrence twice and hold on to beat the Jaguars 23-18"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -101951,9 +101951,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=12&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.619Z",
-      "documentSha256": "066fd633b9c3c45a816376f9cea8b5638944b61a7fa65c2e62d36508f2395ca8",
-      "rawSha256": "226c16b66f82b9de77ac8bfee57e48b1fd8e27b43939a2b3c865a6dcbc40a74e",
+      "checkedAt": "2026-12-20T16:50:08.329Z",
+      "documentSha256": "1110e013836e083596afb7d1a9e73f5b566de3145686ce2c35ca47bb24ed7452",
+      "rawSha256": "8499e1687f51265e160cadaab684dafec2ebc750d6ef1327bcd986e5e9ab23fa",
       "document": {
         "leagues": [
           {
@@ -102770,14 +102770,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 At some point, Blake Corum realized he should be getting weary while he ran the ball more times than anybody ever had during Sean McVay's 10 seasons in charge of the Los Angeles Rams.",
                     "shortLinkText": "Blake Corum leads Rams' dominant rushing attack in their 5th straight win, 26-13 over Packers"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -103367,14 +103367,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Caleb Williams took a shotgun snap, dropped back, looked left and threw a perfect pass to the back, right corner of the end zone where only Rome Odunze could catch it.",
                     "shortLinkText": "Caleb Williams' TD pass with 3 seconds left gives Bears 39-35 win over Lions"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -104561,14 +104561,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 After sharing top billing, Buffalo\u2019s Josh Allen and Kansas City\u2019s Patrick Mahomes proved no match for the elements in the latest showdown of...",
                     "shortLinkText": "Tyler Bass hits 57-yard field goal as time expires to lift Bills past Chiefs, 13-10"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -105158,14 +105158,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 The Pittsburgh Steelers weren't playing for embattled coach Mike McCarthy on Friday. They weren't necessarily playing for their season, either.",
                     "shortLinkText": "Inspired Steelers move on from Rodgers' exit with cathartic 27-5 win over sloppy Broncos"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -105755,14 +105755,14 @@
                     "region": "us"
                   }
                 ],
-                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 It was a relatively quiet day for Joe Burrow and Cincinnati's star-studded offense, at least by their lofty standards.",
                     "shortLinkText": "Joe Burrow and Boye Mafe help the Bengals knock off the Saints 19-9 in the rain"
                   }
-                ]
+                ],
+                "highlights": []
               }
             ],
             "links": [
@@ -111140,14 +111140,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Fernando Mendoza got his first victory as an NFL quarterback Sunday night with plenty of support from his Las Vegas teammates.",
                     "shortLinkText": "Mendoza gets 1st win as NFL quarterback as Raiders edge Browns 16-13, Watson injured late"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -111829,9 +111829,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.706Z",
-      "documentSha256": "5d04e01f16c2c0f52d71f09517f31efe1a58a4b6ee686d1fb244a10ce1f20853",
-      "rawSha256": "4b797db5fd76c997af8783764f78a54d5ad35ee08f14ceb527be3b29e17bae57",
+      "checkedAt": "2026-12-20T16:50:08.432Z",
+      "documentSha256": "921d331f0d7715907d1b2ebc0584821ea25bb4c36715083a5a3d79d60046ab36",
+      "rawSha256": "d143cd1e65e7777c82b1c884a0adce2fc709b04fa70b648b02eae7564f148a20",
       "document": {
         "leagues": [
           {
@@ -113347,14 +113347,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Jahmyr Gibbs couldn't do much to boost his hopes of remaining the NFL's rushing leader.",
                     "shortLinkText": "Gibbs runs for touchdown and Lions defense dominates in 20-12 win over reeling Falcons"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -115735,14 +115735,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Green Bay Packers coach Matt LaFleur was relieved \u2014 but not entirely pleased \u2014 by the way his team looked against a struggling New Orleans Saints team that has come under intense criticism from its own fans.",
                     "shortLinkText": "Jordan Love's 344 yards and 3 TDs lift the Packers over the reeling Saints, 33-20"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -119317,14 +119317,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 With the Patriots clinging to a two-point lead and their defense staring at Bills quarterback Josh Allen as he lined up less than a yard from the goal line, linebacker Christian Elliss knew what was coming.",
                     "shortLinkText": "DeVito throws 2 TD passes, Patriots stuff Allen at goal line to preserve 26-24 win over Bills"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -120633,9 +120633,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.738Z",
-      "documentSha256": "f07e500fcddf49b1ac1ed9b43562ef38444fe3fabf101740921693b784ccd931",
-      "rawSha256": "0f733ddc811f899b25894e3a3efe1fe4404d5b01b7386b76540c8e67738c20da",
+      "checkedAt": "2026-12-20T16:50:08.500Z",
+      "documentSha256": "3a5d167d1dafec70242d73f3799c72e84ff1069f4ed49568081ff9c7e3330d8d",
+      "rawSha256": "050487ca8ebf82b72520f1a09f672afca47210efadb03e65c112f7abf6bdf038",
       "document": {
         "leagues": [
           {
@@ -125706,14 +125706,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Jayden Daniels and the Washington Commanders have been trying to generate explosive plays for weeks. On Sunday against the Texans, those plays took an unexpected form.",
                     "shortLinkText": "Jayden Daniels and the Commanders lean on rushing attack to beat the Texans 22-19 in overtime"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -127498,14 +127498,14 @@
                     "region": "us"
                   }
                 ],
+                "highlights": [],
                 "headlines": [
                   {
                     "type": "Recap",
                     "description": "\u2014 Chargers coach Jim Harbaugh deflected questions about whether he should have made Shane Day the play-caller earlier in the season.",
                     "shortLinkText": "Justin Herbert accounts for 4 TDs as Chargers beat Raiders 41-18 in Shane Day's play-calling debut"
                   }
-                ],
-                "highlights": []
+                ]
               }
             ],
             "links": [
@@ -129978,9 +129978,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.771Z",
-      "documentSha256": "a7eecbb2b324f35e65f4876dd84fe488aa0bfe36a4ada40309b68cae7a889a79",
-      "rawSha256": "d506b62da8ecf14b1cbb7ac6b88e23fab28946013e3f919fc4e7c4bb8a0b8ae9",
+      "checkedAt": "2026-12-20T16:50:08.584Z",
+      "documentSha256": "b2f9f832f3bca73f5914e50f2504a3df972f92243b3c5ad57149d3c40486d694",
+      "rawSha256": "5b90be8e66628d95264790e286d36b64910a311d3406303162cfb94a62c8d9d8",
       "document": {
         "leagues": [
           {
@@ -133199,8 +133199,8 @@
                 },
                 "tickets": [
                   {
-                    "summary": "Tickets as low as $137",
-                    "numberAvailable": 1568,
+                    "summary": "Tickets as low as $138",
+                    "numberAvailable": 1317,
                     "links": [
                       {
                         "href": "https://www.vividseats.com/new-york-giants-tickets-east-rutherford-metlife-stadium-3-5-2027/production/6494180?wsUser=717"
@@ -133285,7 +133285,7 @@
                       "shortDisplayName": "ML",
                       "home": {
                         "close": {
-                          "odds": "-143",
+                          "odds": "-144",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -133317,7 +133317,7 @@
                       },
                       "away": {
                         "close": {
-                          "odds": "+121",
+                          "odds": "+122",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -134365,7 +134365,7 @@
                       "shortDisplayName": "ML",
                       "home": {
                         "close": {
-                          "odds": "-143",
+                          "odds": "-142",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -134397,7 +134397,7 @@
                       },
                       "away": {
                         "close": {
-                          "odds": "+121",
+                          "odds": "+120",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -135445,7 +135445,7 @@
                       "shortDisplayName": "ML",
                       "home": {
                         "close": {
-                          "odds": "-332",
+                          "odds": "-306",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -135477,7 +135477,7 @@
                       },
                       "away": {
                         "close": {
-                          "odds": "+268",
+                          "odds": "+249",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -135514,7 +135514,7 @@
                       "home": {
                         "close": {
                           "line": "-6.5",
-                          "odds": "-115",
+                          "odds": "-111",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -135548,7 +135548,7 @@
                       "away": {
                         "close": {
                           "line": "+6.5",
-                          "odds": "-104",
+                          "odds": "-108",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -137221,24 +137221,6 @@
                       "current": 99
                     },
                     "statistics": [],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "9-4"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "5-1"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "4-3"
-                      }
-                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -137359,6 +137341,24 @@
                             }
                           }
                         ]
+                      }
+                    ],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "9-4"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "5-1"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "4-3"
                       }
                     ]
                   }
@@ -138651,9 +138651,9 @@
                         }
                       ]
                     },
-                    "details": "HOU -4.5",
+                    "details": "HOU -3.5",
                     "overUnder": 40.5,
-                    "spread": -4.5,
+                    "spread": -3.5,
                     "awayTeamOdds": {
                       "favorite": false,
                       "underdog": true,
@@ -138685,7 +138685,7 @@
                       "shortDisplayName": "ML",
                       "home": {
                         "close": {
-                          "odds": "-204",
+                          "odds": "-205",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -138717,7 +138717,7 @@
                       },
                       "away": {
                         "close": {
-                          "odds": "+170",
+                          "odds": "+171",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -138753,8 +138753,8 @@
                       "shortDisplayName": "Spread",
                       "home": {
                         "close": {
-                          "line": "-4.5",
-                          "odds": "-102",
+                          "line": "-3.5",
+                          "odds": "-121",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -138762,7 +138762,7 @@
                               "desktop",
                               "bets"
                             ],
-                            "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118015%3Foutcomes%3D0HC84695448N450_1",
+                            "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118015%3Foutcomes%3D0HC84695448N350_1",
                             "text": "Home Point Spread",
                             "shortText": "Home Point Spread",
                             "isExternal": true,
@@ -138775,7 +138775,7 @@
                                 "gameId": 401873132,
                                 "betSide": "none",
                                 "betType": "straight",
-                                "betDetails": "Spread:HOU-4.5"
+                                "betDetails": "Spread:HOU-3.5"
                               }
                             }
                           }
@@ -138787,8 +138787,8 @@
                       },
                       "away": {
                         "close": {
-                          "line": "+4.5",
-                          "odds": "-118",
+                          "line": "+3.5",
+                          "odds": "+101",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -138796,7 +138796,7 @@
                               "desktop",
                               "bets"
                             ],
-                            "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118015%3Foutcomes%3D0HC84695448P450_3",
+                            "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F34118015%3Foutcomes%3D0HC84695448P350_3",
                             "text": "Away Point Spread",
                             "shortText": "Away Point Spread",
                             "isExternal": true,
@@ -138809,7 +138809,7 @@
                                 "gameId": 401873132,
                                 "betSide": "none",
                                 "betType": "straight",
-                                "betDetails": "Spread:JAX+4.5"
+                                "betDetails": "Spread:JAX+3.5"
                               }
                             }
                           }
@@ -138826,7 +138826,7 @@
                       "over": {
                         "close": {
                           "line": "o40.5",
-                          "odds": "-104",
+                          "odds": "-108",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -138860,7 +138860,7 @@
                       "under": {
                         "close": {
                           "line": "u40.5",
-                          "odds": "-115",
+                          "odds": "-111",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -145301,116 +145301,6 @@
                     "region": "us"
                   }
                 ],
-                "headlines": [
-                  {
-                    "type": "Recap",
-                    "description": "\u2014 After reaching 100th regular-season victories with his 13th four-TD passing outing and clinching the Buffalo Bills their sixth division title in seven years, Josh Allen couldn\u2019t be bothered with the...",
-                    "shortLinkText": "Josh Allen throws 4 TD passes and Bills clinch AFC East with 34-28 win over Chicago Bears",
-                    "video": [
-                      {
-                        "id": 50834795,
-                        "source": "espn",
-                        "headline": "Chicago Bears vs. Buffalo Bills: Game Highlights",
-                        "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/9bd060c95f5248f99f81d36cf973b8711437/9bd060c95f5248f99f81d36cf973b8711437.jpg",
-                        "duration": 58,
-                        "tracking": {
-                          "coverageType": "Final Game Highlight",
-                          "leagueName": "NFL",
-                          "program": "espnnfl",
-                          "sportName": "football",
-                          "trackingId": "dm_20261220_NFL_chicago_bears_vs_buffalo_bills_game_highlights",
-                          "trackingName": "NFL_One-Play (Chicago Bears vs. Buffalo Bills: Game Highlights) 2026/12/20 ESHEET"
-                        },
-                        "deviceRestrictions": {
-                          "devices": [
-                            "settop",
-                            "tablet",
-                            "handset",
-                            "ipad",
-                            "desktop"
-                          ],
-                          "type": "whitelist"
-                        },
-                        "links": {
-                          "api": {
-                            "artwork": {
-                              "href": "https://artwork.api.espn.com/artwork/collections/media/cc403c87-1ed7-406f-b37f-376548a8cdab"
-                            },
-                            "self": {
-                              "href": "https://content.core.api.espn.com/v1/video/clips/50834795"
-                            }
-                          },
-                          "mobile": {
-                            "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cc403c87-1ed7-406f-b37f-376548a8cdab/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50834795/game-highlights",
-                            "alert": {
-                              "href": "https://m.espn.com/general/video/videoAlert?vid=50834795"
-                            },
-                            "progressiveDownload": {
-                              "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cc403c87-1ed7-406f-b37f-376548a8cdab/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50834795/game-highlights"
-                            },
-                            "source": {
-                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
-                            },
-                            "streaming": {
-                              "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cc403c87-1ed7-406f-b37f-376548a8cdab/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50834795/game-highlights"
-                            }
-                          },
-                          "source": {
-                            "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4",
-                            "HD": {
-                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
-                            },
-                            "HLS": {
-                              "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8",
-                              "9x16": {
-                                "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
-                              },
-                              "HD": {
-                                "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
-                              },
-                              "cmaf": {
-                                "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8",
-                                "9x16": {
-                                  "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
-                                },
-                                "cmb": {
-                                  "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
-                                }
-                              },
-                              "cmb": {
-                                "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
-                              },
-                              "shield": {
-                                "href": "https://watch.auth.api.espn.com/video/auth/media/cc403c87-1ed7-406f-b37f-376548a8cdab/asset"
-                              }
-                            },
-                            "flash": {
-                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
-                            },
-                            "full": {
-                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
-                            },
-                            "mezzanine": {
-                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
-                            }
-                          },
-                          "sportscenter": {
-                            "href": "sportscenter://x-callback-url/showVideo?videoID=50834795&videoDSI=a03b49f846d2c"
-                          },
-                          "web": {
-                            "href": "https://www.espn.com/video/clip/_/id/50834795/game-highlights",
-                            "self": {
-                              "href": "https://www.espn.com/video/clip/_/id/50834795/game-highlights",
-                              "dsi": {
-                                "href": "https://www.espn.com/video/clip?id=a03b49f846d2c"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  }
-                ],
                 "highlights": [
                   {
                     "id": 50834795,
@@ -145527,6 +145417,116 @@
                       "trackingId": "dm_20261220_NFL_chicago_bears_vs_buffalo_bills_game_highlights",
                       "trackingName": "NFL_One-Play (Chicago Bears vs. Buffalo Bills: Game Highlights) 2026/12/20 ESHEET"
                     }
+                  }
+                ],
+                "headlines": [
+                  {
+                    "type": "Recap",
+                    "description": "\u2014 After reaching 100th regular-season victories with his 13th four-TD passing outing and clinching the Buffalo Bills their sixth division title in seven years, Josh Allen couldn\u2019t be bothered with the...",
+                    "shortLinkText": "Josh Allen throws 4 TD passes and Bills clinch AFC East with 34-28 win over Chicago Bears",
+                    "video": [
+                      {
+                        "id": 50834795,
+                        "source": "espn",
+                        "headline": "Chicago Bears vs. Buffalo Bills: Game Highlights",
+                        "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/9bd060c95f5248f99f81d36cf973b8711437/9bd060c95f5248f99f81d36cf973b8711437.jpg",
+                        "duration": 58,
+                        "tracking": {
+                          "coverageType": "Final Game Highlight",
+                          "leagueName": "NFL",
+                          "program": "espnnfl",
+                          "sportName": "football",
+                          "trackingId": "dm_20261220_NFL_chicago_bears_vs_buffalo_bills_game_highlights",
+                          "trackingName": "NFL_One-Play (Chicago Bears vs. Buffalo Bills: Game Highlights) 2026/12/20 ESHEET"
+                        },
+                        "deviceRestrictions": {
+                          "devices": [
+                            "settop",
+                            "tablet",
+                            "handset",
+                            "ipad",
+                            "desktop"
+                          ],
+                          "type": "whitelist"
+                        },
+                        "links": {
+                          "api": {
+                            "artwork": {
+                              "href": "https://artwork.api.espn.com/artwork/collections/media/cc403c87-1ed7-406f-b37f-376548a8cdab"
+                            },
+                            "self": {
+                              "href": "https://content.core.api.espn.com/v1/video/clips/50834795"
+                            }
+                          },
+                          "mobile": {
+                            "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cc403c87-1ed7-406f-b37f-376548a8cdab/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50834795/game-highlights",
+                            "alert": {
+                              "href": "https://m.espn.com/general/video/videoAlert?vid=50834795"
+                            },
+                            "progressiveDownload": {
+                              "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cc403c87-1ed7-406f-b37f-376548a8cdab/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50834795/game-highlights"
+                            },
+                            "source": {
+                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
+                            },
+                            "streaming": {
+                              "href": "https://watch.auth.api.espn.com/video/auth/brightcove/cc403c87-1ed7-406f-b37f-376548a8cdab/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50834795/game-highlights"
+                            }
+                          },
+                          "source": {
+                            "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4",
+                            "HD": {
+                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
+                            },
+                            "HLS": {
+                              "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8",
+                              "9x16": {
+                                "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
+                              },
+                              "HD": {
+                                "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
+                              },
+                              "cmaf": {
+                                "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8",
+                                "9x16": {
+                                  "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
+                                },
+                                "cmb": {
+                                  "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
+                                }
+                              },
+                              "cmb": {
+                                "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871/playlist.m3u8"
+                              },
+                              "shield": {
+                                "href": "https://watch.auth.api.espn.com/video/auth/media/cc403c87-1ed7-406f-b37f-376548a8cdab/asset"
+                              }
+                            },
+                            "flash": {
+                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
+                            },
+                            "full": {
+                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
+                            },
+                            "mezzanine": {
+                              "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1220/9bd060c9-5f52-48f9-9f81-d36cf973b871/9bd060c9-5f52-48f9-9f81-d36cf973b871.mp4"
+                            }
+                          },
+                          "sportscenter": {
+                            "href": "sportscenter://x-callback-url/showVideo?videoID=50834795&videoDSI=a03b49f846d2c"
+                          },
+                          "web": {
+                            "href": "https://www.espn.com/video/clip/_/id/50834795/game-highlights",
+                            "self": {
+                              "href": "https://www.espn.com/video/clip/_/id/50834795/game-highlights",
+                              "dsi": {
+                                "href": "https://www.espn.com/video/clip?id=a03b49f846d2c"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
                   }
                 ]
               }
@@ -146737,9 +146737,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.816Z",
-      "documentSha256": "6958fa5d5dba1f8eb476d9c81acc7053aed669121f25ee6d99b958b781544950",
-      "rawSha256": "e2fa5106af64b62bfe1f1aeebfe19517db7674d4fa89aab27e01392b6862bb40",
+      "checkedAt": "2026-12-20T16:50:08.621Z",
+      "documentSha256": "0091f2055f32c6754fb8bfa01a909431f0cd1934120af1046afd8898615b6ce0",
+      "rawSha256": "f814f68c50a4568885ce4dad19fc1a7b3e705ada9b156148cc22b15f6aaf2661",
       "document": {
         "leagues": [
           {
@@ -148904,7 +148904,7 @@
                       "shortDisplayName": "ML",
                       "home": {
                         "close": {
-                          "odds": "-229",
+                          "odds": "-228",
                           "link": {
                             "language": "en-US",
                             "rel": [
@@ -149349,6 +149349,24 @@
                       "current": 99
                     },
                     "statistics": [],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "10-3"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "6-0"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "4-3"
+                      }
+                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -149470,24 +149488,6 @@
                           }
                         ]
                       }
-                    ],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "10-3"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "6-0"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "4-3"
-                      }
                     ]
                   },
                   {
@@ -149600,6 +149600,24 @@
                       "current": 99
                     },
                     "statistics": [],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "12-2"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "6-1"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "6-1"
+                      }
+                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -149720,24 +149738,6 @@
                             }
                           }
                         ]
-                      }
-                    ],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "12-2"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "6-1"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "6-1"
                       }
                     ]
                   }
@@ -163393,6 +163393,24 @@
                       "current": 99
                     },
                     "statistics": [],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "10-3"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "7-1"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "3-2"
+                      }
+                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -163514,24 +163532,6 @@
                           }
                         ]
                       }
-                    ],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "10-3"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "7-1"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "3-2"
-                      }
                     ]
                   },
                   {
@@ -163644,6 +163644,24 @@
                       "current": 99
                     },
                     "statistics": [],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "7-5-1"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "4-3"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "3-2-1"
+                      }
+                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -163764,24 +163782,6 @@
                             }
                           }
                         ]
-                      }
-                    ],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "7-5-1"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "4-3"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "3-2-1"
                       }
                     ]
                   }
@@ -164368,9 +164368,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.919Z",
-      "documentSha256": "5083dde8b697546d87641e990e57af6a2203e007fcac205937fe706a251e4fb5",
-      "rawSha256": "d9147301216b24e5cee589ffa86655a3f538257eb4a2310ec9b9d7b365834509",
+      "checkedAt": "2026-12-20T16:50:08.687Z",
+      "documentSha256": "4592c11645ca06b7bb8ae24b0355cc5836f8e2c0861600d62be78f57ceb1f87b",
+      "rawSha256": "a70f38ecd1e632b1611968f0ffc7e0a976fe003314726cc6c31c6681eb8e10b8",
       "document": {
         "leagues": [
           {
@@ -166130,7 +166130,7 @@
                 "tickets": [
                   {
                     "summary": "Tickets as low as $124",
-                    "numberAvailable": 1907,
+                    "numberAvailable": 1895,
                     "links": [
                       {
                         "href": "https://www.vividseats.com/new-england-patriots-tickets-foxborough-gillette-stadium-3-2-2027/production/6492604?wsUser=717"
@@ -169576,24 +169576,6 @@
                       "current": 99
                     },
                     "statistics": [],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "4-9"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "2-4"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "2-5"
-                      }
-                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -169714,6 +169696,24 @@
                             }
                           }
                         ]
+                      }
+                    ],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "4-9"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "2-4"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "2-5"
                       }
                     ]
                   }
@@ -170638,7 +170638,7 @@
                 "tickets": [
                   {
                     "summary": "Tickets as low as $31",
-                    "numberAvailable": 8915,
+                    "numberAvailable": 8890,
                     "links": [
                       {
                         "href": "https://www.vividseats.com/dallas-cowboys-tickets-arlington-att-stadium-3-3-2026/production/6489518?wsUser=717"
@@ -176842,9 +176842,9 @@
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=18&limit=100",
-      "checkedAt": "2026-12-20T16:45:43.997Z",
-      "documentSha256": "60adf1fd33feb382b35b32741210979e269fb08fd8bfd8f70fabcfd8f41f2a1d",
-      "rawSha256": "b56f0fefa1e3eb4fb4a46d49def013ed264ca2ab50c2e50481555aed67500245",
+      "checkedAt": "2026-12-20T16:50:08.901Z",
+      "documentSha256": "2eb1d3fb285aeae7531bfe7ef433d14e7276061737e35b674b524c35961ec398",
+      "rawSha256": "69227d1fa8e561e013f334e2e044e4e7198a959ba3b2cb2688097d98c2794c38",
       "document": {
         "leagues": [
           {
@@ -180273,24 +180273,6 @@
                       "current": 99
                     },
                     "statistics": [],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "4-9"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "2-4"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "2-5"
-                      }
-                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -180411,6 +180393,24 @@
                             }
                           }
                         ]
+                      }
+                    ],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "4-9"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "2-4"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "2-5"
                       }
                     ]
                   },
@@ -184994,6 +184994,24 @@
                       "current": 99
                     },
                     "statistics": [],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "4-10"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "2-6"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "2-4"
+                      }
+                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -185114,24 +185132,6 @@
                             }
                           }
                         ]
-                      }
-                    ],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "4-10"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "2-6"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "2-4"
                       }
                     ]
                   }
@@ -188719,24 +188719,6 @@
                       "current": 99
                     },
                     "statistics": [],
-                    "records": [
-                      {
-                        "name": "overall",
-                        "abbreviation": "Any",
-                        "type": "total",
-                        "summary": "2-11"
-                      },
-                      {
-                        "name": "Home",
-                        "type": "home",
-                        "summary": "1-5"
-                      },
-                      {
-                        "name": "Road",
-                        "type": "road",
-                        "summary": "1-6"
-                      }
-                    ],
                     "leaders": [
                       {
                         "name": "passingLeader",
@@ -188857,6 +188839,24 @@
                             }
                           }
                         ]
+                      }
+                    ],
+                    "records": [
+                      {
+                        "name": "overall",
+                        "abbreviation": "Any",
+                        "type": "total",
+                        "summary": "2-11"
+                      },
+                      {
+                        "name": "Home",
+                        "type": "home",
+                        "summary": "1-5"
+                      },
+                      {
+                        "name": "Road",
+                        "type": "road",
+                        "summary": "1-6"
                       }
                     ]
                   }
@@ -189074,7 +189074,7 @@
     },
     {
       "url": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&level=3",
-      "checkedAt": "2026-12-20T16:45:44.246Z",
+      "checkedAt": "2026-12-20T16:50:09.158Z",
       "documentSha256": "f560754cdb1479b57ab45cfdc03cbe770a0cb601d5abae0de19aae675ed5e76b",
       "rawSha256": "404f9a6c2b2875511824faf1c1f105380bc689b9f9c3c4038cf5721cffdd5aa8",
       "document": {
