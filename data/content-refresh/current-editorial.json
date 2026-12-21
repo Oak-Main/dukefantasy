@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-20T21:44:51.903Z",
+  "compiledAt": "2026-12-20T23:54:02.565Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7885,8 +7885,8 @@
   "moduleSources": {
     "schedule": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T21:44:51.903Z",
-      "compiledAt": "2026-12-20T21:44:51.903Z"
+      "fetchedAt": "2026-12-20T23:54:02.565Z",
+      "compiledAt": "2026-12-20T23:54:02.565Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -7910,8 +7910,8 @@
     },
     "inactives": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-20T20:10:58Z",
-      "compiledAt": "2026-12-20T20:14:09.453Z"
+      "fetchedAt": "2026-12-20T23:53:13.636Z",
+      "compiledAt": "2026-12-20T23:54:02.565Z"
     }
   },
   "inactives": [
@@ -9882,6 +9882,86 @@
       "sources": [
         "https://www.nfl.com/news/nfl-week-15-inactives-players-ruled-out-sunday-2026-season",
         "https://thesportswire.net/nfl/inactives/#2026-15-dal-lar"
+      ]
+    },
+    {
+      "gameId": "401873138",
+      "week": 15,
+      "teamSlug": "detroit-lions",
+      "publishedAt": "2026-12-20T23:50:06.887Z",
+      "checkedAt": "2026-12-20T23:51:48.304Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Isiah Pacheco",
+          "designation": "inactive"
+        },
+        {
+          "name": "Sione Vaki",
+          "designation": "inactive"
+        },
+        {
+          "name": "Blake Miller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Devin Cochran",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tyler Lacy",
+          "designation": "inactive"
+        },
+        {
+          "name": "DeAndre Carter",
+          "designation": "inactive"
+        },
+        {
+          "name": "Ennis Rakestraw Jr.",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.detroitlions.com/news/inactives-lions-at-vikings-vaki-pacheco-miller",
+        "https://thesportswire.net/nfl/inactives/#2026-15-det-min"
+      ]
+    },
+    {
+      "gameId": "401873138",
+      "week": 15,
+      "teamSlug": "minnesota-vikings",
+      "publishedAt": "2026-12-20T23:50:38.794Z",
+      "checkedAt": "2026-12-20T23:53:13.636Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Jakobe Thomas",
+          "designation": "inactive"
+        },
+        {
+          "name": "Carson Wentz",
+          "designation": "inactive"
+        },
+        {
+          "name": "Max Brosmer",
+          "designation": "emergency_qb"
+        },
+        {
+          "name": "Josh Ross",
+          "designation": "inactive"
+        },
+        {
+          "name": "Keshawn Banks",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jeshaun Jones",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.vikings.com/news/inactives-detroit-lions-2026-week-15",
+        "https://thesportswire.net/nfl/inactives/#2026-15-det-min"
       ]
     }
   ],
