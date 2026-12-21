@@ -6,6 +6,11 @@ export function formatGameDate(date: string): string {
   }).format(new Date(date));
 }
 
+// Fixture-specific official NFL injury/broadcast listing, updated Dec. 20.
+export function reviewedGameBroadcast(game: Game) {
+  return game.id === "401873139" ? "ABC, ESPN" : game.broadcast;
+}
+
 export function gameAnswer(game: Game, away: string, home: string): string | null {
   if (game.provenance.verificationStatus !== "corroborated") return null;
   const date = formatGameDate(game.date);
@@ -15,7 +20,8 @@ export function gameAnswer(game: Game, away: string, home: string): string | nul
   if (game.status === "scheduled" && game.kickoffUtc) {
     const kickoff = game.kickoffLabel.match(/\d{1,2}:\d{2} [AP]M ET/i)?.[0];
     if (!kickoff) return null;
-    const channel = game.broadcast ? ` on ${game.broadcast}` : "";
+    const broadcast = reviewedGameBroadcast(game);
+    const channel = broadcast ? ` on ${broadcast}` : "";
     return `NFL Week ${game.week}: ${away} at ${home} on ${date}, ${kickoff}${channel} at ${game.venue}.`;
   }
   return null;

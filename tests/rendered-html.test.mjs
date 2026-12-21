@@ -566,6 +566,24 @@ test("Week 15 final and dated team announcements agree across the home, game and
   assert.match(bills, /nfl.com\/games\/bears-at-bills-2026-reg-15/);
 });
 
+test("Dec. 20 Patriots injury designations and game-specific official TV listing render without starter inference", async () => {
+  const matchup = (await (await fetchRoute("/games/401873139")).text()).replaceAll("<!-- -->", "");
+  const injuries = (await (await fetchRoute("/injuries")).text()).replaceAll("<!-- -->", "");
+  for (const html of [matchup, injuries]) {
+    const card = html.match(/<section[^>]+id="week15-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    assert.match(card, /dateTime="2026-12-20">Dec\. 20<\/time>/i);
+    assert.match(card, /TreVeyon Henderson · <strong>Out<\/strong>/);
+    assert.match(card, /Drake Maye · <strong>Out<\/strong>/);
+    assert.match(card, /Tommy DeVito · <strong>Questionable<\/strong>/);
+    assert.match(card, /not the official game-day inactive list or a starting-quarterback announcement/);
+    assert.match(card, /week-15-injury-report-patriots-at-chiefs/);
+    assert.match(card, /nfl-week-15-injury-report-2026-season/);
+  }
+  assert.match(matchup, /ABC, ESPN/);
+  const unrelated = await (await fetchRoute("/games/401873138")).text();
+  assert.doesNotMatch(unrelated, /TreVeyon Henderson ·/);
+});
+
 test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
