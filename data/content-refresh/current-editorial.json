@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-21T00:32:33.557Z",
+  "compiledAt": "2026-12-21T04:22:23.599Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7885,8 +7885,8 @@
   "moduleSources": {
     "schedule": {
       "sourceAsOf": "2026-12-20",
-      "fetchedAt": "2026-12-21T00:32:33.557Z",
-      "compiledAt": "2026-12-21T00:32:33.557Z"
+      "fetchedAt": "2026-12-21T04:22:23.599Z",
+      "compiledAt": "2026-12-21T04:22:23.599Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
