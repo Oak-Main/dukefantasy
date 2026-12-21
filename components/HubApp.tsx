@@ -29,7 +29,7 @@ import { byeTeams, editionGames, refreshWeek } from "@/lib/content-refresh";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGames } from "@/lib/homepage-data";
 import { applyLivePatch, patchGames } from "@/lib/live-scoreboard";
-import { gameAnswer } from "@/lib/game-answer";
+import { gameAnswer, reviewedGameBroadcast } from "@/lib/game-answer";
 import { getRosterPlayerBySlug } from "@/lib/player-records";
 import {
   continuousWeeks,
@@ -56,7 +56,7 @@ import { InjuryReportPage } from "./injury-report-page";
 import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants-status";
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
-import { Week15Availability } from "./week15-availability";
+import { Week15Availability, patriotsLeagueSource } from "./week15-availability";
 import { GameDayInactiveLists } from "./game-day-inactive-lists";
 import { ConfirmedPlayoffClinches } from "./confirmed-playoff-clinches";
 import { FantasyDeskPage } from "./fantasy-desk-page";
@@ -605,7 +605,8 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   // rest of the page stays dataset-backed.
   const feature = getFeatureEdition(bakedGame.id);
   const reviewedFinal = feature && bakedGame.status === "final" && bakedGame.provenance.verificationStatus === "corroborated";
-  const game = reviewedFinal ? bakedGame : applyLivePatch(bakedGame, patches.get(bakedGame.id));
+  const sourceGame = reviewedFinal ? bakedGame : applyLivePatch(bakedGame, patches.get(bakedGame.id));
+  const game = sourceGame.id === "401873139" ? { ...sourceGame, broadcast: reviewedGameBroadcast(sourceGame) } : sourceGame;
   const away = teamFor(game.awayTeamId);
   const home = teamFor(game.homeTeamId);
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
@@ -679,6 +680,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
                   <a href={url}>{new URL(url).hostname === "site.api.espn.com" ? "ESPN scoreboard" : new URL(url).pathname.startsWith("/games/") ? "NFL game center" : "NFL schedule"}</a>
                 </span>
               ))}
+              {game.id === "401873139" && <> · <a href={patriotsLeagueSource}>NFL injury and broadcast listing (Dec. 20)</a></>}
             </p>
           )}
         </section>

@@ -1,4 +1,8 @@
-export const week15AvailabilityDate = "2026-12-18";
+export const week15AvailabilityDate = "2026-12-20";
+const fridayAvailabilityDate = "2026-12-18";
+const patriotsGameId = "401873139";
+const patriotsSource = "https://www.patriots.com/news/week-15-injury-report-patriots-at-chiefs";
+export const patriotsLeagueSource = "https://www.nfl.com/news/nfl-week-15-injury-report-2026-season";
 
 const sfGameId = "401873124";
 const jaxGameId = "401873132";
@@ -9,18 +13,33 @@ const jaxSource = "https://www.jaguars.com/news/friday-news-lawrence-out-sunday"
 export function Week15Availability({ gameId, teamFilter = "" }: { gameId?: string; teamFilter?: string }) {
   const showSanFrancisco = (!gameId || gameId === sfGameId) && (!teamFilter || teamFilter === "san-francisco-49ers");
   const showJacksonville = (!gameId || gameId === jaxGameId) && (!teamFilter || teamFilter === "jacksonville-jaguars");
-  if (gameId && !showSanFrancisco && !showJacksonville) return null;
+  const showPatriots = (!gameId || gameId === patriotsGameId) && (!teamFilter || teamFilter === "new-england-patriots");
+  if (gameId && !showSanFrancisco && !showJacksonville && !showPatriots) return null;
 
   return (
     <section className="apex-container db-section" id="week15-availability" aria-labelledby="week15-availability-title">
       <h2 id="week15-availability-title">Week 15 team availability and injury updates</h2>
-      <p>Selected team announcements for December 17 and 18. Each game-day status and postgame update carries its own date.</p>
-      {!showSanFrancisco && !showJacksonville && <p>No selected Week 15 team update for this team.</p>}
+      <p>Selected team announcements for December 17–20. Each injury designation, game-day status and postgame update carries its own date.</p>
+      {!showSanFrancisco && !showJacksonville && !showPatriots && <p>No selected Week 15 team update for this team.</p>}
       <div className="research-card-grid">
+        {showPatriots && (
+          <article className="research-card">
+            <h3>{gameId ? "Patriots at Chiefs" : <a href={"/games/" + patriotsGameId}>Patriots at Chiefs</a>}</h3>
+            <h4><time dateTime={week15AvailabilityDate}>Dec. 20</time> updated injury designations</h4>
+            <ul>
+              <li>TreVeyon Henderson · <strong>Out</strong> (illness; downgraded Dec. 20).</li>
+              <li>Drake Maye · <strong>Out</strong> (fibula; designated Dec. 19).</li>
+              <li>Tommy DeVito · <strong>Questionable</strong> (chest; designated Dec. 19).</li>
+            </ul>
+            <p>These are dated pregame injury designations, not the official game-day inactive list or a starting-quarterback announcement.</p>
+            <p>Monday, Dec. 21 at 8:15 p.m. ET / 5:15 p.m. PT on ABC and ESPN, per the NFL.</p>
+            <p><a href={patriotsSource}>Patriots’ official injury report</a> · <a href={patriotsLeagueSource}>NFL Week 15 injury and broadcast listings</a></p>
+          </article>
+        )}
         {showJacksonville && (
           <article className="research-card">
             <h3>{gameId ? "Jaguars at Texans" : <a href={"/games/" + jaxGameId}>Jaguars at Texans</a>}</h3>
-            <h4><time dateTime={week15AvailabilityDate}>Dec. 18</time> team announcement</h4>
+            <h4><time dateTime={fridayAvailabilityDate}>Dec. 18</time> team announcement</h4>
             <ul>
               <li>Trevor Lawrence · <strong>Out</strong> (concussion).</li>
               <li>Quinn Ewers · <strong>Confirmed starter</strong> at quarterback.</li>
@@ -38,7 +57,7 @@ export function Week15Availability({ gameId, teamFilter = "" }: { gameId?: strin
               <li>Deebo Samuel Sr. · <strong>Active</strong></li>
             </ul>
             <p><a href={sfActiveSource}>49ers’ Thursday game-day announcement</a></p>
-            <h4><time dateTime={week15AvailabilityDate}>Dec. 18</time> postgame injury update</h4>
+            <h4><time dateTime={fridayAvailabilityDate}>Dec. 18</time> postgame injury update</h4>
             <ul>
               <li>Mike Evans · Left Achilles tendinitis. Kyle Shanahan reported there was no tear.</li>
               <li>Deebo Samuel Sr. · Shoulder injury remains under evaluation.</li>
