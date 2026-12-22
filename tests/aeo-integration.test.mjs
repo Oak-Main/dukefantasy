@@ -146,7 +146,7 @@ test("compiled HTML pages expose Link alternate Markdown on mirrored routes only
     assert.match(res.headers.get("vary") ?? "", /\bAccept\b/i, route);
     const html = await res.text();
     assert.match(html, new RegExp(`<article id="${articleId}"`), route);
-    assert.match(html, /Last updated:\s*2026-12-14/, route);
+    assert.match(html, /Last updated:\s*2026-12-22/, route);
     assert.match(html, /class="aeo-bluf"/, route);
     assert.match(html, /aria-label="Key facts"/, route);
     assert.doesNotMatch(html, /toolautosubmit/i, route);

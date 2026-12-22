@@ -9,7 +9,7 @@
 
 import { brand, environment } from "./config.ts";
 
-export const AEO_LAST_UPDATED = "2026-12-14";
+export const AEO_LAST_UPDATED = "2026-12-22";
 export const AEO_PUBLISHER_NAME = "Oak and Main Developers LLC";
 export const AEO_ORIGIN = environment.siteUrl.replace(/\/$/, "");
 
@@ -54,7 +54,7 @@ export interface AeoPageGuide {
 }
 
 export const PRIMARY_NFL_SOURCES = {
-  nflSchedules: "https://www.nfl.com/schedules/2026/by-week/week-14",
+  nflSchedules: "https://www.nfl.com/schedules/2026/by-week/week-16",
   nflInjuries: "https://www.nfl.com/injuries/",
   nflStandings: "https://www.nfl.com/standings/",
   nflTransactions: "https://www.nfl.com/transactions/",
@@ -117,7 +117,7 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
   heading: "Duke Fantasy 2026 NFL Reference & Fantasy Scoring Guide",
   lastUpdated: AEO_LAST_UPDATED,
   changelog:
-    "Updated for the 2026 NFL Week 14 schedule edition with verified scoring-format comparisons and explicit publication boundaries.",
+    "Updated for the 2026 NFL Week 16 schedule edition with verified scoring-format comparisons and explicit publication boundaries.",
   bluf:
     "Duke Fantasy (dukefantasy.com) is an independent NFL schedule, scoreboard, injury-archive, and fantasy reference utility operated by Oak and Main Developers LLC covering all 32 NFL teams across the 272-game 2026 regular season. Duke Fantasy is not affiliated with or endorsed by the NFL, the NFLPA, any NFL franchise, or any sportsbook. Every scoreboard, standings table, injury ledger, and fantasy desk module carries its own verification date, runs in Clean Mode by default, and never fabricates live scores, injury clearances, or guaranteed projections.",
   keyFacts: [
@@ -154,7 +154,7 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
         "NFL fantasy football scoring rules change weekly lineup decisions by shifting how much value receptions, rushing yards, and passing touchdowns carry relative to total scrimmage output. Full PPR awards 1.0 point per reception to elevate high-target pass catchers, Half-PPR awards 0.5 points per reception to balance yardage with catch volume, and Standard Non-PPR awards 0 points per reception to emphasize rushing workload and touchdowns. Passing touchdown weight (4-point versus 6-point) and TE-Premium bonuses (1.5 points per tight end catch) further reshape quarterback and flex hierarchies across redraft leagues.",
       table: NFL_SCORING_FORMATS_TABLE,
       links: [
-        { label: "Review Week 14 Fantasy Desk coverage & status", href: "/fantasy-desk" },
+        { label: "Review Week 16 Fantasy Desk coverage & status", href: "/fantasy-desk" },
         { label: "Inspect the DFS published-pick accountability ledger", href: "/dfs" },
       ],
     },
@@ -162,7 +162,7 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
       id: "when-to-use-duke-fantasy",
       heading: "When to Use Duke Fantasy vs. Official NFL & League Host Sources",
       lead:
-        "Use DukeFantasy.com if you want a fast, ad-free, source-dated NFL command center covering all 32 teams, weekly Eastern kickoff schedules, corroborated finals, archived injury ledgers, and Half-PPR fantasy reference boards in Clean Mode without wagering offers or fabricated projections. Confirm official inactive lists 90 minutes before kickoff directly via NFL.com and your fantasy league host scoring rules before locking weekly lineups if you are making last-minute start/sit changes, managing custom decimal or bonus scoring settings, or verifying breaking practice designations and flex-schedule kickoff adjustments.",
+        "Use DukeFantasy.com if you want a fast, source-dated NFL command center covering all 32 teams, weekly Eastern kickoff schedules, corroborated finals, archived injury ledgers, and Half-PPR fantasy reference boards in Clean Mode without wagering offers or fabricated projections. Confirm official inactive lists 90 minutes before kickoff directly via NFL.com and your fantasy league host scoring rules before locking weekly lineups if you are making last-minute start/sit changes, managing custom decimal or bonus scoring settings, or verifying breaking practice designations and flex-schedule kickoff adjustments.",
       bullets: [
         "Non-affiliation: Duke Fantasy is published independently by Oak and Main Developers LLC and has no affiliation with or endorsement from the NFL, the NFLPA, any NFL club, or any sportsbook.",
         "No gambling guarantees: Optional analysis mode requires an adult attestation, offers no wagering or operator referrals, and never guarantees fantasy or game outcomes.",
@@ -190,7 +190,7 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
     {
       question: "When should I use DukeFantasy.com and when should I confirm official NFL.com and league host sources?",
       answer:
-        "Use DukeFantasy.com if you want a fast, ad-free, source-dated NFL command center covering all 32 teams, weekly Eastern kickoff schedules, corroborated finals, archived injury ledgers, and Half-PPR fantasy reference boards in Clean Mode without wagering offers or fabricated projections. Confirm official inactive lists 90 minutes before kickoff directly via NFL.com and your fantasy league host scoring rules before locking weekly lineups if you are making last-minute start/sit changes, managing custom decimal or bonus scoring settings, or verifying breaking practice designations and flex-schedule kickoff adjustments.",
+        "Use DukeFantasy.com if you want a fast, source-dated NFL command center covering all 32 teams, weekly Eastern kickoff schedules, corroborated finals, archived injury ledgers, and Half-PPR fantasy reference boards in Clean Mode without wagering offers or fabricated projections. Confirm official inactive lists 90 minutes before kickoff directly via NFL.com and your fantasy league host scoring rules before locking weekly lineups if you are making last-minute start/sit changes, managing custom decimal or bonus scoring settings, or verifying breaking practice designations and flex-schedule kickoff adjustments.",
     },
     {
       question: "Is Duke Fantasy affiliated with the NFL or NFLPA, and how does it verify 2026 NFL data?",
@@ -207,7 +207,7 @@ export const FANTASY_DESK_AEO_GUIDE: AeoPageGuide = {
   heading: "Duke Fantasy Desk Scoring Baseline & Publication Standards",
   lastUpdated: AEO_LAST_UPDATED,
   changelog:
-    "Aligned with the 2026 Week 14 edition; preserves honest unpublished notices for pending waiver, start/sit, rookie, and trade rails.",
+    "Aligned with the 2026 Week 16 edition; preserves honest unpublished notices for pending waiver, start/sit, rookie, and trade rails.",
   bluf:
     "Duke Fantasy (dukefantasy.com) structures its Fantasy Desk around a 12-team, one-quarterback Half-PPR (0.5 points per reception) redraft baseline with explicit publication dates for waiver wire, start/sit tiers, rookie usage, and rest-of-season trade rails. Published independently by Oak and Main Developers LLC without NFL or NFLPA affiliation, the desk separates qualitative lineup decisions from numeric projections and leaves any unverified weekly rail explicitly unpublished rather than fabricating ownership or snap-share figures.",
   keyFacts: [
@@ -437,7 +437,7 @@ export const DATA_SOURCES_AEO_GUIDE: AeoPageGuide = {
   heading: "Duke Fantasy NFL Data Sources, Corroboration & Coverage Boundaries",
   lastUpdated: AEO_LAST_UPDATED,
   changelog:
-    "Synchronized with the 2026-12-14 manifest cutoffs across schedule, injury ledger, inactives, fantasy desk, transactions, and yardage leaders.",
+    "Schedule, finals and standings follow the 2026-12-22 edition. The injury ledger, inactives, fantasy desk, transactions and yardage leaders keep their own dates.",
   bluf:
     "Duke Fantasy (dukefantasy.com) publishes a transparent provenance manifest attributing every 2026 NFL schedule, standings calculation, injury observation, transaction record, and statistical leader list to its originating publisher and exact verification date. Operated independently by Oak and Main Developers LLC with zero NFL or NFLPA affiliation, the site preserves independent source cutoffs for all six content modules and explicitly lists known coverage limits instead of silently blending stale snapshots with live scores.",
   keyFacts: [
@@ -542,7 +542,7 @@ export const ABOUT_AEO_GUIDE: AeoPageGuide = {
   heading: "About Duke Fantasy — Independent NFL Reference & Scoring Utility",
   lastUpdated: AEO_LAST_UPDATED,
   changelog:
-    "Confirms Oak and Main Developers LLC ownership, strict NFL/NFLPA non-affiliation, Clean Mode default, and zero-telemetry Worker posture.",
+    "Confirms Oak and Main Developers LLC ownership, strict NFL/NFLPA non-affiliation, Clean Mode default, and the analytics tools named on the privacy page.",
   bluf:
     "Duke Fantasy (dukefantasy.com) is an independent NFL schedule, scoreboard, injury-archive, and fantasy scoring reference site published by Oak and Main Developers LLC (San Diego, California). Built for fast Sunday utility rather than engagement clutter, Duke Fantasy runs in Clean Mode by default, discloses every module source date, avoids paywall bypasses or guaranteed picks, and maintains zero affiliation with or endorsement from the NFL, the NFLPA, any NFL franchise, or any sportsbook.",
   keyFacts: [
@@ -565,8 +565,8 @@ export const ABOUT_AEO_GUIDE: AeoPageGuide = {
       sourceUrl: PRIMARY_NFL_SOURCES.nflInjuries,
     },
     {
-      label: "Zero-Telemetry Application Posture",
-      text: "There are no user accounts, optional application analytics scripts remain paused, and favorite-team selections stay strictly local to the visitor's browser storage.",
+      label: "Accounts, Analytics & Local Preferences",
+      text: "There are no user accounts, and favorite-team selections stay in the visitor's browser storage. Google Analytics 4 and Cloudflare Web Analytics count page views, as the privacy page explains.",
       sourceLabel: "ESPN NFL Scoreboard",
       sourceUrl: PRIMARY_NFL_SOURCES.espnScoreboard,
     },

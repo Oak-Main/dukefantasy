@@ -23,18 +23,18 @@
       "value": "all 32 NFL teams across the 272-game 2026 regular season",
       "jurisdiction": "US-NFL",
       "applies_to": "2026 NFL regular-season schedule and team coverage",
-      "effective_on": "2026-12-14",
-      "verified_on": "2026-12-14",
+      "effective_on": "2026-12-22",
+      "verified_on": "2026-12-22",
       "source_title": "Official NFL 2026 Schedule",
-      "source_url": "https://www.nfl.com/schedules/2026/by-week/week-14"
+      "source_url": "https://www.nfl.com/schedules/2026/by-week/week-16"
     },
     {
       "id": "nfl-90-minute-inactives-rule",
       "value": "90 minutes before kickoff",
       "jurisdiction": "US-NFL",
       "applies_to": "Official NFL game-day inactive list publication window",
-      "effective_on": "2026-12-14",
-      "verified_on": "2026-12-14",
+      "effective_on": "2026-12-22",
+      "verified_on": "2026-12-22",
       "source_title": "Official NFL Injury Reports",
       "source_url": "https://www.nfl.com/injuries/"
     }
@@ -102,7 +102,7 @@
       "file": "about/index.html",
       "section": "duke-fantasy-about",
       "title": "About Duke Fantasy — Publisher Independence & NFL Non-Affiliation",
-      "description": "Operated by Oak and Main Developers LLC as an independent, zero-telemetry NFL utility with Clean Mode defaults and zero affiliation with the NFL or NFLPA.",
+      "description": "Operated by Oak and Main Developers LLC as an independent NFL utility with Clean Mode defaults and zero affiliation with the NFL or NFLPA.",
       "fact_ids": [
         "nfl-90-minute-inactives-rule"
       ]
