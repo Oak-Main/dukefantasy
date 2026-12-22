@@ -581,6 +581,13 @@ test("Dec. 20 Patriots injury designations and game-specific official TV listing
     assert.match(card, /nfl-week-15-injury-report-2026-season/);
   }
   assert.match(matchup, /ABC, ESPN/);
+  for (const html of [matchup, injuries]) {
+    assert.match(html, /Tommy DeVito · <strong>Active<\/strong>/);
+    assert.match(html, /DeMario Douglas · <strong>Active<\/strong>/);
+    assert.match(html, /Drake Maye · <strong>Inactive<\/strong>/);
+    assert.match(html, /TreVeyon Henderson · <strong>Remained on injured reserve<\/strong>/);
+    assert.match(html, /Caleb Lomu · <strong>Placed on injured reserve<\/strong>/);
+  }
   const unrelated = await (await fetchRoute("/games/401873138")).text();
   assert.doesNotMatch(unrelated, /TreVeyon Henderson ·/);
 });
@@ -589,7 +596,7 @@ test("injury tables server-render complete mobile labels and scoped column relat
   const response = await fetchRoute("/injuries");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Injury desk · Week 15 and archives/);
+  assert.match(html, /Injury desk · Week 16 and archives/);
   assert.match(html, /id="week15-availability"/);
   assert.ok(html.indexOf('id="week15-availability"') < html.indexOf('id="week14-sunday"'));
   assert.match(html, /id="week14-sunday"/);
@@ -953,4 +960,20 @@ test("Jacksonville's dated game-day list and earlier injury report server-render
     assert.match(earlier, /Bhayshul Tuten · <strong>Questionable<\/strong>/);
     assert.doesNotMatch(section, /Week 15|in-game injury/);
   }
+});
+
+
+test("Week 16 team announcements are dated and scoped to their exact games", async () => {
+  const rams = (await (await fetchRoute("/games/401873143")).text()).replaceAll("<!-- -->", "");
+  const cards = (await (await fetchRoute("/games/401873148")).text()).replaceAll("<!-- -->", "");
+  const patriots = (await (await fetchRoute("/games/401873139")).text()).replaceAll("<!-- -->", "");
+  const injuries = (await (await fetchRoute("/injuries")).text()).replaceAll("<!-- -->", "");
+  assert.match(rams, /Davante Adams · The Rams announced they plan to open his 21-day practice window/);
+  assert.match(rams, /not activated or confirmed to play/);
+  assert.doesNotMatch(rams, /Carson Beck · Announced/);
+  assert.match(cards, /Carson Beck · Announced as Arizona’s starting quarterback/);
+  assert.match(cards, /day-to-day with an abdominal injury/);
+  assert.doesNotMatch(cards, /Davante Adams · The Rams announced/);
+  assert.doesNotMatch(patriots, /id="week16-availability"/);
+  assert.match(injuries, /id="week16-availability"/);
 });

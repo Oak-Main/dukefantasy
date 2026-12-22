@@ -61,7 +61,7 @@ test("Week 13 game-day lists and dated designations appear across the game and i
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
   const latestObservation = [
-    "2026-12-20", // Official Patriots Sunday downgrade, while the earlier archival observations remain intact.
+    "2026-12-21", // Dated game-day and Week 16 team announcements.
     "2026-12-18",
     "2026-12-06",
     ...editorial.practiceReports.map((row: { date: string }) => row.date),
@@ -103,6 +103,9 @@ test("Patriots Sunday designations remain separate from game-day inactives", asy
   await expect(availability.getByText(/Drake Maye.*Out.*designated Dec\. 19/)).toBeVisible();
   await expect(availability.getByText(/Tommy DeVito.*Questionable.*designated Dec\. 19/)).toBeVisible();
   await expect(availability.getByRole("link", { name: "Patriots’ official injury report" })).toBeVisible();
+  await expect(availability.getByText(/Tommy DeVito.*Active/)).toBeVisible();
+  await expect(availability.getByText(/DeMario Douglas.*Active/)).toBeVisible();
+  await expect(availability.getByText(/TreVeyon Henderson.*Remained on injured reserve/)).toBeVisible();
   await page.goto("/injuries");
   await expect(page.locator("#week15-availability").getByText(/TreVeyon Henderson.*Out/)).toBeVisible();
 });
@@ -285,7 +288,7 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.length).toBeGreaterThan(0);
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
-    expect(text).toMatch(/Injury desk · Week 15 and archives/i);
+    expect(text).toMatch(/Injury desk · Week 16 and archives/i);
     expect(text).toMatch(/Week 15 team availability and injury updates/i);
     expect(text).toMatch(/Trevor Lawrence\s*·\s*Out/);
     expect(text).toMatch(/Quinn Ewers\s*·\s*Confirmed starter/);

@@ -19,7 +19,7 @@ export function Week15Availability({ gameId, teamFilter = "" }: { gameId?: strin
   return (
     <section className="apex-container db-section" id="week15-availability" aria-labelledby="week15-availability-title">
       <h2 id="week15-availability-title">Week 15 team availability and injury updates</h2>
-      <p>Selected team announcements for December 17–20. Each injury designation, game-day status and postgame update carries its own date.</p>
+      <p>Selected team announcements for December 17–21. Each injury designation, game-day status and postgame update carries its own date.</p>
       {!showSanFrancisco && !showJacksonville && !showPatriots && <p>No selected Week 15 team update for this team.</p>}
       <div className="research-card-grid">
         {showPatriots && (
@@ -34,6 +34,16 @@ export function Week15Availability({ gameId, teamFilter = "" }: { gameId?: strin
             <p>These are dated pregame injury designations, not the official game-day inactive list or a starting-quarterback announcement.</p>
             <p>Monday, Dec. 21 at 8:15 p.m. ET / 5:15 p.m. PT on ABC and ESPN, per the NFL.</p>
             <p><a href={patriotsSource}>Patriots’ official injury report</a> · <a href={patriotsLeagueSource}>NFL Week 15 injury and broadcast listings</a></p>
+            <h4><time dateTime="2026-12-21">Dec. 21</time> game-day availability (3:45 p.m. PT)</h4>
+            <ul>
+              <li>Tommy DeVito · <strong>Active</strong></li>
+              <li>DeMario Douglas · <strong>Active</strong></li>
+              <li>Drake Maye · <strong>Inactive</strong></li>
+              <li>TreVeyon Henderson · <strong>Remained on injured reserve</strong> (not activated; not a game-day inactive-list entry).</li>
+              <li>Caleb Lomu · <strong>Placed on injured reserve</strong> (knee).</li>
+            </ul>
+            <p>These selected statuses apply to the Dec. 21 Chiefs game only, not Week 16.</p>
+            <p><a href="https://www.patriots.com/news/inactives-analysis-patriots-qb-tommy-devito-officially-active-for-monday-night-football-vs-the-chiefs">Patriots’ official Dec. 21 availability report</a></p>
           </article>
         )}
         {showJacksonville && (
