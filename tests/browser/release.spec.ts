@@ -221,7 +221,15 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(entry?.dateModified).toBe(manifest.sourceAsOf);
   }
   if (path === "/") {
-    const complete = snapshot.schedule.filter((game: { week: number }) => game.week === weekInPlay).every((game: { status: string }) => game.status === "final");
+    // The page overlays the live scoreboard, so the slate can finish before the
+    // next edition stores its last final.
+    const liveFinals = new Set(await page.evaluate(async () => {
+      const response = await fetch("/api/nfl-scoreboard");
+      const feed = response.ok ? await response.json() : { events: [] };
+      return (feed.events ?? []).filter((event: { state: string }) => event.state === "final").map((event: { id: string }) => String(event.id));
+    }));
+    const complete = snapshot.schedule.filter((game: { week: number }) => game.week === weekInPlay)
+      .every((game: { id: string; status: string }) => game.status === "final" || liveFinals.has(game.id));
     if (expectHomepageCover) {
       const cover = main.getByRole("region", { name: "San Francisco 49ers at New York Giants" });
       await expect(cover).toBeVisible();
