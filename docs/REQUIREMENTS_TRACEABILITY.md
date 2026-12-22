@@ -270,3 +270,6 @@ Acceptance evidence. `npm run verify` exits 0 on this change: typecheck, lint (6
 - 2026-12-19. Same-date weekly revision through `scripts/refresh-weekly-edition.mjs --revise-current` retains prior final identities and score digest, and `scripts/verify-weekly-edition.mjs` validates the receipt. The weekly replay exercises the ordinary no-op, explicit revision and prior final preservation. `lib/nfl-scoreboard.ts` corroborates a matching ESPN final against exact existing NFL game-center evidence, exercised by `tests/nfl-scoreboard.test.ts`.
 
 - Week 15 Sunday live desk: `--game-day-review` preserves existing two-source schedule and final gates and supports atomic ingestion of dated full inactive lists; it is explicit in the verified review. Exact fixture inactive lists appear on matchup and injury pages; confirmed clinches link their official confirmation and completed triggering fixtures. Default release behavior, fresh score/standings verification, historical injury sources and browser acceptance remain required.
+
+
+- 2026-12-22. Week 15 game-day and Week 16 team availability are presented on exact matchups and injury desk via the scoped components; Week 16 fantasy desk adds a holiday deadline reminder and current team notes. Rendered HTML and browser regression tests preserve archive scope and distinguish reserve/active designations.

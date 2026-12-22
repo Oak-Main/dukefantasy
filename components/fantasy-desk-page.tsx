@@ -10,6 +10,7 @@
 import { DataBoardHero, DataBoardSummary, DataBoardEmpty, formatDataDate } from "./data-board-primitives";
 import { AeoReferenceGuide } from "./AeoReferenceGuide";
 import { EvidenceLinks } from "./evidence-links";
+import { Week16Availability } from "./week16-availability";
 import { FANTASY_DESK_AEO_GUIDE } from "@/lib/aeo-content";
 import type { BroadcastTeam } from "@/lib/homepage";
 import { deskLead, lastCompletedWeek, refreshWeek, weeklyDesk } from "@/lib/content-refresh";
@@ -182,6 +183,11 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
         title={`Week ${refreshWeek} Fantasy Desk`}
         description={`${deskLead}`}
       />
+      {refreshWeek === 16 && <section className="db-section" aria-label="Week 16 holiday lineup planning">
+        <p>Week 16 begins Thursday, Dec. 24 at 5:15 p.m. PT (8:15 p.m. ET). Check your own league or contest’s published roster-lock rules: individual kickoff locks, full-lineup locks and contest deadlines can differ.</p>
+        <p><a href="https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16">NFL Week 16 schedule</a></p>
+      </section>}
+      {refreshWeek === 16 && <Week16Availability />}
       {weeklyDesk && <section className="db-section" aria-label="Weekly lineup notes">
         <p>Desk review · {weeklyDesk.asOf}</p>
         <div className="db-ledger-grid">

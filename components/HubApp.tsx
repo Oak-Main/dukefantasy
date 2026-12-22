@@ -57,6 +57,7 @@ import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import { Week15Availability, patriotsLeagueSource } from "./week15-availability";
+import { Week16Availability } from "./week16-availability";
 import { GameDayInactiveLists } from "./game-day-inactive-lists";
 import { ConfirmedPlayoffClinches } from "./confirmed-playoff-clinches";
 import { FantasyDeskPage } from "./fantasy-desk-page";
@@ -685,6 +686,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
           )}
         </section>
       )}
+      <Week16Availability gameId={gameId} />
       <Week15Availability gameId={gameId} />
       <GameDayInactiveLists gameId={gameId} />
       <ConfirmedPlayoffClinches gameId={gameId} />
