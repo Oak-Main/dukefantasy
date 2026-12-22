@@ -35,6 +35,7 @@ Return distilled evidence, never raw unbounded logs.
 ## Master AEO Contract Addendum
 
 - The full Oak & Main Master AEO Contract is vendored at `.agent/rules/aeo-contract.md`.
-- Existing repository working rules, release verification gates, dataset provenance rules, Clean Mode defaults, NFL/NFLPA non-affiliation disclosures, and strict zero-telemetry posture in this `AGENTS.md` take **strict precedence** whenever any requirement conflicts.
-- All AEO/AX changes must preserve `htmlLimitedBots: /.*/`, existing Vinext/Next.js App Router routes and layouts, strict zero-telemetry (`AEO_MD_KV` only, no `AEO_DB` binding, HTTP `405` on `/_aeo/attribution`, zero GA4 scripts), and must pass `scripts/aeo_build_linter.py --mode master` alongside `npm run verify`.
+- Existing repository working rules, release verification gates, dataset provenance rules, Clean Mode defaults, NFL/NFLPA non-affiliation disclosures, and the analytics-disclosure rule in this `AGENTS.md` take **strict precedence** whenever any requirement conflicts.
+- All AEO/AX changes must preserve `htmlLimitedBots: /.*/`, existing Vinext/Next.js App Router routes and layouts, the AEO edge limits (`AEO_MD_KV` only, no `AEO_DB` binding, HTTP `405` on `/_aeo/attribution`), and must pass `scripts/aeo_build_linter.py --mode master` alongside `npm run verify`.
+- **Analytics and ads allowed, always named (Kevyn, Dec 22 2026):** the site may run analytics now and ads once it qualifies for an ad network. Name every tool that runs on the privacy page the day it is turned on, and never write that the site runs no analytics, no tracking or no cookies. Prefer tools Cloudflare adds at the edge (Web Analytics, Zaraz) over scripts written into the build, and allow their hosts in any CSP.
 
