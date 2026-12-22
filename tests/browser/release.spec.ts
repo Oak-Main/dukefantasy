@@ -288,7 +288,7 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
     expect(links.length).toBeGreaterThan(0);
     expect(links.every(href => slateTeams.includes(href?.split("/").pop()))).toBe(true);
   } else if (path === "/injuries") {
-    expect(text).toMatch(/Injury desk · Week 15 and archives/i);
+    expect(text).toMatch(/Injury desk · Week 16 and archives/i);
     expect(text).toMatch(/Week 15 team availability and injury updates/i);
     expect(text).toMatch(/Trevor Lawrence\s*·\s*Out/);
     expect(text).toMatch(/Quinn Ewers\s*·\s*Confirmed starter/);
