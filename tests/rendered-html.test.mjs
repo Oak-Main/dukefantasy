@@ -542,7 +542,8 @@ test("Buffalo and Green Bay publish sourced Dec. 13 statuses alongside Dec. 11 o
 
 test("Week 15 final and dated team announcements agree across the home, game and injury pages", async () => {
   const main = (await (await fetchRoute("/")).text()).replaceAll("<!-- -->", "");
-  assert.match(main, /Trevor Lawrence out; Quinn Ewers confirmed to start/);
+  // The pregame line retired from the home page once the game went final.
+  assert.doesNotMatch(main, /Quinn Ewers confirmed to start/);
   const sf = (await (await fetchRoute("/games/401873124")).text()).replaceAll("<!-- -->", "");
   assert.match(sf, /San Francisco 49ers 31, Los Angeles Chargers 21/);
   const sfCard = sf.match(/<section[^>]+id="week15-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
