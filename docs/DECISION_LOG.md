@@ -455,3 +455,5 @@ The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one
 
 
 - 2026-12-22. Dated Dec. 21 Patriots game-day statuses and distinct reserve moves follow the official team report. Rams and Cardinals Dec. 21 team announcements apply only to Week 16 fixtures 401873143 and 401873148. The existing final, derived standings and verified holiday schedule are preserved.
+
+- 2026-12-22. Editorial summaries now name the Week 16 edition dated 2026-12-22. The about page and home summary no longer claim zero telemetry or an ad-free site, because Google Analytics 4 (Cloudflare Zaraz) and Cloudflare Web Analytics run on the live site and the privacy page names both. The Worker attribution endpoint still answers 405.
