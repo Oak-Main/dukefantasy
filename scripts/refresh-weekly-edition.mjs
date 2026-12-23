@@ -377,7 +377,7 @@ for (const game of espnGames) {
     const prior = previousSnapshot.schedule.find((row) => row.id === game.id);
     if (!prior) throw new Error(`Published week ${game.week} has no previous record for ${game.id}`);
     const { record, retimed } = retimeUnpublished(prior, game, editionWeek);
-    if (retimed) retimedGames.push({ eventId: game.id, week: game.week, from: prior.kickoffUtc, to: game.kickoffUtc, source: espnUrl });
+    if (retimed) retimedGames.push({ eventId: game.id, week: game.week, from: prior.kickoffUtc, to: game.kickoffUtc, fromNetwork: prior.broadcast ?? null, toNetwork: record.broadcast ?? null, source: espnUrl });
     schedule.push(record);
     continue;
   }
@@ -484,7 +484,7 @@ for (const game of espnGames) {
     ],
   };
 }
-for (const row of retimedGames) console.log(`  re-timed ${row.eventId} (Week ${row.week}): ${row.from} -> ${row.to} (ESPN)`);
+for (const row of retimedGames) console.log(`  re-timed ${row.eventId} (Week ${row.week}): ${row.from} ${row.fromNetwork ?? "TBD"} -> ${row.to} ${row.toNetwork ?? "TBD"} (ESPN)`);
 if (problems.length) {
   console.error("Two-publisher disagreement, nothing published:");
   for (const problem of problems) console.error(`  - ${problem}`);
@@ -729,7 +729,7 @@ Refreshed schedule, results and standings for the ${seasonYear} NFL season. This
 
 - Week published: **${editionWeek}** (official ESPN week numbering; Week ${editionWeek} begins ${schedule.filter((game) => game.week === editionWeek).map((game) => game.date).sort()[0] ?? "n/a"})
 - Weeks published by this edition: ${publishedWeeks.join(", ")}
-- Later-week kickoffs re-timed from ESPN (flexed since the compile): ${retimedGames.length ? retimedGames.map((row) => `${row.eventId} (Week ${row.week}) ${row.from} -> ${row.to}`).join("; ") : "none"}
+- Later-week kickoffs or networks updated from ESPN (flexed since the compile): ${retimedGames.length ? retimedGames.map((row) => `${row.eventId} (Week ${row.week}) ${row.from} ${row.fromNetwork ?? "TBD"} -> ${row.to} ${row.toNetwork ?? "TBD"}`).join("; ") : "none"}
 - Season finals now published: ${finals.length}
 - Week ${completedWeek} finals backfilled: ${finalsByWeek[completedWeek] ?? 0}
 - Byes in Week ${editionWeek}: ${byes.join(", ")}

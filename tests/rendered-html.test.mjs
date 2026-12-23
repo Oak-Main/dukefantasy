@@ -976,4 +976,23 @@ test("Week 16 team announcements are dated and scoped to their exact games", asy
   assert.doesNotMatch(cards, /Davante Adams · The Rams announced/);
   assert.doesNotMatch(patriots, /id="week16-availability"/);
   assert.match(injuries, /id="week16-availability"/);
+  const eagles = (await (await fetchRoute("/games/401873140")).text()).replaceAll("<!-- -->", "");
+  assert.match(eagles, /Tanner McKee · Named Philadelphia’s starting quarterback/);
+  assert.match(eagles, /not the official game-day inactive list/);
+  const bears = (await (await fetchRoute("/games/401873141")).text()).replaceAll("<!-- -->", "");
+  assert.match(bears, /Josh Jacobs, Packers · Limited \(finger, illness\)/);
+  assert.match(bears, /Dillon Thieneman, Bears · Did not participate \(concussion\)/);
+  assert.match(bears, /neither team had listed a game status/);
+  assert.doesNotMatch(bears, /Tanner McKee · Named/);
+  for (const name of ["Tanner McKee", "Josh Jacobs, Packers", "Davante Adams", "Carson Beck"]) assert.ok(injuries.includes(name), name);
+});
+
+test("Week 16 shows the league's Monday simulcast and pregame clinching scenarios", async () => {
+  const lions = await (await fetchRoute("/games/401873155")).text();
+  assert.match(lions, /ESPN\/ABC/);
+  const broncos = await (await fetchRoute("/games/401873142")).text();
+  // The scenarios are pregame only, so they leave the page once the game starts.
+  const scheduled = currentSnapshot().schedule.find(game => game.id === "401873142").status === "scheduled";
+  assert.equal(/id="week16-stakes-title"/.test(broncos), scheduled);
+  assert.doesNotMatch(await (await fetchRoute("/games/401873141")).text(), /id="week16-stakes-title"/);
 });

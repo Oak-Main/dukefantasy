@@ -58,6 +58,7 @@ import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availabili
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import { Week15Availability, patriotsLeagueSource } from "./week15-availability";
 import { Week16Availability } from "./week16-availability";
+import { Week16Stakes } from "./week16-stakes";
 import { GameDayInactiveLists } from "./game-day-inactive-lists";
 import { ConfirmedPlayoffClinches } from "./confirmed-playoff-clinches";
 import { FantasyDeskPage } from "./fantasy-desk-page";
@@ -687,6 +688,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </section>
       )}
       <Week16Availability gameId={gameId} />
+      <Week16Stakes gameId={game.id} status={game.status} />
       <Week15Availability gameId={gameId} />
       <GameDayInactiveLists gameId={gameId} />
       <ConfirmedPlayoffClinches gameId={gameId} />

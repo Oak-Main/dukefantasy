@@ -273,3 +273,5 @@ Acceptance evidence. `npm run verify` exits 0 on this change: typecheck, lint (6
 
 
 - 2026-12-22. Week 15 game-day and Week 16 team availability are presented on exact matchups and injury desk via the scoped components; Week 16 fantasy desk adds a holiday deadline reminder and current team notes. Rendered HTML and browser regression tests preserve archive scope and distinguish reserve/active designations.
+
+- 2026-12-23. Week 16 team notices are data-driven and dated per card on exact matchups, the injury desk and the Fantasy Desk. Rendered HTML tests cover the Eagles, Packers and Bears cards, the Monday simulcast label and the pregame-only clinching scenarios.

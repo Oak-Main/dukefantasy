@@ -325,8 +325,16 @@ test("a later week's flexed kickoff takes ESPN's new timing; published records n
   assert.deepEqual(Object.keys(record), Object.keys(compiled), "the compiled record keeps its shape");
   assert.equal(record.venue, "MetLife Stadium");
 
-  // Unchanged kickoff, the edition's own weeks, published records and non-scheduled games stay as they are.
-  assert.equal(retimeUnpublished(compiled, { ...compiled, broadcast: "FOX" }, 10).retimed, false);
+  // A network move without a new kickoff counts too (Seahawks at Panthers, Week 17: FOX to CBS).
+  const moved = retimeUnpublished({ ...compiled, broadcast: "CBS" }, { ...compiled, broadcast: "FOX" }, 10);
+  assert.equal(moved.retimed, true);
+  assert.equal(moved.record.broadcast, "FOX");
+  assert.equal(moved.record.kickoffUtc, compiled.kickoffUtc);
+  assert.equal(retimeUnpublished({ ...compiled, broadcast: "FOX" }, { ...compiled, broadcast: "Fox" }, 10).retimed, false);
+
+  // Unchanged timing, the edition's own weeks, published records and non-scheduled games stay as they are.
+  assert.equal(retimeUnpublished(compiled, { ...compiled }, 10).retimed, false);
+  assert.equal(retimeUnpublished({ ...compiled, broadcast: "FOX" }, { ...compiled, broadcast: null }, 10).retimed, false);
   assert.equal(retimeUnpublished(compiled, fresh, 11).retimed, false);
   const published = { ...compiled, verification: "two_publishers", sources: ["https://www.nfl.com/", "https://www.espn.com/"] };
   assert.equal(retimeUnpublished(published, fresh, 10).record, published);
