@@ -8,6 +8,7 @@
  */
 
 import { brand, environment } from "./config.ts";
+import { resultsAsOf } from "./content-refresh.ts";
 
 export const AEO_LAST_UPDATED = "2026-12-22";
 export const AEO_PUBLISHER_NAME = "Oak and Main Developers LLC";
@@ -437,7 +438,7 @@ export const DATA_SOURCES_AEO_GUIDE: AeoPageGuide = {
   heading: "Duke Fantasy NFL Data Sources, Corroboration & Coverage Boundaries",
   lastUpdated: AEO_LAST_UPDATED,
   changelog:
-    "Schedule, finals and standings follow the 2026-12-22 edition. The injury ledger, inactives, fantasy desk, transactions and yardage leaders keep their own dates.",
+    `Schedule, finals and standings follow the ${resultsAsOf} edition. The injury ledger, inactives, fantasy desk, transactions and yardage leaders keep their own dates.`,
   bluf:
     "Duke Fantasy (dukefantasy.com) publishes a transparent provenance manifest attributing every 2026 NFL schedule, standings calculation, injury observation, transaction record, and statistical leader list to its originating publisher and exact verification date. Operated independently by Oak and Main Developers LLC with zero NFL or NFLPA affiliation, the site preserves independent source cutoffs for all six content modules and explicitly lists known coverage limits instead of silently blending stale snapshots with live scores.",
   keyFacts: [
