@@ -167,7 +167,7 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
       <DataBoardHero
         eyebrow="Injury desk · Week 16 and archives"
         title="The injury report, on the record."
-        description="Review dated Week 16 Rams and Cardinals announcements, plus archived Week 15 game-day availability. Earlier injury reports retain their original dates."
+        description="Review dated Week 16 team announcements and practice reports, plus archived Week 15 game-day availability. Earlier injury reports retain their original dates."
         action={
           <a className="db-hero-link" href="#week15-availability">
             Week 15 team updates

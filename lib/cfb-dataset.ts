@@ -8,6 +8,7 @@
  * CFB-specific surfaces (portal, contracts, college ratings) return empty
  * arrays / null — the components already handle graceful empty states.
  */
+import { withLeagueSimulcast } from "./league-simulcasts.ts";
 import { easternDay } from "./eastern.ts";
 import { sourceFreshness } from "./content-refresh.ts";
 import { formatGameResult } from "./live-scoreboard.ts";
@@ -124,7 +125,7 @@ export const games: Game[] = (nfl.schedule as Array<Record<string, unknown>>).ma
   venue: (g.venue as string) || `${teamBySlug.get(g.homeSlug as string)?.shortName ?? "Home"} stadium`,
   city: (g.city as string) ?? "",
   country: (g.country as string) ?? "",
-  broadcast: (g.broadcast as string) ?? null,
+  broadcast: withLeagueSimulcast(g.id as string, (g.broadcast as string) ?? null),
   weather: null,
   neutralSite: g.neutral_site === true,
   modelHomeWinProbability: 0.5,

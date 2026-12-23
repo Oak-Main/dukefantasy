@@ -42,7 +42,7 @@ export const RETIMED_FIELDS = ["date", "kickoffUtc", "timeTbd", "kickoffLabel", 
 /**
  * A game in a week after the edition week has not been published by any
  * edition: it still carries the season compile's single-source ESPN record.
- * When ESPN later moves its kickoff (a flex), the edition takes ESPN's new
+ * When ESPN later moves its kickoff or its network (a flex), the edition takes ESPN's new
  * timing for that game, so the dataset agrees with the source it was compiled
  * from and `dataset:verify` can pass. Published (two-publisher) records, earlier
  * weeks, and games that are not scheduled on both sides are never changed here.
@@ -50,7 +50,8 @@ export const RETIMED_FIELDS = ["date", "kickoffUtc", "timeTbd", "kickoffLabel", 
 export function retimeUnpublished(prior, fresh, editionWeek) {
   if (!prior || !fresh || prior.id !== fresh.id) throw new Error("retimeUnpublished compares one game");
   const eligible = prior.week > editionWeek && !prior.verification &&
-    prior.status === "scheduled" && fresh.status === "scheduled" && prior.kickoffUtc !== fresh.kickoffUtc;
+    prior.status === "scheduled" && fresh.status === "scheduled" &&
+    (prior.kickoffUtc !== fresh.kickoffUtc || Boolean(fresh.broadcast && networkKey(prior.broadcast) !== networkKey(fresh.broadcast)));
   if (!eligible) return { record: prior, retimed: false };
   const record = { ...prior };
   for (const key of RETIMED_FIELDS) if (key in prior) record[key] = fresh[key] ?? null;

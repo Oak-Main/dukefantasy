@@ -61,7 +61,7 @@ test("Week 13 game-day lists and dated designations appear across the game and i
   await expect(report.getByText("Malik Nabers — Questionable")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Week 8 review schedule" })).toBeVisible();
   const latestObservation = [
-    "2026-12-21", // Dated game-day and Week 16 team announcements.
+    "2026-12-22", // Dated Week 16 team announcements and practice reports.
     "2026-12-18",
     "2026-12-06",
     ...editorial.practiceReports.map((row: { date: string }) => row.date),
