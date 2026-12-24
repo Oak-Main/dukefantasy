@@ -1,0 +1,34 @@
+{
+  "AnalyticsUnanswered": {
+    "name": "Analytics: ask-first country without a yes",
+    "description": "Holds Google Analytics back in the EEA, UK, Switzerland and unknown locations until df_analytics is yes.",
+    "loadRules": [
+      {
+        "id": "dfc1",
+        "match": "{{ system.device.location.country }}",
+        "op": "MATCH_REGEX",
+        "value": "^(?:AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH|AX|GF|GP|MQ|RE|YT|MF|GI|GG|IM|JE|XX|XX)$|^(?![A-Z]{2}$)"
+      },
+      {
+        "id": "dfc2",
+        "match": "{{ system.cookies.df_analytics }}",
+        "op": "NOT_MATCH_REGEX",
+        "value": "^yes$"
+      }
+    ],
+    "excludeRules": []
+  },
+  "AnalyticsDeclined": {
+    "name": "Analytics: visitor said no",
+    "description": "Holds Google Analytics back anywhere once df_analytics is no.",
+    "loadRules": [
+      {
+        "id": "dfc3",
+        "match": "{{ system.cookies.df_analytics }}",
+        "op": "MATCH_REGEX",
+        "value": "^no$"
+      }
+    ],
+    "excludeRules": []
+  }
+}

@@ -10,6 +10,7 @@ import {
   type TsdbRawEvent,
 } from "@/lib/nfl-scoreboard";
 import nfl from "@/lib/nfl-generated";
+import { shortTeamName } from "@/lib/team-identity";
 
 /**
  * Live NFL scoreboard for the landing-page ticker and the finals strip.
@@ -80,7 +81,7 @@ async function fetchTsdbFinals(): Promise<NflGameEvent[]> {
     const envelope = (await response.json()) as { data?: { events?: unknown } } | null;
     const raw = envelope?.data?.events;
     if (!Array.isArray(raw)) return [];
-    return reconcileTsdbFinals(raw as TsdbRawEvent[], nfl.teams, nfl.schedule);
+    return reconcileTsdbFinals(raw as TsdbRawEvent[], nfl.teams.map((team) => ({ ...team, shortName: shortTeamName(team.slug, team.shortName) })), nfl.schedule);
   } catch {
     return [];
   }

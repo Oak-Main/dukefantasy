@@ -4,6 +4,8 @@ import handler from "vinext/server/app-router-entry";
 import { isProductionLaunchReady } from "../lib/release-readiness";
 import { refreshAsOf, refreshRevision } from "../lib/content-refresh";
 import { buildIdentity } from "../lib/build-identity";
+import { ANALYTICS_CHOICE_PATH } from "../lib/analytics-consent";
+import { handleAnalyticsChoice } from "./analytics-choice";
 import {
   decorateHtmlResponse,
   handleAeoRequest,
@@ -36,7 +38,7 @@ function secureResponse(response: Response, url: URL, launchReady: boolean) {
   secured.headers.set("X-Source-Revision", buildIdentity.commit ?? "unknown");
   secured.headers.set(
     "Content-Security-Policy",
-    "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://googletagmanager.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; media-src 'none'; worker-src 'self';",
+    "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://googletagmanager.com https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; media-src 'none'; worker-src 'self';",
   );
   secured.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   secured.headers.set("X-Content-Type-Options", "nosniff");
@@ -168,6 +170,10 @@ const worker = {
         url,
         launchReady,
       );
+    }
+
+    if (url.pathname === ANALYTICS_CHOICE_PATH) {
+      return secureResponse(await handleAnalyticsChoice(request), url, launchReady);
     }
 
     const aeoResponse = await handleAeoRequest(request, env);
