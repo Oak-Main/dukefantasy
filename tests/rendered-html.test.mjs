@@ -701,30 +701,18 @@ test("health and readiness endpoints disclose dataset state", async () => {
   assert.ok(data.productionGates.some((gate) => gate.id === "LIVE_MODE" && gate.status === "blocked"));
 });
 
-test("simulation API rejects invalid scenario participants and caps work", async () => {
-  const board = await fetchRoute("/api/simulate", {
-    method: "POST",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ iterations: 100_000 }),
-  });
-  assert.equal(board.status, 200);
-  assert.equal((await board.json()).iterations, 20_000);
-
-  const invalid = await fetchRoute("/api/simulate", {
-    method: "POST",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ forced: { "scenario-1": "team-16" }, iterations: 100_000 }),
-  });
-  assert.equal(invalid.status, 400);
-
-  const unknownTeam = await fetchRoute("/api/simulate", {
-    method: "POST",
-    headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ forced: { "scenario-1": "clemson" }, iterations: 100_000 }),
-  });
-  assert.equal(unknownTeam.status, 400);
+test("the retired playoff predictor leads to the bracket page and leaves no college format behind", async () => {
+  for (const path of ["/playoff-predictor", "/playoff-predictor/", "/playoff-predictor?scenario-1=clemson"]) {
+    const response = await fetchRoute(path);
+    assert.equal(response.status, 308, path);
+    assert.equal(new URL(response.headers.get("location"), "https://dukefantasy.com").pathname, "/playoff-bracket", path);
+  }
+  assert.equal((await fetchRoute("/api/simulate", { method: "POST", body: "{}" })).status, 404);
+  assert.doesNotMatch(await (await fetchRoute("/sitemap.xml")).text(), /playoff-predictor/);
+  for (const path of ["/playoff-bracket", "/methodology"]) {
+    assert.doesNotMatch(await (await fetchRoute(path)).text(), /committee|twelve-team|12-team bracket|138-team/i, path);
+  }
 });
-
 
 test("an official in-game status replaces a likelihood badge instead of inventing one", async () => {
   const injury = JSON.parse(readFileSync(new URL("../data/injury-research/current.json", import.meta.url), "utf8"));

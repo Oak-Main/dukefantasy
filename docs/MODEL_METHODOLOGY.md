@@ -4,7 +4,7 @@ All preview outputs are deterministic fictional demonstrations, not trained fore
 
 ## Implemented in this preview
 
-- The playoff simulator is implemented in code. It uses fictional team-strength fixtures, deterministic keyed draws, two-sided winner/loser adjustments for valid scenario games, a fixed field size and bye count, bounded integer iterations, and Wilson sampling half-widths. It does not implement real eligibility, conference-champion paths, tiebreakers, committee behavior, or current season rules.
+- The playoff simulator was removed on 2026-12-24. It applied college football rules to NFL teams. A replacement needs NFL seeding, tiebreakers and the remaining schedule.
 - Portal impact, hot-seat context, matchup estimates, and DFS quantiles are authored fixture values. Their version strings exercise provenance, explanation, and UI contracts; they do not identify trained artifacts. Inactive DFS players are zeroed.
 - Contract/buyout math is implemented as a separate deterministic calculator using remaining guarantees and estimated mitigation.
 

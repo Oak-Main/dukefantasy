@@ -6,8 +6,6 @@ export type AnalyticsEventName =
   | "odds_mode_enabled"
   | "source_drawer_opened"
   | "portal_filter_used"
-  | "simulation_completed"
-  | "simulation_shared"
   | "coach_buyout_viewed"
   | "dfs_filter_used"
   | "stadium_guide_opened"

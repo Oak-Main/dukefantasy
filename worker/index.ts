@@ -122,6 +122,19 @@ const worker = {
       );
     }
 
+    // The playoff predictor ranked NFL teams by college rules and was removed on
+    // 2026-12-24. Its address is indexed, so it leads to the bracket page.
+    if (/^\/playoff-predictor\/?$/.test(url.pathname)) {
+      return secureResponse(
+        new Response(null, {
+          status: 308,
+          headers: { "Cache-Control": "public, max-age=3600", Location: "/playoff-bracket" },
+        }),
+        url,
+        launchReady,
+      );
+    }
+
     // vinext 1.2.0 answers /_next/image itself with a redirect that dot
     // segments can point at another origin (fixed upstream in 1.2.1, which
     // needs React 19.3). Serve it through the same asset-only optimizer.

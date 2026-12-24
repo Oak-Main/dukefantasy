@@ -1551,8 +1551,6 @@ main {
 .sidebar-card,
 .buyout-card,
 .coach-detail,
-.scenario-builder,
-.simulation-results,
 .dfs-card,
 .gate-card,
 .provider-cards article,
@@ -1972,180 +1970,6 @@ textarea {
   color: var(--muted);
   font-size: 9px;
   margin-top: 10px;
-}
-
-.simulator-layout {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: 330px minmax(0, 1fr);
-}
-
-.scenario-builder,
-.simulation-results {
-  padding: 20px;
-}
-
-.scenario-builder__header,
-.simulation-results__header {
-  align-items: flex-start;
-  display: flex;
-  justify-content: space-between;
-}
-
-.scenario-builder__header button {
-  background: transparent;
-  border: 0;
-  color: var(--gold);
-  cursor: pointer;
-  font-size: 9px;
-}
-
-.scenario-game {
-  border: 0;
-  border-top: 1px solid var(--border-soft);
-  margin: 0;
-  padding: 14px 0;
-}
-
-.scenario-game legend {
-  color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
-  padding-top: 12px;
-}
-
-.scenario-game label {
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  display: grid;
-  gap: 10px;
-  grid-template-columns: auto auto 1fr;
-  margin-top: 6px;
-  min-height: 48px;
-  padding: 7px;
-}
-
-.scenario-game label:has(input:checked) {
-  background: rgba(53, 183, 124, 0.1);
-  border-color: rgba(53, 183, 124, 0.4);
-}
-
-.scenario-game input {
-  min-height: 0;
-}
-
-.scenario-game strong,
-.scenario-game small {
-  display: block;
-}
-
-.scenario-game small {
-  color: var(--muted);
-  font-size: 8px;
-  margin-top: 3px;
-}
-
-.scenario-builder .button + .button {
-  margin-top: 9px;
-}
-
-.sim-message {
-  color: var(--muted);
-  font-size: 9px;
-  line-height: 1.5;
-  margin: 13px 0 0;
-}
-
-.simulation-results__header h2 {
-  font-family: var(--font-editorial);
-  font-size: 28px;
-  font-weight: 500;
-}
-
-.simulation-results__header > span {
-  color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
-}
-
-.field-list {
-  display: grid;
-}
-
-.field-row {
-  align-items: center;
-  border-top: 1px solid var(--border-soft);
-  display: grid;
-  gap: 10px;
-  grid-template-columns: 24px auto 1fr minmax(240px, 0.75fr);
-  min-height: 58px;
-}
-
-.field-row > b {
-  color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
-  text-align: center;
-}
-
-.field-row > span strong,
-.field-row > span small {
-  display: block;
-}
-
-.field-row > span small {
-  color: var(--muted);
-  font-size: 8px;
-}
-
-.field-row > div {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.field-row > div > span {
-  color: var(--muted);
-  font-size: 8px;
-}
-
-.field-row > div strong {
-  color: var(--text);
-  display: block;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
-  margin-top: 3px;
-}
-
-.bracket {
-  background: #091824;
-  border-radius: var(--radius-sm);
-  margin-top: 20px;
-  padding: 18px;
-}
-
-.bracket > div {
-  display: grid;
-  gap: 6px;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.bracket > div > div {
-  background: var(--surface-2);
-  border-left: 2px solid var(--green);
-  display: flex;
-  justify-content: space-between;
-  padding: 8px;
-}
-
-.bracket small {
-  color: var(--muted);
-}
-
-.bracket p {
-  color: var(--muted);
-  font-size: 9px;
-  margin: 12px 0 0;
 }
 
 .coaching-layout {
@@ -3428,28 +3252,6 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .simulator-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .scenario-builder {
-    display: grid;
-    gap: 8px;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .scenario-builder__header,
-  .scenario-builder .button,
-  .scenario-builder .sim-message {
-    grid-column: 1 / -1;
-  }
-
-  .scenario-game {
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-sm);
-    padding: 10px;
-  }
-
   .coaching-layout {
     grid-template-columns: 1fr;
   }
@@ -3696,29 +3498,6 @@ textarea {
   .table-tools select {
     min-width: 0;
     width: 100%;
-  }
-
-  .scenario-builder {
-    grid-template-columns: 1fr;
-  }
-
-  .scenario-builder__header,
-  .scenario-builder .button,
-  .scenario-builder .sim-message {
-    grid-column: auto;
-  }
-
-  .field-row {
-    grid-template-columns: 24px auto 1fr;
-  }
-
-  .field-row > div {
-    grid-column: 1 / -1;
-    padding: 0 0 9px 70px;
-  }
-
-  .bracket > div {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .coach-index {
