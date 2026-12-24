@@ -13,7 +13,7 @@ export interface TeamHubProps {
   weeks: number[];
   division: { name: string; slug: string; place: string } | null;
   schedule: TeamScheduleGame[];
-  stadium: Pick<Stadium, "slug" | "name" | "city" | "lastVerified"> | null;
+  stadium: Pick<Stadium, "slug" | "name" | "city"> | null;
   clubSite: string | null;
 }
 
@@ -45,7 +45,7 @@ export function withByeWeek(slug: string, schedule: TeamScheduleGame[], weeks: r
   if (open.length !== 1) return schedule;
   const bye: TeamScheduleGame = {
     id: `${slug}-bye`, eventId: null, date: null, week: open[0], opponent: null, opponentSlug: null, homeAway: null,
-    isBye: true, result: null, kickoffLabel: null, broadcast: null, venue: null, href: null,
+    isBye: true, status: "scheduled", result: null, kickoffLabel: null, broadcast: null, venue: null, href: null,
   };
   return [...schedule, bye].sort((a, b) => (a.week ?? 0) - (b.week ?? 0));
 }
@@ -57,15 +57,16 @@ export function getTeamHubData(
   referenceDate = easternDay(),
 ): TeamHubProps {
   const weeks = tvWeeks();
+  const stadium = stadiums.find((candidate) => candidate.teamId === team.slug);
   return {
-    team,
+    team: { slug: team.slug, name: team.name, shortName: team.shortName, conference: team.conference, record: team.record, color: team.color, logo: team.logo },
     season: seasonRules.season,
     referenceDate,
     asOf: datasetAsOf,
     weeks,
     division: divisionPlace(team.slug),
     schedule: withByeWeek(team.slug, getTeamSchedule(team.slug), weeks),
-    stadium: stadiums.find((stadium) => stadium.teamId === team.slug) ?? null,
+    stadium: stadium ? { slug: stadium.slug, name: stadium.name, city: stadium.city } : null,
     clubSite: clubSiteUrl(team.slug),
   };
 }

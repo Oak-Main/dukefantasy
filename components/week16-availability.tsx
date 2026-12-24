@@ -3,7 +3,6 @@ export const week16AvailabilityDate = "2026-12-22";
 interface Week16Notice {
   gameId: string;
   matchup: string;
-  teams: string[];
   date: string;
   dateLabel: string;
   kind: string;
@@ -16,7 +15,6 @@ const notices: Week16Notice[] = [
   {
     gameId: "401873140",
     matchup: "Texans at Eagles",
-    teams: ["philadelphia-eagles"],
     date: "2026-12-22",
     dateLabel: "Dec. 22, 2026",
     kind: "team announcement",
@@ -34,7 +32,6 @@ const notices: Week16Notice[] = [
   {
     gameId: "401873141",
     matchup: "Packers at Bears",
-    teams: ["green-bay-packers", "chicago-bears"],
     date: "2026-12-22",
     dateLabel: "Dec. 22, 2026",
     kind: "practice report",
@@ -52,7 +49,6 @@ const notices: Week16Notice[] = [
   {
     gameId: "401873143",
     matchup: "Rams at Seahawks",
-    teams: ["los-angeles-rams"],
     date: "2026-12-21",
     dateLabel: "Dec. 21, 2026",
     kind: "team announcement",
@@ -66,7 +62,6 @@ const notices: Week16Notice[] = [
   {
     gameId: "401873148",
     matchup: "Cardinals at Saints",
-    teams: ["arizona-cardinals"],
     date: "2026-12-21",
     dateLabel: "Dec. 21, 2026",
     kind: "team announcement",
@@ -79,9 +74,8 @@ const notices: Week16Notice[] = [
   },
 ];
 
-export function Week16Availability({ gameId, teamFilter = "" }: { gameId?: string; teamFilter?: string }) {
-  const shown = notices.filter((notice) =>
-    (!gameId || notice.gameId === gameId) && (!teamFilter || notice.teams.includes(teamFilter)));
+export function Week16Availability({ gameId }: { gameId?: string }) {
+  const shown = notices.filter((notice) => !gameId || notice.gameId === gameId);
   if (shown.length === 0) return null;
   return (
     <section className="apex-container db-section" id="week16-availability" aria-labelledby="week16-availability-title">

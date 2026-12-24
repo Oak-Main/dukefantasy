@@ -1,6 +1,3 @@
-"use client";
-
-import { useMemo } from "react";
 import type { BroadcastTeam } from "@/lib/homepage";
 import { injuryResearch, inGameOutcome, weeklyInjuryReport, type WeeklyInjuryRow } from "@/lib/injury-report";
 import { EvidenceLinks } from "./evidence-links";
@@ -10,15 +7,12 @@ import { EvidenceLinks } from "./evidence-links";
  * carried, starters and key players first.
  *
  * It reads the published research module and nothing else, so an empty module
- * renders nothing rather than an empty board. The page's team filter reaches
- * every other section, so it narrows this one too; a team with no published row
- * keeps the section and says so rather than dropping the anchor the hero links to.
+ * renders nothing rather than an empty board.
  */
-export function WeeklyInjuryReport({ teams, teamFilter = "" }: { teams: readonly BroadcastTeam[]; teamFilter?: string }) {
-  const teamBySlug = useMemo(() => new Map(teams.map((team) => [team.slug, team])), [teams]);
-  const published = useMemo(() => weeklyInjuryReport(), []);
-  if (!published.length) return null;
-  const rows = teamFilter ? published.filter((row) => row.teamSlug === teamFilter) : published;
+export function WeeklyInjuryReport({ teams }: { teams: readonly BroadcastTeam[] }) {
+  const teamBySlug = new Map(teams.map((team) => [team.slug, team]));
+  const rows = weeklyInjuryReport();
+  if (!rows.length) return null;
 
   const lead = rows.filter((row) => row.prominence === "starter" || row.prominence === "key");
   const rest = rows.filter((row) => row.prominence !== "starter" && row.prominence !== "key");
@@ -98,9 +92,6 @@ export function WeeklyInjuryReport({ teams, teamFilter = "" }: { teams: readonly
           <h3 className="inj-report-group">Other reported injuries</h3>
           <div className="research-card-grid">{rest.map(renderRow)}</div>
         </>
-      ) : null}
-      {!rows.length ? (
-        <p className="db-empty">No Week {injuryResearch.week} injuries published for this team.</p>
       ) : null}
     </section>
   );

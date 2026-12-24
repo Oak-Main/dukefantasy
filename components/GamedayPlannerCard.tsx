@@ -96,7 +96,7 @@ function TeamMark({ team, size = "md" }: { team: Team; size?: "md" | "lg" }) {
 
 function NotPublished() {
   return (
-    <span className="text-sm text-slate-500 italic">Not published</span>
+    <span className="text-sm text-slate-400 italic">Not published</span>
   );
 }
 
@@ -132,7 +132,7 @@ function InfoRow({
       <RowIcon>{icon}</RowIcon>
       <div className="min-w-0 flex-1">
         <div
-          className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-1"
+          className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 mb-1"
         >
           {label}
         </div>
@@ -169,7 +169,7 @@ export default function GamedayPlannerCard({
 
   return (
     <div
-      className="w-full max-w-md rounded-2xl overflow-hidden"
+      className="w-full rounded-2xl overflow-hidden"
       style={{
         backgroundColor: SURFACE,
         border: "1px solid rgba(255,255,255,0.07)",
@@ -188,12 +188,12 @@ export default function GamedayPlannerCard({
         {/* Date + venue */}
         <div className="flex items-center justify-between mb-4">
           <span
-            className="text-[11px] font-bold uppercase tracking-[0.16em]"
+            className="text-xs font-bold uppercase tracking-[0.16em]"
             style={{ color: GOLD }}
           >
             {formatDate(game.date)}
           </span>
-          <span className="flex items-center gap-1 text-[11px] text-slate-400">
+          <span className="flex items-center gap-1 text-xs text-slate-400">
             <MapPin className="h-3 w-3" />
             {game.venue}, {game.city}
           </span>
@@ -208,7 +208,7 @@ export default function GamedayPlannerCard({
               <div className="text-sm font-semibold text-white leading-tight">
                 {game.awayTeam.name}
               </div>
-              <div className="text-[11px] text-slate-500 uppercase tracking-wider mt-0.5">
+              <div className="text-xs text-slate-400 uppercase tracking-wider mt-0.5">
                 Away
               </div>
             </div>
@@ -231,7 +231,7 @@ export default function GamedayPlannerCard({
               <div className="text-sm font-semibold text-white leading-tight">
                 {game.homeTeam.name}
               </div>
-              <div className="text-[11px] text-slate-500 uppercase tracking-wider mt-0.5">
+              <div className="text-xs text-slate-400 uppercase tracking-wider mt-0.5">
                 Home
               </div>
             </div>
@@ -267,7 +267,7 @@ export default function GamedayPlannerCard({
             </span>
             <div className="flex flex-col">
               <span className="text-sm text-slate-200">{weather.summary}</span>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-400">
                 Wind {weather.windMph} mph
               </span>
             </div>
@@ -315,7 +315,7 @@ export default function GamedayPlannerCard({
               {radio.station}
             </span>
             <span className="text-sm text-slate-400">{radio.frequency}</span>
-            <span className="text-xs text-slate-500">· {radio.market}</span>
+            <span className="text-xs text-slate-400">· {radio.market}</span>
           </div>
         ) : (
           <NotPublished />
@@ -333,7 +333,7 @@ export default function GamedayPlannerCard({
               {parking.summary}
             </p>
             <span
-              className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full"
+              className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full"
               style={{
                 backgroundColor: "rgba(245,181,66,0.10)",
                 color: GOLD,

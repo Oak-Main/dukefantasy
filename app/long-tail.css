@@ -1275,7 +1275,7 @@
 .hub-hero h1 > span {
   color: var(--muted-foreground);
   display: block;
-  font-size: 0.48em;
+  font-size: max(12px, 0.48em);
   letter-spacing: -0.035em;
   margin-top: 9px;
 }
@@ -1319,9 +1319,6 @@
 .hub-stat-chip small {
   color: var(--muted-foreground);
   font-size: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .hub-stat-chip strong {
@@ -1724,7 +1721,7 @@
   }
 
   .hub-stat-chip {
-    flex: 0 0 150px;
+    flex: 1 0 150px;
     scroll-snap-align: start;
   }
 

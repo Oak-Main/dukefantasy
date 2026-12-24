@@ -25,12 +25,12 @@ export function MarqueeGame({
 
   return (
     <section
-      className="apex-marquee apex-enter"
+      className="apex-marquee"
       aria-labelledby="marquee-title"
     >
       <Image
         className="apex-marquee-image"
-        src="/images/saturday-lights.png"
+        src="/images/saturday-lights.webp"
         alt=""
         fill
         sizes="(max-width: 600px) 100vw, (max-width: 1400px) 92vw, 1320px"

@@ -9,37 +9,22 @@ import {
   type KeyboardEvent,
 } from "react";
 import { ArrowRight, Search as SearchIcon } from "lucide-react";
-import type { PlayerIndexEntry } from "@/lib/cfb-dataset";
-import { playerSlugForName } from "@/lib/player-records";
-import type { Coach, Team } from "@/lib/types";
+import type { BroadcastTeam } from "@/lib/homepage";
 import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { TeamMark } from "./broadcast/primitives";
 
-interface PlayerSearchResult extends PlayerIndexEntry {
-  teamName: string;
-}
+/** Capped so a short query stays readable. */
+const matchTeams = (teams: readonly BroadcastTeam[], query: string) => {
+  const wanted = query.trim().toLowerCase();
+  if (!wanted) return [];
+  return teams
+    .filter((team) => `${team.name} ${team.shortName} ${team.abbreviation} ${team.conference}`.toLowerCase().includes(wanted))
+    .slice(0, 8);
+};
 
-interface SiteSearchPageProps {
-  teams: readonly Team[];
-  coaches: readonly Coach[];
-  searchPlayers: (query: string, limit?: number) => PlayerSearchResult[];
-}
+const suggestions = ["Chiefs", "Eagles", "Bills"];
 
-type SearchGroup = "TEAMS" | "COACHES" | "PLAYERS";
-
-interface SearchResult {
-  key: string;
-  group: SearchGroup;
-  href: string;
-  primary: string;
-  team?: Team;
-  meta: string[];
-  marker: string;
-}
-
-const suggestions = ["Clemson", "Dabo Swinney", "Arch Manning"];
-
-export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPageProps) {
+export function SiteSearchPage({ teams }: { teams: readonly BroadcastTeam[] }) {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -56,90 +41,7 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
     return () => window.clearTimeout(timer);
   }, [query]);
 
-  const teamsById = useMemo(
-    () => new Map(teams.map((team) => [team.id, team])),
-    [teams],
-  );
-  const normalizedQuery = debouncedQuery.toLowerCase();
-
-  const teamResults = useMemo<SearchResult[]>(() => {
-    if (!normalizedQuery) return [];
-    return teams
-      .filter((team) =>
-        `${team.name} ${team.shortName} ${team.abbreviation} ${team.conference}`
-          .toLowerCase()
-          .includes(normalizedQuery),
-      )
-      .slice(0, 8)
-      .map((team) => ({
-        key: `team-${team.id}`,
-        group: "TEAMS",
-        href: `/teams/${team.slug}`,
-        primary: team.name,
-        team,
-        meta: [team.conference],
-        marker: team.abbreviation,
-      }));
-  }, [normalizedQuery, teams]);
-
-  const coachResults = useMemo<SearchResult[]>(() => {
-    if (!normalizedQuery) return [];
-    return coaches
-      .filter((coach) => {
-        const team = teamsById.get(coach.teamId);
-        return `${coach.name} ${coach.title} ${team?.name ?? ""}`
-          .toLowerCase()
-          .includes(normalizedQuery);
-      })
-      .slice(0, 8)
-      .map((coach) => {
-        const team = teamsById.get(coach.teamId);
-        return {
-          key: `coach-${coach.id}`,
-          group: "COACHES",
-          href: `/coaches/${coach.slug}`,
-          primary: coach.name,
-          meta: [team?.name ?? coach.teamId, coach.title],
-          marker: coach.name
-            .split(" ")
-            .map((part) => part[0])
-            .join("")
-            .slice(0, 2),
-        };
-      });
-  }, [coaches, normalizedQuery, teamsById]);
-
-  const playerResults = useMemo<SearchResult[]>(() => {
-    if (!debouncedQuery) return [];
-    return searchPlayers(debouncedQuery, 10).map((player) => {
-      const team = teamsById.get(player.t);
-      return {
-        key: `player-${player.n}-${player.t}`,
-        group: "PLAYERS",
-        href: `/players/${playerSlugForName(player.n)}`,
-        primary: player.n,
-        meta: [player.p ?? "Position not listed", team?.name ?? player.teamName],
-        marker: player.p ?? "—",
-      };
-    });
-  }, [debouncedQuery, searchPlayers, teamsById]);
-
-  const allResults = useMemo(
-    () => [...teamResults, ...coachResults, ...playerResults],
-    [coachResults, playerResults, teamResults],
-  );
-  const groups = useMemo(
-    () => [
-      { label: "TEAMS" as const, results: teamResults },
-      { label: "COACHES" as const, results: coachResults },
-      { label: "PLAYERS" as const, results: playerResults },
-    ],
-    [coachResults, playerResults, teamResults],
-  );
-  const indexByKey = useMemo(
-    () => new Map(allResults.map((result, index) => [result.key, index])),
-    [allResults],
-  );
+  const allResults = useMemo(() => matchTeams(teams, debouncedQuery), [debouncedQuery, teams]);
 
   useEffect(() => {
     setActiveIndex(allResults.length ? 0 : -1);
@@ -150,7 +52,7 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
 
   function navigateToActive() {
     const result = allResults[activeIndex];
-    if (result) window.location.assign(result.href);
+    if (result) window.location.assign(`/teams/${result.slug}`);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -182,57 +84,20 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
       const submittedQuery = String(
         new FormData(event.currentTarget).get("q") ?? query,
       ).trim();
-      const lower = submittedQuery.toLowerCase();
       setQuery(submittedQuery);
       setDebouncedQuery(submittedQuery);
-      const matchedTeams = lower
-        ? teams
-            .filter((team) =>
-              `${team.name} ${team.shortName} ${team.abbreviation} ${team.conference}`
-                .toLowerCase()
-                .includes(lower),
-            )
-            .slice(0, 8)
-            .map((team) => ({
-              name: team.name,
-              conference: team.conference,
-              record: team.record,
-              href: `/teams/${team.slug}`,
-            }))
-        : [];
-      const matchedCoaches = lower
-        ? coaches
-            .filter((coach) => {
-              const team = teamsById.get(coach.teamId);
-              return `${coach.name} ${coach.title} ${team?.name ?? ""}`
-                .toLowerCase()
-                .includes(lower);
-            })
-            .slice(0, 8)
-            .map((coach) => ({
-              name: coach.name,
-              title: coach.title,
-              team: teamsById.get(coach.teamId)?.name ?? coach.teamId,
-              href: `/coaches/${coach.slug}`,
-            }))
-        : [];
-      const matchedPlayers = submittedQuery
-        ? searchPlayers(submittedQuery, 10).map((player) => ({
-            name: player.n,
-            position: player.p ?? "Position not listed",
-            team: teamsById.get(player.t)?.name ?? player.teamName,
-            href: `/players/${playerSlugForName(player.n)}`,
-          }))
-        : [];
+      const matchedTeams = matchTeams(teams, submittedQuery).map((team) => ({
+        name: team.name,
+        conference: team.conference,
+        record: team.record,
+        href: `/teams/${team.slug}`,
+      }));
       native.respondWith(
         Promise.resolve({
           query: submittedQuery,
           datasetSeason: 2026,
-          totalResults:
-            matchedTeams.length + matchedCoaches.length + matchedPlayers.length,
+          totalResults: matchedTeams.length,
           teams: matchedTeams,
-          coaches: matchedCoaches,
-          players: matchedPlayers,
           sourceUrl: "https://dukefantasy.com/search",
         }),
       );
@@ -262,11 +127,11 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
           className="lt-search-form"
           aria-label="Site-wide search"
           toolname="search_duke_fantasy_nfl"
-          tooldescription="Search all 32 NFL teams, coaches, and rostered players in the verified 2026 Duke Fantasy dataset (non-PII public lookup)."
+          tooldescription="Search all 32 NFL teams in the verified 2026 Duke Fantasy dataset (non-PII public lookup)."
           onSubmit={handleSubmit}
         >
           <SearchIcon aria-hidden="true" />
-          <label className="sr-only" htmlFor="site-wide-search">Search teams, coaches, and players</label>
+          <label className="sr-only" htmlFor="site-wide-search">Search teams</label>
           <input
             ref={searchInputRef}
             id="site-wide-search"
@@ -275,8 +140,8 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search teams or players"
-            toolparamdescription="NFL team name, abbreviation, conference, coach name, or rostered player name for public 2026 NFL directory lookup."
+            placeholder="Search teams"
+            toolparamdescription="NFL team name, city, abbreviation or conference."
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
@@ -300,7 +165,7 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
         {!debouncedQuery ? (
           <div className="lt-search-suggestions">
             <span className="lt-eyebrow">SUGGESTED SEARCHES</span>
-            <p>Try Chiefs, Mahomes, or your hometown team.</p>
+            <p>Try a team, a city or a conference.</p>
             <div>
               {suggestions.map((suggestion) => (
                 <button type="button" key={suggestion} onClick={() => chooseSuggestion(suggestion)}>
@@ -318,50 +183,40 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
             aria-label="Search results"
             aria-busy={isDebouncing}
           >
-            {groups.map((group) =>
-              group.results.length ? (
-                <div className="lt-search-group" key={group.label}>
-                  <div className="lt-search-group__heading">
-                    <h2 id={`search-group-${group.label.toLowerCase()}`} className="font-display">{group.label}</h2>
-                    <span>{group.results.length}</span>
-                  </div>
-                  <div>
-                    {group.results.map((result) => {
-                      const resultIndex = indexByKey.get(result.key) ?? -1;
-                      const isActive = resultIndex === activeIndex;
-                      return (
-                        <a
-                          id={`site-search-result-${resultIndex}`}
-                          className="lt-search-result"
-                          href={result.href}
-                          key={result.key}
-                          role="option"
-                          aria-selected={isActive}
-                          data-active={isActive || undefined}
-                          onMouseEnter={() => setActiveIndex(resultIndex)}
-                          onFocus={() => setActiveIndex(resultIndex)}
-                        >
-                          <span className="lt-search-result__mark" aria-hidden="true">
-                            {result.team ? <TeamMark team={result.team} size="sm" /> : <b className="font-display">{result.marker}</b>}
-                          </span>
-                          <span className="lt-search-result__copy">
-                            <strong>{result.primary}</strong>
-                            <span>{result.meta.map((item, index) => <span key={item}>{index ? " · " : ""}{item}</span>)}</span>
-                          </span>
-                          <ArrowRight aria-hidden="true" />
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null,
-            )}
+            <div className="lt-search-group">
+              <div className="lt-search-group__heading">
+                <h2 className="font-display">Teams</h2>
+                <span>{allResults.length}</span>
+              </div>
+              <div>
+                {allResults.map((team, index) => (
+                  <a
+                    id={`site-search-result-${index}`}
+                    className="lt-search-result"
+                    href={`/teams/${team.slug}`}
+                    key={team.slug}
+                    role="option"
+                    aria-selected={index === activeIndex}
+                    data-active={index === activeIndex || undefined}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onFocus={() => setActiveIndex(index)}
+                  >
+                    <span className="lt-search-result__mark" aria-hidden="true"><TeamMark team={team} size="sm" /></span>
+                    <span className="lt-search-result__copy">
+                      <strong>{team.name}</strong>
+                      <span>{team.conference} · {team.record}</span>
+                    </span>
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         ) : (
           <div className="lt-empty-state lt-empty-state--search" role="status">
             <SearchIcon aria-hidden="true" />
             <h2 className="font-display">No results</h2>
-            <p>No teams, coaches, or players match “{debouncedQuery}”.</p>
+            <p>No teams match “{debouncedQuery}”.</p>
           </div>
         )}
       </section>

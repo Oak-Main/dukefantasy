@@ -20,11 +20,12 @@ async function get(path) {
   return response;
 }
 for (const [path, match] of [
-  ["/", new RegExp(`Week ${editorial.week} Fantasy Desk`)],
+  ["/", /Who’s out this week/],
   ["/scores", /Select scoreboard week/],
   ["/schedule", /2026/],
   ["/fantasy-desk", new RegExp(`Week ${editorial.week} Fantasy Desk`)],
-  ["/injuries", /Kyle Monangai/],
+  ["/injuries", new RegExp(`Week ${editorial.week} injury statuses`)],
+  ["/injuries/week-13", /Kyle Monangai/],
   ["/transactions", /Tanner Hudson/],
   ["/stats", /Matthew Stafford/],
   ["/data-sources", new RegExp(manifest.sourceAsOf)],

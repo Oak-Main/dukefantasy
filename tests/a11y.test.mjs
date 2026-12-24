@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [component, portalBoard, searchPage, stadiumPages, css, broadcastHeader] = await Promise.all([
-  readFile(new URL("../components/HubApp.tsx", import.meta.url), "utf8"),
+const [shell, gamePage, portalBoard, searchPage, stadiumPages, css, broadcastHeader] = await Promise.all([
+  readFile(new URL("../components/hub-shell.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../components/game-page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../components/transfer-portal-board.tsx", import.meta.url), "utf8"),
   readFile(new URL("../components/site-search-page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../components/stadium-pages.tsx", import.meta.url), "utf8"),
@@ -13,8 +14,8 @@ const [component, portalBoard, searchPage, stadiumPages, css, broadcastHeader] =
 
 test("global shell includes accessibility foundations", () => {
   assert.match(broadcastHeader, /className="skip-link"/);
-  assert.match(component, /<main id="main-content" className="route-frame"/);
-  assert.match(component, /aria-modal="true"/);
+  assert.match(shell, /<main id="main-content" className="route-frame"/);
+  assert.match(shell, /aria-modal="true"/);
   assert.match(portalBoard, /className="db-table-wrap db-desktop-data-table"/);
   assert.match(portalBoard, /<MobileDataCardStack label="Transfer portal records">/);
   assert.match(searchPage, /event\.key === "ArrowDown"/);
@@ -26,7 +27,7 @@ test("global shell includes accessibility foundations", () => {
 });
 
 test("visual metrics have accessible names or text equivalents", () => {
-  assert.match(component, /role="img"/);
-  assert.match(component, /aria-label=\{`/);
-  assert.match(component, /Line movement from/);
+  assert.match(gamePage, /role="img"/);
+  assert.match(gamePage, /aria-label=\{`/);
+  assert.match(gamePage, /Line movement from/);
 });

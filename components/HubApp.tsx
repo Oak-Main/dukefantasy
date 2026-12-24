@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { ChevronLeft, ChevronRight, CircleOff, RefreshCw } from "lucide-react";
+import { ABOUT_AEO_GUIDE, HOME_AEO_GUIDE, METHODOLOGY_AEO_GUIDE } from "@/lib/aeo-content";
 import {
   broadcastAsOf,
   broadcastNote,
@@ -13,854 +10,84 @@ import {
   getStadiumBySlug,
   getTeam,
   getTeamBySlug,
-  modelEstimatesAvailable,
   portalEvents,
   radioAsOf,
   radioForTeam,
-  searchPlayers,
   stadiums,
   teams,
   tvRows,
   tvWeeks,
 } from "@/lib/cfb-dataset";
+import { brand } from "@/lib/config";
 import { byeTeams, editionGames, refreshWeek } from "@/lib/content-refresh";
-import { brand, disclosureVersion } from "@/lib/config";
-import { homepageData, tickerGames } from "@/lib/homepage-data";
-import { applyLivePatch, patchGames } from "@/lib/live-scoreboard";
-import { gameAnswer, reviewedGameBroadcast } from "@/lib/game-answer";
+import { getFeatureEdition } from "@/lib/feature-editions";
+import { cardGames, homepageData, siteTeams, tickerGames } from "@/lib/homepage-data";
+import { injuryArchiveWeek } from "@/lib/injury-archive";
 import { getRosterPlayerBySlug } from "@/lib/player-records";
-import {
-  continuousWeeks,
-  requestedScoreboardWeek,
-  gamesForWeek,
-} from "@/lib/scoreboard";
 import { divisionPlace, getTeamHubData } from "@/lib/team-hub";
-import type { Game, Provenance, Team } from "@/lib/types";
-import { PlayerRecordPage } from "./player-record-page";
-import { SiteSearchPage } from "./site-search-page";
-import { SourceMeta } from "./SourceMeta";
-import { StadiumDetail, StadiumDirectory } from "./stadium-pages";
-import { BroadcastFooter } from "./broadcast/footer";
+import type { Team } from "@/lib/types";
+import { AeoReferenceGuide } from "./AeoReferenceGuide";
 import { AnalyticsChoiceButton } from "./analytics-consent";
-import { BroadcastHeader } from "./broadcast/header";
+import { BroadcastFooter } from "./broadcast/footer";
 import { BroadcastHomepage } from "./broadcast/homepage";
-import { LiveFreshness, LiveScoreAnnouncer } from "./broadcast/live-status";
-import { ScoreTicker } from "./broadcast/score-ticker";
-import { useLiveScoreboard } from "./broadcast/use-live-scoreboard";
-import { WatchPage } from "./broadcast/watch-page";
-import { CoachingLedger } from "./coaching-ledger";
+import { ConfirmedPlayoffClinches } from "./confirmed-playoff-clinches";
 import { DfsHubPage } from "./dfs-hub";
-import { LiveInjuries } from "./live-injuries";
+import { FantasyDeskPage } from "./fantasy-desk-page";
+import { GameDayInactiveLists } from "./game-day-inactive-lists";
+import { HubShell } from "./hub-shell";
+import { InjuryArchivePage } from "./injury-archive-page";
 import { InjuryReportPage } from "./injury-report-page";
-import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants-status";
+import { LiveInjuries } from "./live-injuries";
+import { Monogram } from "./monogram";
+import { ContentSourcesPage, StatLeadersPage, TransactionsPage } from "./nfl-research-pages";
+import { EmptyState, PageHeading } from "./page-parts";
+import { PlayerRecordPage } from "./player-record-page";
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
 import { Week14SundayAvailability } from "./week14-sunday-availability";
-import { Week15Availability, patriotsLeagueSource } from "./week15-availability";
+import { Week15Availability } from "./week15-availability";
 import { Week16Availability } from "./week16-availability";
-import { Week16Stakes } from "./week16-stakes";
-import { GameDayInactiveLists } from "./game-day-inactive-lists";
-import { ConfirmedPlayoffClinches } from "./confirmed-playoff-clinches";
-import { FantasyDeskPage } from "./fantasy-desk-page";
-import { XAndYsPage } from "./x-and-ys";
-import { TeamHub } from "./team-hub/team-hub";
-import { ContentSourcesPage, StatLeadersPage, TransactionsPage } from "./nfl-research-pages";
-import { FavoritesProvider, useFavoriteGesture } from "./polish/favorites";
-import {
-  GameActionSheet,
-  GameActionsButton,
-  useGameActionSheet,
-} from "./polish/game-actions";
-import { BoardSkeleton } from "./polish/skeletons";
-import GamedayPlannerCard from "./GamedayPlannerCard";
-import { getFeatureEdition } from "@/lib/feature-editions";
-import { ABOUT_AEO_GUIDE, METHODOLOGY_AEO_GUIDE } from "@/lib/aeo-content";
-import { AeoReferenceGuide } from "./AeoReferenceGuide";
-import {
-  FeatureCalls,
-  FeatureCover,
-  FeatureCta,
-  FeatureDrives,
-  FeatureEvidence,
-  FeatureNotes,
-  FeatureResult,
-  FeatureStats,
-} from "./feature/game-feature";
 
-type Mode = "clean" | "analysis";
-type ScoreFilter = "All" | "AFC" | "NFC" | "Favorites";
+const teamFor = getTeam;
 
-const percent = (value: number) => `${Math.round(value * 100)}%`;
-
-function teamFor(teamId: string) {
-  return getTeam(teamId);
-}
-
-function ModeDialog({
-  open,
-  onClose,
-  onConfirm,
-}: {
-  open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-}) {
-  const [ageConfirmed, setAgeConfirmed] = useState(false);
-  const [jurisdiction, setJurisdiction] = useState("");
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-
+async function GameRoute({ gameId }: { gameId: string }) {
+  const { GamePage } = await import("./game-page");
+  const game = getGame(gameId) ?? games[0];
+  const station = radioForTeam(game.homeTeamId);
+  const stadium = getStadiumBySlug(game.venueSlug);
   return (
-      <dialog
-        ref={dialogRef}
-        className="mode-dialog"
-        aria-modal="true"
-        aria-labelledby="mode-dialog-title"
-        onCancel={(event) => {
-          event.preventDefault();
-          onClose();
-        }}
-      >
-        <span className="eyebrow">Optional experience</span>
-        <h2 id="mode-dialog-title">Show Odds & DFS Mode?</h2>
-        <p>
-          Analysis mode adds model distributions and market context. It does not
-          confirm legal eligibility, offer wagering, or guarantee an outcome.
-        </p>
-        <label className="check-row">
-          <input
-            type="checkbox"
-            checked={ageConfirmed}
-            onChange={(event) => setAgeConfirmed(event.target.checked)}
-          />
-          <span>I confirm I am at least 21 years old.</span>
-        </label>
-        <label>
-          Coarse jurisdiction
-          <select value={jurisdiction} onChange={(event) => setJurisdiction(event.target.value)}>
-            <option value="">Choose a region</option>
-            <option value="us-general">United States — general preview</option>
-            <option value="outside-us">Outside the United States</option>
-            <option value="unknown">Prefer not to say</option>
-          </select>
-        </label>
-        <p className="fine-print">
-          No exact birth date or precise location is collected. Operator actions remain disabled
-          because no partners or jurisdiction matrix are configured.
-        </p>
-        <div className="dialog-actions">
-          <button className="button button--ghost" type="button" onClick={onClose}>
-            Stay in Clean Mode
-          </button>
-          <button
-            className="button button--gold"
-            type="button"
-            disabled={!ageConfirmed || !jurisdiction}
-            onClick={onConfirm}
-          >
-            Enable preview
-          </button>
-        </div>
-      </dialog>
-  );
-}
-
-function Monogram({ team, size = "md" }: { team: Team; size?: "sm" | "md" | "lg" }) {
-  const favoriteGesture = useFavoriteGesture(team.id, team.shortName);
-  return (
-    <span
-      className={`monogram monogram--${size}${team.logo ? " monogram--img" : ""}`}
-      style={{ "--team-color": team.color } as React.CSSProperties}
-      aria-hidden="true"
-      {...favoriteGesture}
-    >
-      {team.logo ? (
-        <img src={team.logo} alt="" loading="lazy" decoding="async" />
-      ) : (
-        team.monogram
-      )}
-    </span>
-  );
-}
-
-function Freshness({ provenance }: { provenance: Provenance }) {
-  const date = new Date(provenance.sourceAsOf).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-  return (
-    <span className="freshness">
-      <span aria-hidden="true" />
-      Dataset · as of {date}
-    </span>
-  );
-}
-
-function GameCard({
-  game,
-  mode,
-  favoriteIds,
-  onFavorite,
-}: {
-  game: Game;
-  mode: Mode;
-  favoriteIds: Set<string>;
-  onFavorite: (teamId: string) => void;
-}) {
-  const away = teamFor(game.awayTeamId);
-  const home = teamFor(game.homeTeamId);
-  const isFavorite = favoriteIds.has(away.id) || favoriteIds.has(home.id);
-  const actions = useGameActionSheet();
-  const gameLabel = `${away.shortName} at ${home.shortName}`;
-
-  return (
-    <>
-      <article className="game-card" {...actions.longPressProps}>
-        <div className="game-card__topline">
-          <span className={`status status--${game.status}`}>
-            {game.status === "live" ? <span className="sr-only">Live: </span> : null}
-            {game.statusDetail}
-          </span>
-          <span>{game.kickoffLabel}</span>
-          <button
-            className="favorite-button"
-            type="button"
-            onClick={() => onFavorite(home.id)}
-            aria-pressed={isFavorite}
-            aria-label={`${isFavorite ? "Remove" : "Add"} ${home.shortName} as a favorite`}
-          >
-            {isFavorite ? "★" : "☆"}
-          </button>
-        </div>
-        <a className="game-card__matchup" href={`/games/${game.id}`}>
-          <div className="team-line">
-            <Monogram team={away} />
-            <span>
-              <small>{away.rank ? `#${away.rank}` : away.conference}</small>
-              <strong>{away.shortName}</strong>
-              <em>{away.record}</em>
-            </span>
-            <b>{game.awayScore ?? "—"}</b>
-          </div>
-          <div className="team-line">
-            <Monogram team={home} />
-            <span>
-              <small>{home.rank ? `#${home.rank}` : home.conference}</small>
-              <strong>{home.shortName}</strong>
-              <em>{home.record}</em>
-            </span>
-            <b>{game.homeScore ?? "—"}</b>
-          </div>
-        </a>
-        <div className="game-card__meta">
-          <span>{game.venue}</span>
-          <span>
-            {game.broadcast
-              ? game.broadcast
-              : game.weather
-                ? `${game.weather.temperature}° · ${game.weather.summary}`
-                : "Network not assigned"}
-          </span>
-        </div>
-        <div className="game-card__actions">
-          <a href={`/games/${game.id}`}>{game.status === "final" ? "Final score" : "Preview"}</a>
-          <a href="/watch">Watch status</a>
-          <a href={game.venueSlug ? `/stadiums/${game.venueSlug}` : "/stadiums"}>Gameday guide</a>
-          <GameActionsButton
-            className="game-card__more"
-            label={`More actions for ${gameLabel}`}
-            onClick={() => actions.setOpen(true)}
-          />
-        </div>
-        {mode === "analysis" && game.line ? (
-          <div className="odds-strip">
-            <span>MARKET</span>
-            <strong>
-              {home.abbreviation} {game.line.home}
-            </strong>
-            <small>Market context · no operator actions</small>
-          </div>
-        ) : null}
-      </article>
-      <GameActionSheet
-        open={actions.open}
-        onOpenChange={actions.setOpen}
-        gameLabel={gameLabel}
-        matchupHref={`/games/${game.id}`}
-        guideHref={game.venueSlug ? `/stadiums/${game.venueSlug}` : "/stadiums"}
-      />
-    </>
-  );
-}
-
-function PageHeading({
-  eyebrow,
-  title,
-  description,
-  actions,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  actions?: React.ReactNode;
-}) {
-  return (
-    <header className="page-heading">
-      <div>
-        <span className="eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
-        <p>{description}</p>
-      </div>
-      {actions ? <div className="page-heading__actions">{actions}</div> : null}
-    </header>
-  );
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-  href,
-  linkLabel = "View all",
-}: {
-  eyebrow: string;
-  title: string;
-  href?: string;
-  linkLabel?: string;
-}) {
-  return (
-    <div className="section-heading">
-      <div>
-        <span className="eyebrow">{eyebrow}</span>
-        <h2>{title}</h2>
-      </div>
-      {href ? (
-        <a href={href}>
-          {linkLabel} <span aria-hidden="true">→</span>
-        </a>
-      ) : null}
-    </div>
-  );
-}
-
-interface HomeProps {
-  mode: Mode;
-  favorites: Set<string>;
-  onFavorite: (teamId: string) => void;
-}
-
-function ScoresPage({ mode, favorites, onFavorite, requestedWeek }: HomeProps & { requestedWeek?: string | string[] }) {
-  const publishedWeeks = useMemo(
-    () => [...new Set(games.map((game) => game.week))].sort((a, b) => a - b),
-    [],
-  );
-  const weeks = useMemo(() => continuousWeeks(publishedWeeks), [publishedWeeks]);
-  const [week, setWeek] = useState(() => requestedScoreboardWeek(games, broadcastAsOf, requestedWeek));
-  const [filter, setFilter] = useState<ScoreFilter>("All");
-  const [isPending, startTransition] = useTransition();
-  const [pullDistance, setPullDistance] = useState(0);
-  const [refreshMessage, setRefreshMessage] = useState("");
-  const weekRail = useRef<HTMLFieldSetElement>(null);
-  const gesture = useRef({ active: false, x: 0, y: 0 });
-  const { patches } = useLiveScoreboard();
-  // Baked rows stay the source of truth for week membership and order; the
-  // live overlay (matched by ESPN event id) only moves status, detail, scores.
-  const bakedWeekGames = gamesForWeek(games, week);
-  const weekGames = patchGames(bakedWeekGames, patches);
-  const liveCount = weekGames.filter((game) => game.status === "live").length;
-  const filtered = weekGames.filter((game) => {
-    const away = teamFor(game.awayTeamId);
-    const home = teamFor(game.homeTeamId);
-    if (filter === "All") return true;
-    if (filter === "Favorites") return favorites.has(away.id) || favorites.has(home.id);
-    return away.conference === filter || home.conference === filter;
-  });
-  const weekIndex = weeks.indexOf(week);
-  const previousWeek = weekIndex > 0 ? weeks[weekIndex - 1] : undefined;
-  const nextWeek = weekIndex >= 0 && weekIndex < weeks.length - 1 ? weeks[weekIndex + 1] : undefined;
-  const shownIds = new Set(filtered.map((game) => game.id));
-  const announcerGames = bakedWeekGames
-    .filter((game) => shownIds.has(game.id))
-    .map((game) => ({
-      id: game.id,
-      status: game.status,
-      away: teamFor(game.awayTeamId).shortName,
-      home: teamFor(game.homeTeamId).shortName,
-    }));
-
-  const updateWeek = (value: number | undefined) => {
-    if (value == null || value === week) return;
-    startTransition(() => setWeek(value));
-  };
-
-  useEffect(() => {
-    const active = weekRail.current?.querySelector<HTMLElement>(`[data-week="${week}"]`);
-    active?.scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" });
-  }, [week]);
-
-  const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
-    if (!event.isPrimary || event.pointerType === "mouse") return;
-    const target = event.target instanceof Element ? event.target : null;
-    if (target?.closest("a, button, input, select, textarea, summary, fieldset")) return;
-    gesture.current = { active: true, x: event.clientX, y: event.clientY };
-  };
-
-  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (!gesture.current.active) return;
-    const deltaX = event.clientX - gesture.current.x;
-    const deltaY = event.clientY - gesture.current.y;
-    if (window.scrollY <= 1 && deltaY > 0 && Math.abs(deltaY) > Math.abs(deltaX)) {
-      setPullDistance(Math.min(64, deltaY * 0.45));
-    }
-  };
-
-  const finishGesture = (event: React.PointerEvent<HTMLElement>) => {
-    if (!gesture.current.active) return;
-    const deltaX = event.clientX - gesture.current.x;
-    const deltaY = event.clientY - gesture.current.y;
-    gesture.current.active = false;
-    if (pullDistance >= 46) {
-      setRefreshMessage(`Week ${week} is current in the published dataset.`);
-    } else if (Math.abs(deltaX) > 62 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
-      updateWeek(deltaX < 0 ? nextWeek : previousWeek);
-    }
-    setPullDistance(0);
-  };
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="PRIORITY 01 · SCOREBOARD"
-        title="The slate, without the scavenger hunt."
-        description={`Scheduled, final, delayed, and postponed game states with assigned TV networks where locked (${broadcastAsOf ?? "—"} source edition; later fixtures remain subject to NFL flex scheduling).`}
-        actions={
-          <span className="freshness-stack">
-            <Freshness provenance={games[0].provenance} />
-            <LiveFreshness ids={bakedWeekGames.map((game) => game.id)} />
-          </span>
-        }
-      />
-      <div className="sticky-tools scoreboard-tools">
-        <div className="scoreboard-week-tools">
-          <fieldset className="date-switcher">
-            <legend className="sr-only">Change scoreboard week</legend>
-            <button
-              type="button"
-              disabled={previousWeek == null}
-              onClick={() => updateWeek(previousWeek)}
-              aria-label={previousWeek == null ? "Previous week unavailable" : `View week ${previousWeek}`}
-            >
-              <ChevronLeft aria-hidden="true" />
-            </button>
-            <span>
-              <small>2026 · WEEK {week}</small>
-              <strong>{weekGames.length} games published</strong>
-            </span>
-            <button
-              type="button"
-              disabled={nextWeek == null}
-              onClick={() => updateWeek(nextWeek)}
-              aria-label={nextWeek == null ? "Next week unavailable" : `View week ${nextWeek}`}
-            >
-              <ChevronRight aria-hidden="true" />
-            </button>
-          </fieldset>
-          <fieldset className="scoreboard-week-rail" ref={weekRail}>
-            <legend className="sr-only">Select scoreboard week</legend>
-            {weeks.map((item) => (
-              <button
-                type="button"
-                key={item}
-                data-week={item}
-                aria-pressed={week === item}
-                onClick={() => updateWeek(item)}
-              >
-                W{item}
-              </button>
-            ))}
-          </fieldset>
-        </div>
-        <fieldset className="filter-chips">
-          <legend className="sr-only">Score filters</legend>
-          {(["All", "AFC", "NFC", "Favorites"] as ScoreFilter[]).map((item) => (
-            <button
-              type="button"
-              key={item}
-              aria-pressed={filter === item}
-              onClick={() => startTransition(() => setFilter(item))}
-            >
-              {item}
-            </button>
-          ))}
-        </fieldset>
-      </div>
-      <section
-        className="content-section scoreboard-touch-zone"
-        aria-busy={isPending}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={finishGesture}
-        onPointerCancel={() => {
-          gesture.current.active = false;
-          setPullDistance(0);
-        }}
-      >
-        <div
-          className="scoreboard-pull-cue"
-          data-ready={pullDistance >= 46 || undefined}
-          style={{ "--pull-distance": `${pullDistance}px` } as React.CSSProperties}
-          aria-hidden="true"
-        >
-          <RefreshCw />
-          <span>{pullDistance >= 46 ? "Release to check" : "Pull to refresh"}</span>
-        </div>
-        <span className="sr-only" aria-live="polite" aria-atomic="true">
-          {refreshMessage || `Week ${week}. ${filtered.length} games shown${filter === "All" ? "" : ` for ${filter}`}.`}
-        </span>
-        <LiveScoreAnnouncer games={announcerGames} />
-        <div className={liveCount > 0 ? "scoreboard-summary scoreboard-summary--live" : "scoreboard-summary"}>
-          <div><span>{weekGames.length}</span><small>WEEK {week} GAMES</small></div>
-          <div><span>{weekGames.filter((game) => game.status === "final").length}</span><small>FINAL</small></div>
-          {liveCount > 0 ? <div><span>{liveCount}</span><small>LIVE</small></div> : null}
-          <div><span>{weekGames.filter((game) => game.status === "scheduled").length}</span><small>SCHEDULED</small></div>
-          <div><span>{teams.length}</span><small>PROGRAMS</small></div>
-          <a href="/schedule">Full schedule →</a>
-        </div>
-        {isPending ? (
-          <div role="status" aria-label="Updating scoreboard">
-            <BoardSkeleton />
-          </div>
-        ) : filtered.length ? (
-          <div className="game-grid game-grid--two scoreboard-results" key={`${week}-${filter}`}>
-            {filtered.map((game) => (
-              <GameCard
-                key={game.id}
-                game={game}
-                mode={mode}
-                favoriteIds={favorites}
-                onFavorite={onFavorite}
-              />
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            icon={<CircleOff aria-hidden="true" />}
-            title={weekGames.length ? "No games match this view." : `Week ${week} is not published yet.`}
-            copy={weekGames.length ? "Choose another filter or add a team to My Teams from any game card." : "Move to another week or open the full season schedule."}
-            href={weekGames.length ? "/teams" : "/schedule"}
-            action={weekGames.length ? "Browse teams" : "Open full schedule"}
-          />
+    <GamePage
+      game={game}
+      feature={getFeatureEdition(game.id) ?? null}
+      away={teamFor(game.awayTeamId)}
+      home={teamFor(game.homeTeamId)}
+      radio={station?.station ? { station: station.station, frequency: station.frequency ?? "", market: station.market ?? "" } : null}
+      parking={stadium ? { summary: stadium.parking.slice(0, 200), lastVerified: stadium.lastVerified } : null}
+      injuryNotes={<>
+        <LiveInjuries view="game" gameId={gameId} />
+        <Week16Availability gameId={gameId} />
+      </>}
+      weekNotes={<>
+        <Week15Availability gameId={gameId} />
+        <GameDayInactiveLists gameId={gameId} />
+        <ConfirmedPlayoffClinches gameId={gameId} />
+        {gameId === "401873126" && (
+          <section className="content-section" aria-labelledby="bills-week15-scenario">
+            <h2 id="bills-week15-scenario">Buffalo clinches the AFC East</h2>
+            <p>Buffalo secured the 2026 AFC East title with its 34–28 victory over Chicago on Saturday, Dec. 19. The Bills confirmed the division title in their postgame announcement.</p>
+            <p><a href="https://www.buffalobills.com/news/buffalo-bills-clinch-2026-afc-east-title">Bills’ official division title announcement</a> · <a href="https://www.nfl.com/games/bears-at-bills-2026-reg-15">NFL Game Center</a> · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/playoff-scenarios/12%2015%2026%20-%20Week%2015%20Playoff%20Scenarios.pdf">NFL Week 15 playoff scenarios</a></p>
+          </section>
         )}
-      </section>
-    </>
-  );
-}
-
-function SchedulePage(props: HomeProps) {
-  const { patches, asOf } = useLiveScoreboard();
-  const liveGames = useMemo(() => patchGames(games, patches), [patches]);
-  const announcerGames = useMemo(
-    () =>
-      games.map((game) => ({
-        id: game.id,
-        status: game.status,
-        away: teamFor(game.awayTeamId).shortName,
-        home: teamFor(game.homeTeamId).shortName,
-      })),
-    [],
-  );
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="SEASON-AWARE SCHEDULE"
-        title="2026 schedule"
-        description={`All 272 regular-season fixtures are listed. Week ${refreshWeek} has ${editionGames.length} games and ${byeTeams.length} byes. Times are Eastern and later games may be flexed.`}
-        actions={asOf != null && patches.size > 0 ? <LiveFreshness /> : undefined}
-      />
-      <section className="content-section schedule-board">
-        <LiveScoreAnnouncer games={announcerGames} />
-        {liveGames.map((game) => (
-          <GameCard
-            key={game.id}
-            game={game}
-            mode={props.mode}
-            favoriteIds={props.favorites}
-            onFavorite={props.onFavorite}
-          />
-        ))}
-      </section>
-    </>
-  );
-}
-
-function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId: string }) {
-  const bakedGame = getGame(gameId) ?? games[0];
-  const { patches } = useLiveScoreboard();
-  // Status, detail and score follow the live feed (same ESPN event id); the
-  // rest of the page stays dataset-backed.
-  const feature = getFeatureEdition(bakedGame.id);
-  const reviewedFinal = feature && bakedGame.status === "final" && bakedGame.provenance.verificationStatus === "corroborated";
-  const sourceGame = reviewedFinal ? bakedGame : applyLivePatch(bakedGame, patches.get(bakedGame.id));
-  const game = sourceGame.id === "401873139" ? { ...sourceGame, broadcast: reviewedGameBroadcast(sourceGame) } : sourceGame;
-  const away = teamFor(game.awayTeamId);
-  const home = teamFor(game.homeTeamId);
-  const homeEdge = Math.round(game.modelHomeWinProbability * 100);
-  const previewFeature = game.status === "final" ? null : feature;
-  const verifiedAnswer = feature ? null : gameAnswer(game, away.name, home.name);
-  const metrics = [
-    ["Play value / drive", away.strength - 65, home.strength - 65],
-    ["Successful play rate", 47, 51],
-    ["Explosive play index", 61, 55],
-    ["Disruption created", 58, 64],
-    ["Returning production", away.returningProduction, home.returningProduction],
-  ] as const;
-
-  const hero = (
-    <div className="game-hero" id={feature ? "game-status" : undefined}>
-      <LiveScoreAnnouncer
-        games={[{ id: bakedGame.id, status: bakedGame.status, away: away.shortName, home: home.shortName }]}
-      />
-      <div className="game-hero__meta">
-        <span className={`status status--${game.status}`}>
-          {game.status === "live" ? <span className="sr-only">Live: </span> : null}
-          {game.statusDetail}
-        </span>
-        <span className="freshness-stack">
-          <Freshness provenance={game.provenance} />
-          <LiveFreshness ids={[bakedGame.id]} />
-        </span>
-      </div>
-      <div className="game-hero__matchup">
-        <TeamHero team={away} score={game.awayScore} />
-        <div className="game-hero__center">
-          <h1 className="sr-only">{feature && game.status === "final"
-            ? `Final score: ${away.name} ${game.awayScore}, ${home.name} ${game.homeScore}`
-            : `${away.name} at ${home.name} ${game.status === "final" ? "final score" : "game preview"}`}</h1>
-          <span>{game.kickoffLabel}</span>
-          <strong>{game.broadcast ?? "Broadcast provider not configured"}</strong>
-          <small>{game.venue} · {game.city}{game.country ? `, ${game.country}` : ""}{game.neutralSite ? ` · Neutral site; ${home.name} designated home` : ""}</small>
-        </div>
-        <TeamHero team={home} score={game.homeScore} />
-      </div>
-      {feature ? <FeatureCta edition={feature} game={game} /> : null}
-      <div className="game-action-row">
-        <a href="/watch">Watch status</a>
-        <a href="/watch#radio">Audio status</a>
-        <a href={game.venueSlug ? `/stadiums/${game.venueSlug}` : "/stadiums"}>Venue guide</a>
-        <a href="/playoff-bracket">Bracket</a>
-        <button type="button" onClick={() => onFavorite(home.id)} aria-pressed={favorites.has(home.id)}>
-          {favorites.has(home.id) ? "★ Favorited" : "☆ Favorite"}
-        </button>
-      </div>
-    </div>
-  );
-
-  return (
-    <>
-      {feature ? (
-        <FeatureCover edition={feature} game={game}>
-          {hero}
-        </FeatureCover>
-      ) : (
-        hero
-      )}
-      {verifiedAnswer && (
-        <section className="content-section" aria-label="Verified matchup facts">
-          <p>{verifiedAnswer}</p>
-          {!!game.sourceUrls?.length && (
-            <p>
-              Sources: {game.sourceUrls.map((url, index) => (
-                <span key={url}>
-                  {index > 0 && " · "}
-                  <a href={url}>{new URL(url).hostname === "site.api.espn.com" ? "ESPN scoreboard" : new URL(url).pathname.startsWith("/games/") ? "NFL game center" : "NFL schedule"}</a>
-                </span>
-              ))}
-              {game.id === "401873139" && <> · <a href={patriotsLeagueSource}>NFL injury and broadcast listing (Dec. 20)</a></>}
-            </p>
-          )}
-        </section>
-      )}
-      <LiveInjuries view="game" gameId={gameId} />
-      <Week16Availability gameId={gameId} />
-      <Week16Stakes gameId={game.id} status={game.status} />
-      <Week15Availability gameId={gameId} />
-      <GameDayInactiveLists gameId={gameId} />
-      <ConfirmedPlayoffClinches gameId={gameId} />
-      {gameId === "401873126" && (
-        <section className="content-section" aria-labelledby="bills-week15-scenario">
-          <h2 id="bills-week15-scenario">Buffalo clinches the AFC East</h2>
-          <p>Buffalo secured the 2026 AFC East title with its 34–28 victory over Chicago on Saturday, Dec. 19. The Bills confirmed the division title in their postgame announcement.</p>
-          <p><a href="https://www.buffalobills.com/news/buffalo-bills-clinch-2026-afc-east-title">Bills’ official division title announcement</a> · <a href="https://www.nfl.com/games/bears-at-bills-2026-reg-15">NFL Game Center</a> · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/playoff-scenarios/12%2015%2026%20-%20Week%2015%20Playoff%20Scenarios.pdf">NFL Week 15 playoff scenarios</a></p>
-        </section>
-      )}
-      <Week14SundayAvailability gameId={gameId} />
-      <Week14JacksonvilleAvailability matchupId={gameId} />
-      {gameId === fortyNinersGiantsGameId ? <FortyNinersGiantsStatus archived={game.status === "live" || game.status === "final"} /> : null}
-      {game.id === "401873109" && (
-        <section className="content-section" aria-labelledby="vikings-patriots-inactives">
-          <h2 id="vikings-patriots-inactives">Pregame inactive · Drake Maye</h2>
-          <p>New England listed quarterback Drake Maye as inactive before the December 10 game.</p>
-          <a href="https://www.patriots.com/news/week-14-inactives-vikings-at-patriots">Patriots’ official game-day inactive list</a>
-        </section>
-      )}
-      {previewFeature ? <FeatureStats edition={previewFeature} /> : null}
-      {feature ? <FeatureResult game={game} away={away} home={home} /> : null}
-
-      {(!feature || previewFeature) && <section className="content-section" style={{ paddingBottom: 0 }}>
-        <GamedayPlannerCard
-          game={{
-            awayTeam: { name: away.name, abbreviation: away.abbreviation, color: away.color, logo: away.logo },
-            homeTeam: { name: home.name, abbreviation: home.abbreviation, color: home.color, logo: home.logo },
-            date: game.date.slice(0, 10),
-            kickoffLabel: game.kickoffLabel,
-            broadcast: game.broadcast ? { network: game.broadcast, kickoffTime: game.kickoffLabel } : undefined,
-            venue: game.venue,
-            city: game.city || "",
-          }}
-          weather={game.weather ? { temperature: game.weather.temperature, summary: game.weather.summary, windMph: game.weather.windMph } : null}
-          radio={(() => {
-            const station = radioForTeam(game.homeTeamId);
-            return station?.station ? { station: station.station, frequency: station.frequency ?? "", market: station.market ?? "" } : null;
-          })()}
-          parking={(() => {
-            const stadium = getStadiumBySlug(game.venueSlug);
-            return stadium ? { summary: stadium.parking.slice(0, 200), lastVerified: stadium.lastVerified } : null;
-          })()}
-          ticketUrl={null}
-        />
-      </section>}
-
-      <section className="content-section game-layout">
-        <div className="game-main">
-          {previewFeature ? <FeatureNotes edition={previewFeature} /> : null}
-          {previewFeature ? <FeatureCalls edition={previewFeature} game={game} /> : null}
-          {previewFeature ? <FeatureDrives edition={previewFeature} /> : null}
-          {previewFeature ? <FeatureEvidence edition={previewFeature} /> : null}
-          {!feature && modelEstimatesAvailable ? (
-            <>
-              <SectionHeading eyebrow="MODEL SNAPSHOT" title="Why the model leans this way" />
-              <article className="win-model-card">
-                <div>
-                  <span className="eyebrow">HOME WIN ESTIMATE</span>
-                  <strong>{homeEdge}%</strong>
-                  <small>±{percent(game.modelUncertainty)} uncertainty</small>
-                </div>
-                <div className="win-model-card__track" aria-hidden="true">
-                  <span style={{ width: `${homeEdge}%` }} />
-                </div>
-                <p>
-                  {home.shortName} carries the stronger strength rating and a modest
-                  home-context edge. Weather and unverified availability are excluded rather than
-                  invented.
-                </p>
-              </article>
-            </>
-          ) : null}
-
-          {!feature && !modelEstimatesAvailable ? (
-            <article className="win-model-card">
-              <div>
-                <span className="eyebrow">MATCHUP MODEL</span>
-                <strong>Pending 2026 season data</strong>
-              </div>
-              <p>
-                Win probabilities and matchup edges resume once in-season results accumulate.
-                Schedules, results, and poll data below are live from the 2026 dataset.
-              </p>
-            </article>
-          ) : null}
-
-          {!feature && modelEstimatesAvailable && (
-            <article className="metric-card">
-              <div className="metric-card__header">
-                <div><Monogram team={away} size="sm" /><strong>{away.abbreviation}</strong></div>
-                <span>Original efficiency metrics</span>
-                <div><strong>{home.abbreviation}</strong><Monogram team={home} size="sm" /></div>
-              </div>
-              <div className="metric-list">
-                {metrics.map(([label, awayValue, homeValue]) => (
-                  <div className="metric-row" key={label}>
-                    <b>{awayValue}</b>
-                    <div>
-                      <span>{label}</span>
-                      <div className="split-bar" role="img" aria-label={`${label}: ${away.shortName} ${awayValue}; ${home.shortName} ${homeValue}`}>
-                        <i style={{ width: `${awayValue}%` }} />
-                        <em style={{ width: `${homeValue}%` }} />
-                      </div>
-                    </div>
-                    <b>{homeValue}</b>
-                  </div>
-                ))}
-              </div>
-            </article>
-          )}
-
-          {!feature && modelEstimatesAvailable && (
-            <article className="mismatch-card">
-              <div>
-                <span className="eyebrow">POSITIONAL MATCHUPS</span>
-                <h2>Where Sunday tilts</h2>
-                <p>Color intensity is paired with labels and a text summary for accessibility.</p>
-              </div>
-              <div className="mismatch-grid" role="img" aria-label={`${home.shortName} has advantages in pass protection and secondary; ${away.shortName} has an advantage at receiver`}>
-                {[
-                  ["QB", 2], ["RB", -1], ["WR", -3], ["OL", 4], ["DL", 1], ["LB", 0], ["DB", 3], ["ST", -1],
-                ].map(([label, edge]) => (
-                  <div className={`edge edge--${Number(edge) > 1 ? "home" : Number(edge) < -1 ? "away" : "even"}`} key={label}>
-                    <span>{label}</span>
-                    <strong>{Number(edge) > 0 ? `+${edge} ${home.abbreviation}` : Number(edge) < 0 ? `${Math.abs(Number(edge))} ${away.abbreviation}` : "Even"}</strong>
-                  </div>
-                ))}
-              </div>
-            </article>
-          )}
-        </div>
-        <aside className="game-sidebar">
-          <article className="sidebar-card">
-            <span className="eyebrow">GAMEDAY</span>
-            <h2>{game.weather ? `${game.weather.temperature}° · ${game.weather.summary}` : "Weather unavailable"}</h2>
-            <p>{game.weather ? `Wind ${game.weather.windMph} mph. Weather is not part of this dataset release.` : "A live weather provider is not configured."}</p>
-            <a href={game.venueSlug ? `/stadiums/${game.venueSlug}` : "/stadiums"}>Parking, bags & transit →</a>
-          </article>
-          {mode === "analysis" && game.line ? (
-            <article className="sidebar-card sidebar-card--gold">
-              <span className="eyebrow">MARKET CONTEXT</span>
-              <h2>{home.abbreviation} {game.line.home}</h2>
-              <p>No licensed odds provider or operator action is configured.</p>
-              <div className="sparkline" role="img" aria-label={`Line movement from ${game.line.movement[0]} to ${game.line.movement.at(-1)}`}>
-                {game.line.movement.map((point, index) => (
-                  <span key={`${point}-${index}`} style={{ height: `${32 + Math.abs(point) * 10}%` }} />
-                ))}
-              </div>
-            </article>
-          ) : null}
-          <article className="sidebar-card">
-            <SourceMeta provenance={game.provenance} />
-            <a href={`/corrections?record=${game.id}`}>Report a data issue →</a>
-          </article>
-        </aside>
-      </section>
-    </>
-  );
-}
-
-function TeamHero({ team, score }: { team: Team; score?: number }) {
-  return (
-    <div className="team-hero">
-      <Monogram team={team} size="lg" />
-      <span>
-        <small>{team.rank ? `#${team.rank}` : team.conference}</small>
-        <strong>{team.name}</strong>
-        <em>{team.record}</em>
-      </span>
-      {score !== undefined ? <b>{score}</b> : null}
-    </div>
+        <Week14SundayAvailability gameId={gameId} />
+        <Week14JacksonvilleAvailability matchupId={gameId} />
+        {game.id === "401873109" && (
+          <section className="content-section" aria-labelledby="vikings-patriots-inactives">
+            <h2 id="vikings-patriots-inactives">Pregame inactive · Drake Maye</h2>
+            <p>New England listed quarterback Drake Maye as inactive before the December 10 game.</p>
+            <a href="https://www.patriots.com/news/week-14-inactives-vikings-at-patriots">Patriots’ official game-day inactive list</a>
+          </section>
+        )}
+      </>}
+    />
   );
 }
 
@@ -888,68 +115,26 @@ function TeamsPage({ teamSlug }: { teamSlug?: string }) {
   );
 }
 
-function TeamDetail({ team }: { team: Team }) {
+async function TeamDetail({ team }: { team: Team }) {
+  const { TeamHub } = await import("./team-hub/team-hub");
   return <TeamHub {...getTeamHubData(team)} />;
 }
 
 function RankingsPage() { return <StatLeadersPage />; }
 
 function NewsletterPage() {
-  const [state, setState] = useState<"form" | "pending" | "confirmed" | "unsubscribed">("form");
-  const [email, setEmail] = useState("");
-  if (state === "unsubscribed") return <SimpleStatus title="You are unsubscribed in the development mail sink." copy="No live message was sent and no production email provider is connected." action={() => setState("form")} actionLabel="Start again" />;
-  return (
-    <>
-      <PageHeading eyebrow="DEVELOPMENT MAIL SINK" title="The Sunday Brief, on your terms." description="A complete double-opt-in and preference flow with no live campaign delivery." />
-      <section className="newsletter-page content-section">
-        <form onSubmit={(event) => { event.preventDefault(); if (email) setState("pending"); }}>
-          <label>Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="fan@example.com" /></label>
-          <fieldset><legend>Choose preferences</legend>
-            {["Weekly scoreboard", "Portal alerts", "Playoff scenarios", "Coaching carousel", "Stadium & gameday"].map((item) => <label className="check-row" key={item}><input type="checkbox" defaultChecked={item === "Weekly scoreboard"} /><span>{item}</span></label>)}
-          </fieldset>
-          <label className="check-row"><input type="checkbox" required /><span>I agree to receive the selected development-mode emails. Unsubscribe is always available.</span></label>
-          <button className="button button--gold" type="submit">Request confirmation</button>
-        </form>
-        <aside>
-          <span className="eyebrow">DELIVERY STATE</span>
-          {state === "pending" ? (
-            <>
-              <h2>Confirmation captured locally.</h2>
-              <p>The development mail sink would send a confirmation link. No live provider is configured.</p>
-              <button className="button button--light" type="button" onClick={() => setState("confirmed")}>Simulate confirmation</button>
-            </>
-          ) : state === "confirmed" ? (
-            <>
-              <h2>Preferences confirmed.</h2>
-              <p>Your subscription is active only in this browser session.</p>
-              <button className="button button--ghost" type="button" onClick={() => setState("unsubscribed")}>Unsubscribe</button>
-            </>
-          ) : (
-            <>
-              <h2>No production address stored.</h2>
-              <p>Double opt-in, unsubscribe, preference segmentation, and suppression behavior are documented before provider activation.</p>
-            </>
-          )}
-        </aside>
-      </section>
-    </>
-  );
+  return <PageHeading eyebrow="NEWSLETTER" title="No newsletter yet." description="Duke Fantasy does not collect email addresses or send email. This page will carry the sign-up form if a newsletter starts." actions={<a className="button button--gold" href="/scores">See this week’s scores</a>} />;
 }
 
+const correctionMail = `mailto:admin@dukefantasy.com?subject=${encodeURIComponent("Duke Fantasy correction")}&body=${encodeURIComponent("Page address:\n\nWhat is wrong:\n\nPublic source with the right information:\n")}`;
+
 function CorrectionsPage() {
-  const [submitted, setSubmitted] = useState(false);
-  if (submitted) return <SimpleStatus title="Correction received." copy="Case CORR-2026-104 was created locally. No personal information was transmitted." action={() => setSubmitted(false)} actionLabel="Report another issue" />;
   return (
     <>
-      <PageHeading eyebrow="TRUST WORKFLOW" title="See something wrong? Put it on the record." description="Corrections append a new version; they never silently rewrite historical predictions or source lineage." />
-      <form className="correction-form content-section" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-        <label>Page or record ID<input name="record" defaultValue="Current page" maxLength={120} /></label>
-        <label>Issue category<select><option>Score or schedule</option><option>Roster or transfer</option><option>Contract or coach</option><option>Stadium guide</option><option>Source or rights</option><option>Other</option></select></label>
-        <label>What should we review?<textarea required minLength={20} maxLength={1200} placeholder="Describe the discrepancy and include a public source when possible." /></label>
-        <label>Public source URL (optional)<input type="url" placeholder="https://..." /></label>
-        <p>No sensitive medical details, private forum content, or paywalled material. High-risk identity, privacy, and rights issues are quarantined first. Data and site issues can also be reported to <a href="mailto:admin@dukefantasy.com">admin@dukefantasy.com</a>.</p>
-        <button className="button button--gold" type="submit">Submit correction</button>
-      </form>
+      <PageHeading eyebrow="CORRECTIONS" title="See something wrong? Tell us." description="Corrections are made by email. Name the page, what is wrong and a public source with the right information." actions={<a className="button button--gold" href={correctionMail}>Email a correction</a>} />
+      <section className="content-section">
+        <p>The button opens your email app with those three questions filled in, addressed to <a href="mailto:admin@dukefantasy.com">admin@dukefantasy.com</a>. Please leave out private medical details, private forum posts and paywalled articles.</p>
+      </section>
     </>
   );
 }
@@ -1239,12 +424,8 @@ function ConferenceHubPage({ slug }: { slug: string }) {
   );
 }
 
-function GenericDirectory({ kind, conferenceSlug }: { kind: "coaches" | "conferences"; conferenceSlug?: string }) {
-  if (kind === "coaches") return <CoachingLedger coaches={coaches} teams={teams} />;
-  const conferences = [...new Set(teams.map((team) => team.conference))].filter(
-    (conference) =>
-      !conferenceSlug || conference.toLowerCase().replaceAll(" ", "-") === conferenceSlug,
-  );
+function ConferenceDirectory() {
+  const conferences = [...new Set(teams.map((team) => team.conference))];
   return (
     <>
       <PageHeading eyebrow="2026 SEASON" title="NFL teams by conference" description="Every AFC and NFC team with its 2026 record." />
@@ -1256,38 +437,15 @@ function GenericDirectory({ kind, conferenceSlug }: { kind: "coaches" | "confere
   );
 }
 
-function EmptyState({
-  title,
-  copy,
-  href,
-  action,
-  icon = <CircleOff aria-hidden="true" />,
-}: {
-  title: string;
-  copy: string;
-  href?: string;
-  action?: string;
-  icon?: React.ReactNode;
-}) {
-  return (
-    <div className="empty-state">
-      <span className="empty-state__icon" aria-hidden="true">{icon}</span>
-      <h2>{title}</h2>
-      <p>{copy}</p>
-      {href ? <a className="button button--ghost" href={href}>{action}</a> : null}
-    </div>
-  );
-}
-
-function SimpleStatus({ title, copy, action, actionLabel }: { title: string; copy: string; action: () => void; actionLabel: string }) {
-  return <section className="simple-status"><span aria-hidden="true">✓</span><h1>{title}</h1><p>{copy}</p><button className="button button--gold" type="button" onClick={action}>{actionLabel}</button></section>;
-}
-
 function NotFoundPage() {
   return <EmptyState title="That route is not in the field." copy="The URL may be old, incomplete, or intentionally unavailable." href="/scores" action="Return to scores" />;
 }
 
-export function HubApp({
+/**
+ * Renders on the server. The larger interactive pages are imported inside their own branch:
+ * the build then gives each its own script file, so a visitor downloads only the page they open.
+ */
+export async function HubApp({
   path = "/",
   requestedWeek,
   homepageLead,
@@ -1296,76 +454,53 @@ export function HubApp({
   requestedWeek?: string | string[];
   homepageLead?: React.ReactNode;
 }) {
-  const [mode, setMode] = useState<Mode>("clean");
-  const [modeDialogOpen, setModeDialogOpen] = useState(false);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    const storedMode = window.localStorage.getItem("cfb-hub:mode");
-    const storedDisclosure = window.localStorage.getItem("cfb-hub:disclosure-version");
-    const storedFavorites = window.localStorage.getItem("cfb-hub:favorites");
-    queueMicrotask(() => {
-      if (storedMode === "analysis" && storedDisclosure === disclosureVersion) setMode("analysis");
-      if (storedFavorites) {
-        try {
-          setFavorites(new Set(JSON.parse(storedFavorites) as string[]));
-        } catch {
-          window.localStorage.removeItem("cfb-hub:favorites");
-        }
-      }
-    });
-  }, []);
-
-  const enableAnalysis = () => {
-    setMode("analysis");
-    setModeDialogOpen(false);
-    window.localStorage.setItem("cfb-hub:mode", "analysis");
-    window.localStorage.setItem("cfb-hub:disclosure-version", disclosureVersion);
-  };
-
-  const enableClean = () => {
-    setMode("clean");
-    window.localStorage.setItem("cfb-hub:mode", "clean");
-  };
-
-  const toggleFavorite = (teamId: string) => {
-    setFavorites((current) => {
-      const next = new Set(current);
-      if (next.has(teamId)) next.delete(teamId);
-      else next.add(teamId);
-      window.localStorage.setItem("cfb-hub:favorites", JSON.stringify([...next]));
-      return next;
-    });
-  };
-
   const normalizedPath = `/${path.split("?")[0].split("#")[0].replace(/^\/+|\/+$/g, "")}`.replace("//", "/");
   const parts = normalizedPath.split("/").filter(Boolean);
   const root = parts[0] ?? "";
   let content: React.ReactNode;
-  const common = { mode, favorites, onFavorite: toggleFavorite };
 
-  if (!root) content = <BroadcastHomepage data={homepageData} cleanMode={mode === "clean"} onModeRequest={() => setModeDialogOpen(true)} marquee={homepageLead} />;
-  else if (root === "scores") content = <ScoresPage key={String(requestedWeek)} {...common} requestedWeek={requestedWeek} />;
-  else if (root === "schedule") content = <SchedulePage {...common} />;
-  else if (root === "games" && parts[1]) content = <GamePage gameId={parts[1]} {...common} />;
+  if (!root) content = (
+    <BroadcastHomepage
+      data={homepageData}
+      injuryWeek={cardGames.filter((game) => game.week === refreshWeek)}
+      marquee={homepageLead}
+      guide={<AeoReferenceGuide guide={HOME_AEO_GUIDE} />}
+    />
+  );
+  else if (root === "scores") {
+    const { ScoresPage } = await import("./scores-pages");
+    content = <ScoresPage key={String(requestedWeek)} games={cardGames} broadcastAsOf={broadcastAsOf} requestedWeek={requestedWeek} />;
+  }
+  else if (root === "schedule") {
+    const { SchedulePage } = await import("./scores-pages");
+    content = (
+      <SchedulePage
+        games={cardGames}
+        description={`All 272 regular-season fixtures are listed. Week ${refreshWeek} has ${editionGames.length} games and ${byeTeams.length} byes. Times are Eastern and later games may be flexed.`}
+      />
+    );
+  }
+  else if (root === "games" && parts[1]) content = <GameRoute gameId={parts[1]} />;
   else if (root === "transfer-portal" || root === "transactions") content = <TransactionsPage teamSlug={parts[1]} />;
   else if (root === "playoff-bracket") content = <CFPBracketPage />;
-  else if (root === "coaching-carousel") content = <CoachingLedger coaches={coaches} teams={teams} />;
-  else if (root === "coaches") {
-    content = parts[1] ? (
-      <CoachingLedger coaches={coaches} teams={teams} initialCoachSlug={parts[1]} />
-    ) : (
-      <GenericDirectory kind="coaches" />
-    );
+  else if (root === "coaching-carousel" || root === "coaches") {
+    const { CoachingLedger } = await import("./coaching-ledger");
+    content = <CoachingLedger coaches={coaches} teams={teams} initialCoachSlug={root === "coaches" ? parts[1] : undefined} />;
   }
   else if (root === "dfs") {
     content = (
       <DfsHubPage />
     );
   }
-  else if (root === "x-and-ys") content = <XAndYsPage teams={teams} />;
-  else if (root === "injuries") content = <InjuryReportPage teams={teams} />;
-  else if (root === "fantasy-desk") content = <FantasyDeskPage teams={teams} />;
+  else if (root === "x-and-ys") {
+    const { XAndYsPage } = await import("./x-and-ys");
+    content = <XAndYsPage teams={siteTeams} />;
+  }
+  else if (root === "injuries") {
+    const archiveWeek = injuryArchiveWeek(parts[1]);
+    content = archiveWeek ? <InjuryArchivePage week={archiveWeek} teams={siteTeams} /> : <InjuryReportPage />;
+  }
+  else if (root === "fantasy-desk") content = <FantasyDeskPage teams={siteTeams} />;
   else if (root === "teams") content = <TeamsPage teamSlug={parts[1]} />;
   else if (root === "players" && parts[1]) {
     content = (
@@ -1379,8 +514,9 @@ export function HubApp({
     );
   }
   else if (root === "conferences" && parts[1]) content = <ConferenceHubPage slug={parts[1]} />;
-  else if (root === "conferences") content = <GenericDirectory kind="conferences" />;
+  else if (root === "conferences") content = <ConferenceDirectory />;
   else if (root === "stadiums") {
+    const { StadiumDetail, StadiumDirectory } = await import("./stadium-pages");
     const stadium = parts[1] ? getStadiumBySlug(parts[1]) : undefined;
     content = stadium ? (
       <StadiumDetail stadium={stadium} team={teamFor(stadium.teamId)} />
@@ -1389,22 +525,24 @@ export function HubApp({
     );
   }
   else if (root === "watch") {
+    const { WatchPage } = await import("./broadcast/watch-page");
     content = (
       <WatchPage
         tvRows={tvRows}
-        tvWeeks={tvWeeks}
+        weeks={tvWeeks()}
         broadcastAsOf={broadcastAsOf}
         broadcastNote={broadcastNote}
-        radioForTeam={radioForTeam}
+        radioStations={teams.flatMap((team) => radioForTeam(team.slug) ?? [])}
         radioAsOf={radioAsOf}
         stadiums={stadiums}
-        teams={teams}
+        teams={siteTeams}
       />
     );
   }
   else if (root === "rankings" || root === "stats") content = <RankingsPage />;
   else if (root === "search") {
-    content = <SiteSearchPage teams={teams} coaches={coaches} searchPlayers={searchPlayers} />;
+    const { SiteSearchPage } = await import("./site-search-page");
+    content = <SiteSearchPage teams={siteTeams} />;
   }
   else if (root === "newsletter") content = <NewsletterPage />;
   else if (root === "methodology") content = <MethodologyPage />;
@@ -1416,19 +554,14 @@ export function HubApp({
   else content = <NotFoundPage />;
 
   return (
-    <FavoritesProvider favorites={favorites} onToggle={toggleFavorite}>
-      <div className={root === "teams" && parts[1] ? "app-shell app-shell--team" : "app-shell"}>
-        <BroadcastHeader
-          teams={teams}
-          activePath={normalizedPath}
-          cleanMode={mode === "clean"}
-          onCleanModeChange={(enabled) => enabled ? enableClean() : setModeDialogOpen(true)}
-        />
-        <ScoreTicker games={tickerGames} teams={teams} />
-        <main id="main-content" className="route-frame" key={normalizedPath}>{content}</main>
-        <BroadcastFooter />
-        <ModeDialog open={modeDialogOpen} onClose={() => setModeDialogOpen(false)} onConfirm={enableAnalysis} />
-      </div>
-    </FavoritesProvider>
+    <HubShell
+      path={normalizedPath}
+      className={root === "teams" && parts[1] ? "app-shell app-shell--team" : "app-shell"}
+      teams={siteTeams}
+      tickerGames={tickerGames}
+      footer={<BroadcastFooter />}
+    >
+      {content}
+    </HubShell>
   );
 }

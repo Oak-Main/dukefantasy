@@ -1,8 +1,9 @@
+import { patriotsLeagueSource } from "@/lib/game-answer";
+
 export const week15AvailabilityDate = "2026-12-20";
 const fridayAvailabilityDate = "2026-12-18";
 const patriotsGameId = "401873139";
 const patriotsSource = "https://www.patriots.com/news/week-15-injury-report-patriots-at-chiefs";
-export const patriotsLeagueSource = "https://www.nfl.com/news/nfl-week-15-injury-report-2026-season";
 
 const sfGameId = "401873124";
 const jaxGameId = "401873132";
@@ -10,17 +11,16 @@ const sfActiveSource = "https://www.49ers.com/news/evans-greenlaw-puni-and-samue
 const sfPostgameSource = "https://www.49ers.com/news/after-further-review-shanahan-gives-evans-and-samuel-sr-injury-updates-talks-week-15-win";
 const jaxSource = "https://www.jaguars.com/news/friday-news-lawrence-out-sunday";
 
-export function Week15Availability({ gameId, teamFilter = "" }: { gameId?: string; teamFilter?: string }) {
-  const showSanFrancisco = (!gameId || gameId === sfGameId) && (!teamFilter || teamFilter === "san-francisco-49ers");
-  const showJacksonville = (!gameId || gameId === jaxGameId) && (!teamFilter || teamFilter === "jacksonville-jaguars");
-  const showPatriots = (!gameId || gameId === patriotsGameId) && (!teamFilter || teamFilter === "new-england-patriots");
+export function Week15Availability({ gameId }: { gameId?: string }) {
+  const showSanFrancisco = !gameId || gameId === sfGameId;
+  const showJacksonville = !gameId || gameId === jaxGameId;
+  const showPatriots = !gameId || gameId === patriotsGameId;
   if (gameId && !showSanFrancisco && !showJacksonville && !showPatriots) return null;
 
   return (
     <section className="apex-container db-section" id="week15-availability" aria-labelledby="week15-availability-title">
       <h2 id="week15-availability-title">Week 15 team availability and injury updates</h2>
       <p>Selected team announcements for December 17–21. Each injury designation, game-day status and postgame update carries its own date.</p>
-      {!showSanFrancisco && !showJacksonville && !showPatriots && <p>No selected Week 15 team update for this team.</p>}
       <div className="research-card-grid">
         {showPatriots && (
           <article className="research-card">

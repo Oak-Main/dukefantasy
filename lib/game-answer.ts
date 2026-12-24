@@ -1,5 +1,6 @@
 import type { Game } from "./types";
 
+export const patriotsLeagueSource = "https://www.nfl.com/news/nfl-week-15-injury-report-2026-season";
 export function formatGameDate(date: string): string {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric", month: "long", day: "numeric", timeZone: "UTC",

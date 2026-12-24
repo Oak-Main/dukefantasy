@@ -13,9 +13,9 @@ const inactives = [
 ];
 
 export function Week14JacksonvilleAvailability({
-  matchupId, teamFilter = "",
-}: { matchupId?: string; teamFilter?: string }) {
-  if ((matchupId && matchupId !== gameId) || (teamFilter && teamFilter !== "jacksonville-jaguars")) return null;
+  matchupId,
+}: { matchupId?: string }) {
+  if (matchupId && matchupId !== gameId) return null;
 
   return (
     <section className="apex-container db-section" id="week14-jacksonville" aria-labelledby="week14-jacksonville-title">

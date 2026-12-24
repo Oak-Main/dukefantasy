@@ -7,6 +7,7 @@ import { AEO_GUIDES_BY_ROOT } from "@/lib/aeo-content";
 import { broadcastAsOf, coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
 import { indexablePage, routeSearchCopy } from "@/lib/route-metadata";
+import { injuryArchiveWeek } from "@/lib/injury-archive";
 import { divisionPlace } from "@/lib/team-hub";
 import { getFeatureEdition } from "@/lib/feature-editions";
 import { brand } from "@/lib/config";
@@ -51,6 +52,7 @@ const staticRoots = new Set([
 
 function isKnownPath(parts: string[]) {
   const [root, id] = parts;
+  if (root === "injuries" && id) return parts.length === 2 && injuryArchiveWeek(id) != null;
   if (staticRoots.has(root)) {
     if (!id) return true;
     if (root === "teams" || root === "transfer-portal") return teams.some((team) => team.slug === id);
@@ -187,6 +189,13 @@ async function existingRouteMetadata({
     };
   }
   if (root === "injuries") {
+    const week = injuryArchiveWeek(detail);
+    if (week) {
+      return {
+        title: `NFL Week ${week} Injury Reports 2026 (Archive)`,
+        description: `Archived 2026 Week ${week} NFL injury reports with their original dates and sources. Not current statuses.`,
+      };
+    }
     return {
       title: "NFL Injury Report — Long-Term Ledger & Week-to-Week Watch",
       description:

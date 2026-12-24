@@ -40,14 +40,10 @@ const reports = [
   },
 ] as const;
 
-export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = false, teamFilter = "" }: {
+export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = false }: {
   archived?: boolean;
   onInjuryBoard?: boolean;
-  teamFilter?: string;
 }) {
-  const teamReports = teamFilter ? reports.filter(({ teamSlug }) => teamSlug === teamFilter) : reports;
-  if (!teamReports.length) return null;
-
   return (
     <section className="apex-container db-section" id="sf-nyg-status" aria-labelledby="sf-nyg-status-title">
       <h2 id="sf-nyg-status-title">{archived ? "Archived pregame injury report: 49ers at Giants" : "Week 13 injury report: 49ers at Giants"}</h2>
@@ -56,7 +52,7 @@ export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = fals
         Selected designations from the <time dateTime={fridayReportDate}>Dec. 4, 2026</time> team reports and the Dec. 5 update appear below the lists.
       </p>
       <div className="research-card-grid">
-        {teamReports.map(({ team, source, players, gameDaySource, inactives, confirmedActive }) => (
+        {reports.map(({ team, source, players, gameDaySource, inactives, confirmedActive }) => (
           <article className="research-card" key={team}>
             <h3>{team}</h3>
             <h4>Game-day inactives</h4>
@@ -89,7 +85,7 @@ export function FortyNinersGiantsStatus({ archived = false, onInjuryBoard = fals
       </div>
       {onInjuryBoard
         ? <a href={`/games/${fortyNinersGiantsGameId}`}>49ers–Giants game details</a>
-        : <a href="/injuries#sf-nyg-status">See the injury board</a>}
+        : <a href="/injuries/week-13#sf-nyg-status">See the Week 13 injury archive</a>}
     </section>
   );
 }

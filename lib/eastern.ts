@@ -17,3 +17,10 @@ export function easternDay(instant: Date | number | string = Date.now()): string
   );
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
+
+export function timeEtLabel(timeEt: string | null): string | null {
+  if (!timeEt) return null;
+  const match = timeEt.match(/(\d{1,2}):(\d{2}) (AM|PM)/);
+  if (!match) return timeEt;
+  return `${match[1]}:${match[2]} ${match[3]} ET`;
+}

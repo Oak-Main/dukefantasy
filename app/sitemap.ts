@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { environment } from "@/lib/config";
 import { coaches, conferenceHubSlugs, datasetAsOf, games, stadiums, teams } from "@/lib/cfb-dataset";
+import { injuryArchiveWeeks } from "@/lib/injury-archive";
 
 /**
  * Detail routes are enumerated from the ESPN 2026 NFL dataset (32 teams and
@@ -45,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/stadiums`, lastModified: datasetDate, changeFrequency: "weekly", priority: 0.6 },
     { url: `${origin}/x-and-ys`, lastModified: datasetDate, changeFrequency: "weekly", priority: 0.7 },
     { url: `${origin}/injuries`, lastModified: datasetDate, changeFrequency: "daily", priority: 0.8 },
+    ...injuryArchiveWeeks.map((week) => ({ url: `${origin}/injuries/week-${week}`, changeFrequency: "yearly" as const, priority: 0.3 })),
     { url: `${origin}/fantasy-desk`, lastModified: datasetDate, changeFrequency: "weekly", priority: 0.8 },
     // Playoff surfaces exist as HubApp sections but were never listed here,
     // so Google had no discovery path once the season race started (2026-09-29

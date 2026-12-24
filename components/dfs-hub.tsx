@@ -1,5 +1,3 @@
-"use client";
-
 import { CircleOff, ClipboardCheck, LineChart, ShieldCheck, Target } from "lucide-react";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
 import { AeoReferenceGuide } from "./AeoReferenceGuide";

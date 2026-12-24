@@ -7,28 +7,24 @@
  * enforced upstream by the ingest validators and the domain tests.
  */
 
-import { DataBoardHero, DataBoardSummary, DataBoardEmpty, formatDataDate } from "./data-board-primitives";
+import { DataBoardHero, formatDataDate } from "./data-board-primitives";
 import { AeoReferenceGuide } from "./AeoReferenceGuide";
 import { EvidenceLinks } from "./evidence-links";
 import { LiveInjuries } from "./live-injuries";
 import { Week16Availability } from "./week16-availability";
 import { FANTASY_DESK_AEO_GUIDE } from "@/lib/aeo-content";
 import type { BroadcastTeam } from "@/lib/homepage";
-import { deskLead, lastCompletedWeek, refreshWeek, weeklyDesk } from "@/lib/content-refresh";
+import { byeTeams, deskLead, refreshWeek, weeklyDesk } from "@/lib/content-refresh";
 import {
   fantasyDesk,
-  currentNflWeek,
-  deskBoardStatus,
   TIER_LABELS,
   TIER_ORDER,
-  DESK_CADENCE,
   type StartSitBoard,
   type TradeBoard,
   type SitTier,
   type Market,
   type WaiverBoard,
   type WaiverAdd,
-  type WaiverDrop,
   type RookieBoard,
 } from "@/lib/fantasy-desk";
 
@@ -165,18 +161,12 @@ function TradeSection({ board }: { board: TradeBoard }) {
 
 export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
   const desk = fantasyDesk;
-  const published = [desk.waiver, desk.startSit, desk.rookie, desk.trade].filter(Boolean).length;
-  // Staged boards are shown with their own week and date, but a board that has
-  // fallen behind the NFL calendar must never read as "live" advice.
-  const statuses = DESK_CADENCE.map((cadence) => ({ cadence, status: deskBoardStatus(cadence.key) }));
-  const behind = statuses.filter(({ status }) => status?.current === false);
-  const currentCount = statuses.filter(({ status }) => status?.current === true).length;
-  const sourcingCaption = `A board publishes after its factual entries have two sources. Publishers may share a feed. Coverage is targeted across the league’s ${teams.length} teams.`;
-  const behindCaption = behind.length
-    ? `Behind the NFL calendar: ${behind
-        .map(({ cadence, status }) => `${cadence.label} is the Week ${status?.covers} edition`)
-        .join("; ")}. Treat ${behind.length === 1 ? "it" : "them"} as archive context, not this week's advice, until the next edition publishes. `
-    : "";
+  const paused = [
+    !desk.startSit && "start/sit tiers",
+    !desk.trade && "trade values",
+    !desk.waiver && "waiver picks",
+    !desk.rookie && "rookie usage",
+  ].filter(Boolean);
   return (
     <div className="db-page">
       <DataBoardHero
@@ -184,6 +174,7 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
         title={`Week ${refreshWeek} Fantasy Desk`}
         description={`${deskLead}`}
       />
+      <div className="apex-container desk-column">
       {refreshWeek === 16 && <section className="db-section" aria-label="Week 16 holiday lineup planning">
         <p>Week 16 begins Thursday, Dec. 24 at 5:15 p.m. PT (8:15 p.m. ET). Check your own league or contest’s published roster-lock rules: individual kickoff locks, full-lineup locks and contest deadlines can differ.</p>
         <p><a href="https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16">NFL Week 16 schedule</a></p>
@@ -200,35 +191,16 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
           </div>)}
         </div>
       </section>}
-      <p>The desk uses a 12-team, one-QB half-PPR redraft format. Waiver candidates require a dated ESPN rostered percentage below 55%. Individual boards below show their publication status.</p>
-      <DataBoardSummary
-        label="Fantasy desk status"
-        items={[
-          { label: "Boards published", value: `${published} / 4`, emphasis: true },
-          {
-            label: currentNflWeek === null ? "Current" : `Current for Week ${currentNflWeek}`,
-            value: currentNflWeek === null ? "—" : `${currentCount} / 4`,
-          },
-          { label: "Start/Sit", value: desk.startSit ? `Week ${desk.startSit.week}` : "—" },
-          { label: "Trade values", value: desk.trade ? `Week ${desk.trade.week}` : "—" },
-          { label: "Waiver watch", value: desk.waiver ? `for Week ${desk.waiver.week_adding_for}` : "—" },
-          { label: "Rookie usage", value: desk.rookie ? `Week ${desk.rookie.week}` : "—" },
-        ]}
-        caption={`${behindCaption}${sourcingCaption}`}
-      />
-
-      {desk.startSit ? <StartSitSection board={desk.startSit} /> : (
-        <DataBoardEmpty title="Start/Sit tiers not published yet" description={DESK_CADENCE.find((c) => c.key === "startSit")?.slot ?? ""} />
-      )}
-      {desk.trade ? <TradeSection board={desk.trade} /> : (
-        <DataBoardEmpty title="Trade values not published yet" description={DESK_CADENCE.find((c) => c.key === "trade")?.slot ?? ""} />
-      )}
-      {desk.waiver ? <WaiverSection board={desk.waiver} /> : (
-        <DataBoardEmpty title={`Week ${refreshWeek} waiver board not published`} description="Ownership eligibility and corroborated player usage are not established. No recommended adds or blanket drops are implied. The prior edition is linked under Data sources." />
-      )}
-      {desk.rookie ? <RookieSection board={desk.rookie} /> : (
-        <DataBoardEmpty title={lastCompletedWeek ? `Week ${lastCompletedWeek} rookie usage not published` : "Rookie usage not published"} description="Complete snap/route denominators are unavailable. Partial player rows do not establish comprehensive coverage." />
-      )}
+      <section className="db-section" aria-labelledby="desk-byes">
+        <h2 id="desk-byes" className="font-display">Byes</h2>
+        <p>{byeTeams.length ? `Off in Week ${refreshWeek}: ${byeTeams.map((slug) => teams.find((team) => team.slug === slug)?.name ?? slug).join(", ")}.` : `No team has a bye in Week ${refreshWeek}.`}</p>
+        {paused.length ? <p>Paused until each has a dependable weekly source: {paused.join(", ")}.</p> : null}
+      </section>
+      {desk.startSit ? <StartSitSection board={desk.startSit} /> : null}
+      {desk.trade ? <TradeSection board={desk.trade} /> : null}
+      {desk.waiver ? <WaiverSection board={desk.waiver} /> : null}
+      {desk.rookie ? <RookieSection board={desk.rookie} /> : null}
+      </div>
       <AeoReferenceGuide guide={FANTASY_DESK_AEO_GUIDE} className="apex-lane apex-citable apex-citable--page" />
     </div>
   );

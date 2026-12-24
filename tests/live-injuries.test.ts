@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mapEspnInjuries, teamInjuries } from "../lib/live-injuries.ts";
+import { teamInjuries } from "../lib/injury-list.ts";
+import { mapEspnInjuries } from "../lib/live-injuries.ts";
 import nfl from "../lib/nfl-generated.ts";
 
 const row = (displayName: string, status: string, abbreviation = "WR", extra = {}) => ({

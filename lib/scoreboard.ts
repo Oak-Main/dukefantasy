@@ -1,5 +1,7 @@
 import type { Game } from "@/lib/types";
 
+type DatedGame = Pick<Game, "id" | "week" | "date" | "kickoffUtc">;
+
 export function continuousWeeks(publishedWeeks: readonly number[]) {
   if (publishedWeeks.length === 0) return [];
   const first = Math.min(...publishedWeeks);
@@ -8,7 +10,7 @@ export function continuousWeeks(publishedWeeks: readonly number[]) {
 }
 
 export function defaultScoreboardWeek(
-  source: readonly Game[],
+  source: readonly DatedGame[],
   asOf: string | null,
 ) {
   const sortedWeeks = [...new Set(source.map((game) => game.week))].sort(
@@ -25,7 +27,7 @@ export function defaultScoreboardWeek(
   return nextGame?.week ?? sortedWeeks.at(-1) ?? 0;
 }
 
-export function gamesForWeek(source: readonly Game[], week: number) {
+export function gamesForWeek<G extends DatedGame>(source: readonly G[], week: number) {
   return source
     .filter((game) => game.week === week)
     .sort(
@@ -38,7 +40,7 @@ export function gamesForWeek(source: readonly Game[], week: number) {
 
 /** A single stored season week can override the landing slate. Future fixtures
  * remain planning data with their existing single-source provenance. */
-export function requestedScoreboardWeek(source: readonly Game[], asOf: string | null, value?: string | string[]) {
+export function requestedScoreboardWeek(source: readonly DatedGame[], asOf: string | null, value?: string | string[]) {
   const week = typeof value === "string" && /^(?:[1-9]|1[0-8])$/.test(value) ? Number(value) : null;
   return week != null && source.some(game => game.week === week) ? week : defaultScoreboardWeek(source, asOf);
 }
