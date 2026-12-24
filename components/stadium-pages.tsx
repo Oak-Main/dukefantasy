@@ -46,7 +46,10 @@ function formatVerifiedDate(value: string) {
 
 function hostnameFor(source: string) {
   try {
-    return new URL(source).hostname.replace(/^www\./, "");
+    const { hostname } = new URL(source);
+    // The dataset's venue facts come from ESPN's data service, not a web page.
+    if (hostname === "sports.core.api.espn.com") return "ESPN venue record (raw data)";
+    return hostname.replace(/^www\./, "");
   } catch {
     return source;
   }

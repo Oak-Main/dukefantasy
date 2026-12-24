@@ -365,3 +365,49 @@ for (const path of routes) test(`Week ${editionWeek} identity, content, accessib
   expect(axe.violations).toEqual([]);
   await page.screenshot({ path: info.outputPath("current-edition.png") });
 });
+
+test("the analytics question appears only where it must, blocks nothing and saves the answer", async ({ page }, info) => {
+  let region = { ask: false, choice: null as string | null };
+  const answers: unknown[] = [];
+  await page.route("**/api/analytics-choice", async (route) => {
+    if (route.request().method() === "POST") {
+      answers.push(route.request().postDataJSON());
+      return route.fulfill({ json: route.request().postDataJSON() });
+    }
+    return route.fulfill({ json: region });
+  });
+  const question = page.getByRole("region", { name: "May we count your visit?" });
+  const loaded = () => page.waitForResponse("**/api/analytics-choice");
+
+  await Promise.all([loaded(), page.goto("/cookies")]);
+  await expect(question).toHaveCount(0);
+  await page.getByRole("button", { name: "Change my analytics choice" }).click();
+  await question.getByRole("button", { name: "No", exact: true }).click();
+  await expect(question).toHaveCount(0);
+
+  region = { ask: true, choice: null };
+  await page.goto("/watch");
+  await expect(question).toBeVisible();
+  const axe = await new AxeBuilder({ page }).include(".df-consent").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
+  await page.screenshot({ path: info.outputPath("analytics-question.png") });
+  await question.getByRole("button", { name: "Yes", exact: true }).click();
+  await expect(question).toHaveCount(0);
+  expect(answers).toEqual([{ choice: "no" }, { choice: "yes" }]);
+});
+
+test("the watch page tells shared-city teams apart and links to club websites", async ({ page }) => {
+  await page.route("**/api/analytics-choice", (route) => route.fulfill({ json: { ask: false, choice: null } }));
+  await page.goto("/watch");
+  for (const [slug, name, site] of [
+    ["los-angeles-chargers", "LA Chargers", "https://www.chargers.com/"],
+    ["new-york-jets", "NY Jets", "https://www.newyorkjets.com/"],
+  ]) {
+    const option = page.locator(`option[value="${slug}"]`);
+    await expect(option).toHaveText(name);
+    await page.locator("select", { has: option }).selectOption(slug);
+    await expect(page.getByRole("link", { name: "Open official team site" })).toHaveAttribute("href", site);
+    await expect(page.getByRole("link", { name: "Visit the official team site" })).toHaveAttribute("href", site);
+  }
+});

@@ -17,6 +17,7 @@ import {
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { timeEtLabel, type RadioStation, type TvRow } from "@/lib/cfb-dataset";
 import type { Stadium, Team } from "@/lib/types";
+import { clubSiteUrl } from "@/lib/team-identity";
 import { TeamMark } from "./primitives";
 
 export interface WatchPageProps {
@@ -147,18 +148,6 @@ function groupByNetwork(rows: readonly TvRow[]): NetworkGroup[] {
 		);
 }
 
-function officialAthleticsUrl(
-	stadium: Stadium | undefined,
-	station: RadioStation | null,
-) {
-	const excludedHosts = ["wikipedia.org", "ncaa.com", "fbschedules.com"];
-	for (const source of stadium?.sources ?? []) {
-		const url = validHttpUrl(source);
-		if (url && !excludedHosts.some((host) => url.includes(host))) return url;
-	}
-	return validHttpUrl(station?.stream);
-}
-
 function TeamLine({ team, slug }: { team?: Team; slug: string }) {
 	const fallback = slug
 		.replaceAll("-", " ")
@@ -252,7 +241,7 @@ export function WatchPage({
 	const selectedStadium = stadiums.find(
 		(stadium) => stadium.teamId === selectedTeamSlug,
 	);
-	const athleticsUrl = officialAthleticsUrl(selectedStadium, station);
+	const athleticsUrl = clubSiteUrl(selectedTeamSlug);
 	const authorizedStream = validHttpUrl(station?.stream);
 	const stationSources = (station?.sources ?? [])
 		.map((source) => validHttpUrl(source))

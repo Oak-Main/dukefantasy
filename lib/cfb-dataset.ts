@@ -13,6 +13,7 @@ import { easternDay } from "./eastern.ts";
 import { sourceFreshness } from "./content-refresh.ts";
 import { formatGameResult } from "./live-scoreboard.ts";
 import nfl from "./nfl-generated.ts";
+import { shortTeamName } from "./team-identity.ts";
 import type { Game, GameStatus, Stadium, Team, TeamStanding } from "./types.ts";
 
 /* ---------------------------------------------------------------- helpers */
@@ -57,7 +58,7 @@ export const teams: Team[] = nflTeams.map((team) => {
     id: team.slug,
     slug: team.slug,
     name: team.name,
-    shortName: team.shortName,
+    shortName: shortTeamName(team.slug, team.shortName),
     abbreviation: team.abbreviation,
     monogram: team.shortName[0] ?? "?",
     conference: team.conference,

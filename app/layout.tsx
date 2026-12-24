@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { brand, environment } from "@/lib/config";
 import { buildGlobalStructuredData } from "@/lib/aeo-content";
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import "./globals.css";
 import "./broadcast.css";
 import "./watch.css";
@@ -93,11 +94,11 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
-        {/* Optional analytics is paused until reviewed visitor controls are deployed. */}
         <script type="application/ld+json">
           {JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
         </script>
         {children}
+        <AnalyticsConsent />
       </body>
     </html>
   );

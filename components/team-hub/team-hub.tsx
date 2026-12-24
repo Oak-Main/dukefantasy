@@ -69,9 +69,10 @@ export function TeamHub(props: TeamHubProps) {
       },
     ];
   });
-  const mascot = team.name.startsWith(`${team.shortName} `)
-    ? team.name.slice(team.shortName.length + 1)
-    : null;
+  // Every club name is its city followed by a one-word mascot.
+  const mascotAt = team.name.lastIndexOf(" ");
+  const city = team.name.slice(0, mascotAt);
+  const mascot = team.name.slice(mascotAt + 1);
   const quickStats = [
     {
       label: "SP+ RANK",
@@ -212,8 +213,8 @@ export function TeamHub(props: TeamHubProps) {
               ) : null}
             </div>
             <h1 className="font-display text-balance">
-              {team.shortName}
-              <span>{mascot ?? "Football"}</span>
+              {city}
+              <span>{mascot}</span>
             </h1>
             <div className="hub-hero-record">
               <strong>{team.record || "Record not published"}</strong>

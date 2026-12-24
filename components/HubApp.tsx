@@ -41,6 +41,7 @@ import { SiteSearchPage } from "./site-search-page";
 import { SourceMeta } from "./SourceMeta";
 import { StadiumDetail, StadiumDirectory } from "./stadium-pages";
 import { BroadcastFooter } from "./broadcast/footer";
+import { AnalyticsChoiceButton } from "./analytics-consent";
 import { BroadcastHeader } from "./broadcast/header";
 import { BroadcastHomepage } from "./broadcast/homepage";
 import { LiveFreshness, LiveScoreAnnouncer } from "./broadcast/live-status";
@@ -1050,11 +1051,11 @@ function PolicyPage({ kind }: { kind: string }) {
     privacy: {
       eyebrow: "PRIVACY POLICY",
       title: "Privacy policy",
-      intro: "Effective November 18, 2026. What Duke Fantasy collects, why, and the choices you have.",
+      intro: "Effective December 24, 2026. What Duke Fantasy collects, why, and the choices you have.",
       sections: [
         ["Who runs Duke Fantasy", <>Duke Fantasy (dukefantasy.com) is operated by Oak and Main Developers LLC, 1223 Cleveland Ave, Suite 200, San Diego, CA 92103, USA. For anything on this page, or to exercise a privacy right, email <a href="mailto:privacy@dukefantasy.com">privacy@dukefantasy.com</a> or <a href="mailto:admin@oakandmain.dev">admin@oakandmain.dev</a>.</>],
         ["What stays in your browser", "There are no accounts. Your favourite teams (cfb-hub:favorites), your display mode (cfb-hub:mode) and the version of the analysis-mode notice you accepted (cfb-hub:disclosure-version) are saved in your browser's local storage on this device. The analysis-mode prompt asks you to confirm you are at least 21 and offers a broad region choice; that answer is not saved or sent to us, and we never ask for a birth date or precise location. Clearing this site's data removes these choices."],
-        ["Analytics", "We use Google Analytics 4, loaded through Cloudflare Zaraz, to count page views. It records approximate location, device and browser type, the referring page and the pages you view, and sets first-party cookies holding a random identifier. Cloudflare Web Analytics also counts page views, without cookies. We do not use either to identify you and we do not sell this data. You can block cookies in your browser."],
+        ["Analytics", "We use Google Analytics 4, loaded through Cloudflare Zaraz, to count page views. It records approximate location, device and browser type, the referring page and the pages you view, and sets first-party cookies holding a random identifier. Cloudflare Web Analytics also counts page views, without cookies. We do not use either to identify you and we do not sell this data. In the European Economic Area, the UK and Switzerland, and when we cannot tell where you are, Google Analytics runs only if you say yes. Anyone can turn it off on the cookies page."],
         ["Newsletter", "The newsletter page is in development. It does not send or store your email address; anything you enter stays in this browser session."],
         ["Affiliate and partner links", <>Some links on the Watch page are ticket and travel referrals. If you follow one, the destination may learn you came from this site and may set its own cookies under its own policy. See our <a href="/affiliate-disclosure">affiliate disclosure</a>.</>],
         ["Hosting", "The site runs on Cloudflare, which processes your IP address and request details to deliver and protect the site, under its own privacy policy."],
@@ -1067,8 +1068,8 @@ function PolicyPage({ kind }: { kind: string }) {
     cookies: {
       eyebrow: "BROWSER STORAGE",
       title: "Cookies and browser storage",
-      intro: "Effective November 18, 2026. The application stores a few choices in this browser, and analytics sets first-party cookies.",
-      sections: [["Application preferences", "cfb-hub:favorites stores your selected teams. cfb-hub:mode and cfb-hub:disclosure-version store the optional analysis-mode choice and disclosure version."], ["Analytics", "Google Analytics 4 runs through Cloudflare Zaraz and sets first-party cookies holding a random identifier. Cloudflare Web Analytics counts page views without cookies. The privacy policy has the details."], ["Your controls", "You can remove saved preferences in your browser settings. Privacy questions can be sent to the published address privacy@dukefantasy.com."]],
+      intro: "Effective December 24, 2026. The application stores a few choices in this browser, and analytics sets first-party cookies.",
+      sections: [["Application preferences", "cfb-hub:favorites stores your selected teams. cfb-hub:mode and cfb-hub:disclosure-version store the optional analysis-mode choice and disclosure version."], ["Analytics", "Google Analytics 4 runs through Cloudflare Zaraz and sets first-party cookies holding a random identifier. Cloudflare Web Analytics counts page views without cookies. In the European Economic Area, the UK and Switzerland, and when we cannot tell where you are, Google Analytics runs only if you say yes. Your answer is kept for six months in a cookie named df_analytics. The privacy policy has the details."], ["Your analytics choice", <><span>Say yes or no to Google Analytics at any time. A no also removes its cookies from this browser.</span><br /><AnalyticsChoiceButton /></>], ["Your controls", "You can remove saved preferences in your browser settings. Privacy questions can be sent to the published address privacy@dukefantasy.com."]],
     },
     contact: {
       eyebrow: "PUBLISHED CONTACTS",
