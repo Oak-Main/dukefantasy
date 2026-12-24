@@ -46,24 +46,10 @@ function TeamList({ teamSlug, entries, fantasyOnly }: { teamSlug: string; entrie
   );
 }
 
-/**
- * ESPN's current statuses for this week's teams.
- *
- * `game`: one game page. `desk`: fantasy positions in games still to finish,
- * with the next game open.
- * `board`: every listed player, one closed panel per game.
- */
-export function LiveInjuries({ view, gameId }: { view: "game" | "desk" | "board"; gameId?: string }) {
+function useInjuryFeed(enabled: boolean) {
   const [feed, setFeed] = useState<LiveInjuryResponse | null>(null);
-  const { patches } = useLiveScoreboard();
-  const week = games.filter((game) => game.week === refreshWeek);
-  const isOver = (game: Game) => (patches.get(game.id)?.state ?? game.status) === "final";
-  const shown = view === "board" ? week
-    : week.filter((game) => !isOver(game) && (view === "desk" || game.id === gameId));
-  const hasGames = shown.length > 0;
-
   useEffect(() => {
-    if (!hasGames) return;
+    if (!enabled) return;
     const controller = new AbortController();
     fetch("/api/injuries", { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
@@ -72,7 +58,55 @@ export function LiveInjuries({ view, gameId }: { view: "game" | "desk" | "board"
         if (!controller.signal.aborted) setFeed({ checkedAt: null, degraded: true, entries: [] });
       });
     return () => controller.abort();
-  }, [hasGames]);
+  }, [enabled]);
+  return feed;
+}
+
+function SourceLine({ feed, children }: { feed: LiveInjuryResponse | null; children?: React.ReactNode }) {
+  return (
+    <>
+      <p>
+        Source: <a href={ESPN_PAGE}>ESPN’s injury list</a> only, not confirmed by a second source.
+        {feed?.checkedAt ? <> Last checked <time dateTime={feed.checkedAt}>{clock.format(new Date(feed.checkedAt))} ET</time>.</> : null}
+        {children}
+        {" "}Teams name inactive players about 90 minutes before kickoff.
+      </p>
+      <div aria-live="polite">
+        {!feed ? <p>Loading current statuses.</p> : null}
+        {feed?.degraded ? <p>Current statuses could not be loaded. Check <a href={ESPN_PAGE}>ESPN’s injury list</a> or your team’s report.</p> : null}
+      </div>
+    </>
+  );
+}
+
+/** One team's list, for its team page. Shown on bye weeks too. */
+export function TeamInjuries({ teamSlug }: { teamSlug: string }) {
+  const feed = useInjuryFeed(true);
+  return (
+    <div className="live-inj">
+      <h2>Current injury statuses</h2>
+      <SourceLine feed={feed} />
+      {feed && !feed.degraded ? <div className="live-inj-game"><TeamList teamSlug={teamSlug} entries={feed.entries} fantasyOnly={false} /></div> : null}
+    </div>
+  );
+}
+
+/**
+ * ESPN's current statuses for this week's teams.
+ *
+ * `game`: one game page. `desk`: fantasy positions in games still to finish,
+ * with the next game open.
+ * `board`: every listed player, one closed panel per game.
+ */
+export function LiveInjuries({ view, gameId }: { view: "game" | "desk" | "board"; gameId?: string }) {
+  const { patches } = useLiveScoreboard();
+  const week = games.filter((game) => game.week === refreshWeek);
+  const isOver = (game: Game) => (patches.get(game.id)?.state ?? game.status) === "final";
+  const shown = view === "board" ? week
+    : week.filter((game) => !isOver(game) && (view === "desk" || game.id === gameId));
+  const hasGames = shown.length > 0;
+
+  const feed = useInjuryFeed(hasGames);
 
   if (!hasGames) return null;
   const playing = new Set(week.flatMap((game) => [game.awayTeamId, game.homeTeamId]));
@@ -87,16 +121,9 @@ export function LiveInjuries({ view, gameId }: { view: "game" | "desk" | "board"
   return (
     <section className={`${view === "game" ? "content-section" : "apex-container db-section"} live-inj`} id="current-injuries" aria-labelledby="current-injuries-title">
       <h2 id="current-injuries-title">{view === "desk" ? "Who’s out this week" : "Current injury statuses"}</h2>
-      <p>
-        Source: <a href={ESPN_PAGE}>ESPN’s injury list</a> only, not confirmed by a second source.
-        {feed?.checkedAt ? <> Last checked <time dateTime={feed.checkedAt}>{clock.format(new Date(feed.checkedAt))} ET</time>.</> : null}
+      <SourceLine feed={feed}>
         {view === "desk" ? " Quarterbacks, backs, receivers, tight ends and kickers." : null}
-        {" "}Teams name inactive players about 90 minutes before kickoff.
-      </p>
-      <div aria-live="polite">
-        {!feed ? <p>Loading current statuses.</p> : null}
-        {feed?.degraded ? <p>Current statuses could not be loaded. Check <a href={ESPN_PAGE}>ESPN’s injury list</a> or your team’s report.</p> : null}
-      </div>
+      </SourceLine>
       {feed && !feed.degraded ? (
         view === "game" ? <div className="live-inj-game">{shown.map(lists)}</div> : (
           <div className="live-inj-grid">

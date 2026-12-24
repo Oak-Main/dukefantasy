@@ -8,6 +8,7 @@
  * CFB-specific surfaces (portal, contracts, college ratings) return empty
  * arrays / null — the components already handle graceful empty states.
  */
+import { withCurrentHome } from "./home-stadiums.ts";
 import { withLeagueSimulcast } from "./league-simulcasts.ts";
 import { easternDay } from "./eastern.ts";
 import { sourceFreshness } from "./content-refresh.ts";
@@ -105,6 +106,7 @@ export function getTeam(id: string): Team {
 
 /* ---------------------------------------------------------------- games */
 
+export const stadiums: Stadium[] = (nfl.stadiums as Stadium[]).map(withCurrentHome);
 export const games: Game[] = (nfl.schedule as Array<Record<string, unknown>>).map((g) => ({
   id: g.id as string,
   week: g.week as number,
@@ -122,7 +124,7 @@ export const games: Game[] = (nfl.schedule as Array<Record<string, unknown>>).ma
   homeTeamId: g.homeSlug as string,
   awayScore: (g.awayScore as number) ?? undefined,
   homeScore: (g.homeScore as number) ?? undefined,
-  venueSlug: nfl.stadiums.find(stadium => stadium.name === g.venue && stadium.teamId === g.homeSlug)?.slug ?? "",
+  venueSlug: stadiums.find(stadium => stadium.name === g.venue && stadium.teamId === g.homeSlug)?.slug ?? "",
   venue: (g.venue as string) || `${teamBySlug.get(g.homeSlug as string)?.shortName ?? "Home"} stadium`,
   city: (g.city as string) ?? "",
   country: (g.country as string) ?? "",
@@ -144,7 +146,6 @@ export const coaches: any[] = [];
 export const portalEvents: any[] = [];
 export const fantasyNotes: any[] = [];
 export const dfsPlayers: any[] = [];
-export const stadiums: Stadium[] = (nfl.stadiums as Stadium[]) ?? [];
 export const pollTables: PollTable[] = [];
 export const preseasonRatings: Record<string, PreseasonRating> = {};
 export const fantasyNotesAsOf: string | null = null;

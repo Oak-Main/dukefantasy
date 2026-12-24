@@ -6,7 +6,8 @@ import { HubApp } from "@/components/HubApp";
 import { AEO_GUIDES_BY_ROOT } from "@/lib/aeo-content";
 import { broadcastAsOf, coaches, fantasyNotes, games, getGame, getTeam, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName } from "@/lib/player-records";
-import { routeSearchCopy } from "@/lib/route-metadata";
+import { indexablePage, routeSearchCopy } from "@/lib/route-metadata";
+import { divisionPlace } from "@/lib/team-hub";
 import { getFeatureEdition } from "@/lib/feature-editions";
 import { brand } from "@/lib/config";
 import { formatGameDate, gameAnswer } from "@/lib/game-answer";
@@ -100,11 +101,37 @@ async function existingRouteMetadata({
       return { title, description };
     }
   }
+  if (root === "teams") {
+    const team = detail ? teams.find((candidate) => candidate.slug === detail) : undefined;
+    const division = team ? divisionPlace(team.slug)?.name : null;
+    return team
+      ? {
+          title: `${team.name} 2026 Schedule, Results & Injuries`,
+          description: `${team.name} 2026 schedule for all 18 weeks with results, kickoff times and TV channels, plus record${division ? `, ${division} place` : ""} and current injury statuses.`,
+        }
+      : {
+          title: "All 32 NFL Teams: 2026 Records & Schedules",
+          description: "Find any NFL team's 2026 record, full schedule, results, TV channels, current injuries and stadium.",
+        };
+  }
+  if (root === "conferences") {
+    const hub = detail ? getConferenceHub(detail) : null;
+    return hub
+      ? {
+          title: `${hub.name} Teams, Records & Games 2026`,
+          description: `All ${hub.teams.length} ${hub.name} teams with 2026 records, plus upcoming ${hub.name} games and TV channels.`,
+        }
+      : {
+          title: "NFL Teams by Conference: 2026 Records",
+          description: "Every AFC and NFC team with its 2026 record, linked to its schedule, results and injuries.",
+        };
+  }
   if (root === "stadiums") {
     const stadium = detail ? stadiums.find((candidate) => candidate.slug === detail) : undefined;
     const team = stadium ? teams.find((candidate) => candidate.id === stadium.teamId) : undefined;
+    const shared = stadium && stadiums.filter((candidate) => candidate.name === stadium.name).length > 1;
     return {
-      title: stadium ? `${stadium.name} Gameday Guide` : "NFL Stadium Gameday Guides",
+      title: stadium ? `${stadium.name} Gameday Guide${shared && team ? `: ${team.name}` : ""}` : "NFL Stadium Gameday Guides",
       description: stadium
         ? `Published venue facts for ${stadium.name}, home of ${team?.name ?? "its NFL franchise"}. Unverified visitor guidance is marked unpublished.`
         : "NFL stadium venue facts with dated sources. Visitor guidance is shown only when verified.",
@@ -193,6 +220,7 @@ async function existingRouteMetadata({
 
 export async function generateMetadata(props: RoutePageProps): Promise<Metadata> {
   const { slug } = await props.params;
+  if (!isKnownPath(slug)) return { title: "Page not found" };
   const path = `/${slug.join("/")}`;
   const weekParam = path === "/scores" ? (await props.searchParams)?.week : undefined;
   const week = typeof weekParam === "string" ? requestedScoreboardWeek(games, broadcastAsOf, weekParam) : null;
@@ -215,6 +243,7 @@ export async function generateMetadata(props: RoutePageProps): Promise<Metadata>
       ]
     : undefined;
   return { ...existing, title, description,
+    robots: indexablePage,
     alternates: { canonical: `${brand.siteUrl}${path}` },
     openGraph: { title, description, url: `${brand.siteUrl}${path}`, ...(shareImage ? { images: shareImage } : {}) },
     twitter: { title, description, ...(shareImage ? { images: shareImage.map((image) => image.url) } : {}) },

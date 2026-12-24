@@ -12,14 +12,6 @@ export function published(value: string | number | null | undefined) {
   return value == null || value === "" ? NOT_PUBLISHED : String(value);
 }
 
-export function rank(value: number | null | undefined) {
-  return value == null ? NOT_PUBLISHED : `#${value}`;
-}
-
-export function decimal(value: number | null | undefined) {
-  return value == null ? NOT_PUBLISHED : value.toFixed(1);
-}
-
 export function dateLabel(value: string | null | undefined, year = true) {
   if (!value) return NOT_PUBLISHED;
   const date = new Date(`${value.slice(0, 10)}T12:00:00Z`);

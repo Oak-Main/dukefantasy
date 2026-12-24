@@ -2425,3 +2425,10 @@
 .df-consent-reopen:hover { border-color: var(--blue); }
 .df-consent button:focus-visible,
 .df-consent-reopen:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.hub-stadium-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 12px; }
+.team-hub .hub-quick-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); max-width: 560px; }
+.team-hub .hub-stat-chip strong { font-size: 1.25rem; white-space: normal; }
+.team-hub .hub-game-result > .hub-tv { align-items: center; display: flex; gap: 6px; }
+.team-hub .hub-game-result > strong small { margin-left: 8px; }
+.apex-card-team > span.monogram:not(.apex-team-mark) { flex: none; height: 28px; width: 28px; }

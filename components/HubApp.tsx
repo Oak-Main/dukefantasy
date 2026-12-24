@@ -34,7 +34,7 @@ import {
   requestedScoreboardWeek,
   gamesForWeek,
 } from "@/lib/scoreboard";
-import { getTeamHubData } from "@/lib/team-hub";
+import { divisionPlace, getTeamHubData } from "@/lib/team-hub";
 import type { Game, Provenance, Team } from "@/lib/types";
 import { PlayerRecordPage } from "./player-record-page";
 import { SiteSearchPage } from "./site-search-page";
@@ -871,16 +871,16 @@ function TeamsPage({ teamSlug }: { teamSlug?: string }) {
   return (
     <>
       <PageHeading
-        eyebrow="SEASON-AWARE MEMBERSHIP"
-        title="All 32 NFL teams for 2026."
-        description="Conference affiliation, AP rank, record, and a strength index derived from published SOS ratings."
+        eyebrow="2026 SEASON"
+        title="All 32 NFL teams"
+        description="Each team’s page has its full schedule, results, TV channels, current injuries and stadium."
       />
       <section className="team-directory content-section">
         {teams.map((item) => (
           <a href={`/teams/${item.slug}`} key={item.id}>
             <Monogram team={item} />
-            <span><small>{item.conference} · {item.subdivision}</small><strong>{item.name}</strong><em>{item.record}</em></span>
-            <b>{item.strength}</b>
+            <span><small>{divisionPlace(item.slug)?.name ?? item.conference}</small><strong>{item.name}</strong></span>
+            <b>{item.record}</b>
           </a>
         ))}
       </section>
@@ -1225,7 +1225,7 @@ function ConferenceHubPage({ slug }: { slug: string }) {
           </div>
         ) : null}
         <div className="apex-lane">
-          <div className="apex-lane-heading"><div><span className="apex-eyebrow">MEMBER PROGRAMS</span><h2>All {hub.teams.length} teams</h2></div></div>
+          <div className="apex-lane-heading"><div><span className="apex-eyebrow">TEAMS</span><h2>All {hub.teams.length} teams</h2></div></div>
           <div className="apex-portal-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
             {hub.teams.map((team) => (
               <a key={team.id} href={`/teams/${team.slug}`} className="apex-portal-card">
@@ -1247,7 +1247,7 @@ function GenericDirectory({ kind, conferenceSlug }: { kind: "coaches" | "confere
   );
   return (
     <>
-      <PageHeading eyebrow="SEASON-AWARE STRUCTURE" title="Conference membership is data, not a constant." description="Conference affiliation is versioned to the 2026 dataset, not hardcoded." />
+      <PageHeading eyebrow="2026 SEASON" title="NFL teams by conference" description="Every AFC and NFC team with its 2026 record." />
       <section className="conference-grid content-section">{conferences.map((conference) => {
         const members = teams.filter((team) => team.conference === conference);
         return <article key={conference}><span className="eyebrow">{members.length} members</span><h2>{conference}</h2><div>{members.map((team) => <a href={`/teams/${team.slug}`} key={team.id}>{team.shortName}<b>{team.record}</b></a>)}</div></article>;

@@ -75,12 +75,12 @@ test("CFB-only surfaces stay empty and honest in the NFL build", () => {
   assert.equal(Object.keys(preseasonRatings).length, 0);
 });
 
-test("NFL stadiums come from ESPN venue facts with honest editorial gaps", () => {
+test("NFL stadiums carry cited venue facts with honest editorial gaps", () => {
   assert.equal(stadiums.length, teams.length, "one venue per team");
   for (const stadium of stadiums) {
     assert.ok(stadium.name, `${stadium.teamId}: venue name required`);
     assert.ok(stadium.city, `${stadium.teamId}: venue city required`);
-    assert.equal(stadium.provenance.provider, "ESPN NFL API");
+    assert.match(stadium.provenance.sourceUrl ?? "", /^https:/, stadium.teamId);
     assert.equal(stadium.provenance.licenseClass, "R3_CITED_FACTS");
     // Gameday-visit details are unresearched: must stay empty, never invented.
     assert.equal(stadium.parking, "");

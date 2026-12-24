@@ -707,6 +707,9 @@ test("the retired playoff predictor leads to the bracket page and leaves no coll
     assert.equal(response.status, 308, path);
     assert.equal(new URL(response.headers.get("location"), "https://dukefantasy.com").pathname, "/playoff-bracket", path);
   }
+  const oldStadium = await fetchRoute("/stadiums/los-angeles-rams-los-angeles-memorial-coliseum");
+  assert.equal(oldStadium.status, 308);
+  assert.match(oldStadium.headers.get("location"), /\/stadiums\/los-angeles-rams-sofi-stadium$/);
   assert.equal((await fetchRoute("/api/simulate", { method: "POST", body: "{}" })).status, 404);
   assert.doesNotMatch(await (await fetchRoute("/sitemap.xml")).text(), /playoff-predictor/);
   for (const path of ["/playoff-bracket", "/methodology"]) {
@@ -983,4 +986,40 @@ test("Week 16 shows the league's Monday simulcast and pregame clinching scenario
   const scheduled = currentSnapshot().schedule.find(game => game.id === "401873142").status === "scheduled";
   assert.equal(/id="week16-stakes-title"/.test(broncos), scheduled);
   assert.doesNotMatch(await (await fetchRoute("/games/401873141")).text(), /id="week16-stakes-title"/);
+});
+
+test("team pages carry NFL content only, and every sitemap page has its own title and description", async () => {
+  const sitemap = await (await fetchRoute("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/<]+([^<]*)<\/loc>/g)].map((match) => match[1] || "/");
+  assert.ok(paths.length > 200);
+  const extra = ["/teams", "/conferences", "/about", "/methodology", "/corrections", "/newsletter", "/privacy", "/cookies", "/terms", "/contact", "/affiliate-disclosure", "/responsible-gaming"];
+  const titles = new Map();
+  const descriptions = new Map();
+  const repeats = [];
+  for (const path of new Set([...paths, ...extra])) {
+    const html = await (await fetchRoute(path)).text();
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    assert.ok(title && description, path);
+    if (titles.has(title)) repeats.push(`${path} repeats the title of ${titles.get(title)}: ${title}`);
+    if (descriptions.has(description)) repeats.push(`${path} repeats the description of ${descriptions.get(description)}`);
+    titles.set(title, path);
+    descriptions.set(description, path);
+    if (path.startsWith("/teams/")) {
+      const main = html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
+      assert.doesNotMatch(main, /AP rank|SP\+|FPI|portal|Saturday|stadium capacity|>Not published/i, path);
+      assert.match(main, /Week 18/i, path);
+    }
+  }
+  assert.deepEqual(repeats, []);
+});
+
+test("a missing page asks search engines for one thing", async () => {
+  const html = await (await fetchRoute("/teams/not-a-team")).text();
+  const robots = [...html.matchAll(/<meta name="(?:robots|googlebot)" content="([^"]*)"/g)].map((match) => match[1]);
+  assert.ok(robots.length > 0);
+  assert.ok(robots.every((content) => content.startsWith("noindex")), robots.join(" | "));
+  const home = await (await fetchRoute("/")).text();
+  assert.match(home, /<meta name="robots" content="index, follow"/);
+  assert.match(await (await fetchRoute("/teams/buffalo-bills")).text(), /<meta name="robots" content="index, follow"/);
 });

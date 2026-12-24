@@ -9,27 +9,14 @@ import { LiveScoreAnnouncer } from "@/components/broadcast/live-status";
 import { useLiveScoreboard } from "@/components/broadcast/use-live-scoreboard";
 import { FavoriteButton } from "@/components/polish/favorites";
 import { ScheduleSection } from "./schedule";
-import { RosterSection } from "./roster";
-import {
-  GamedaySection,
-  HistorySection,
-  NumbersSection,
-  PortalSection,
-} from "./sections";
-import { dateLabel, decimal, HubMark, published, rank } from "./ui";
+import { TeamInjuries } from "@/components/live-injuries";
+import { dateLabel, HubHeading, HubLink, HubMark, HubSection } from "./ui";
 
-const sections = [
-  "schedule",
-  "portal",
-  "roster",
-  "gameday",
-  "numbers",
-  "history",
-] as const;
+const sections = ["schedule", "injuries", "stadium"] as const;
 type SectionId = (typeof sections)[number];
 
 export function TeamHub(props: TeamHubProps) {
-  const { team, season, preseason, asOf, pollDate } = props;
+  const { team, season, asOf, division, stadium, clubSite } = props;
   const [activeSection, setActiveSection] = useState<SectionId>("schedule");
   const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
@@ -41,11 +28,11 @@ export function TeamHub(props: TeamHubProps) {
   // banner and the schedule section below can never disagree.
   const { patches } = useLiveScoreboard();
   const schedule = useMemo(
-    () => (props.schedule ? patchScheduleGames(props.schedule, patches) : null),
+    () => patchScheduleGames(props.schedule, patches),
     [props.schedule, patches],
   );
-  const liveRow = schedule?.find((game) => game.live);
-  const next = schedule?.find(
+  const liveRow = schedule.find((game) => game.live);
+  const next = schedule.find(
     (game) =>
       !game.isBye &&
       !game.result &&
@@ -53,7 +40,7 @@ export function TeamHub(props: TeamHubProps) {
       game.date &&
       game.date >= props.referenceDate,
   );
-  const announcerGames = (props.schedule ?? []).flatMap((game) => {
+  const announcerGames = props.schedule.flatMap((game) => {
     if (game.isBye || !game.eventId) return [];
     const opponent =
       (game.opponentSlug ? getTeamBySlug(game.opponentSlug)?.shortName : null) ??
@@ -74,23 +61,16 @@ export function TeamHub(props: TeamHubProps) {
   const city = team.name.slice(0, mascotAt);
   const mascot = team.name.slice(mascotAt + 1);
   const quickStats = [
-    {
-      label: "SP+ RANK",
-      value: rank(preseason?.sp?.rank),
-      detail: "Preseason",
-    },
-    { label: "FPI RANK", value: rank(preseason?.fpi?.rank), detail: "ESPN" },
-    {
-      label: "WIN TOTAL",
-      value: decimal(preseason?.wins?.line),
-      detail: "Published line",
-    },
-    {
-      label: "PLAYOFF ODDS",
-      value: published(preseason?.playoff?.value),
-      detail: preseason?.playoff?.outlet ?? "Outlet not published",
-    },
-  ];
+    division && { label: "DIVISION", value: division.place, detail: division.name, href: `/conferences/${division.slug}` },
+    liveRow?.live
+      ? { label: "PLAYING NOW", value: `${liveRow.live.ownScore}–${liveRow.live.opponentScore}`, detail: liveRow.opponent, href: liveRow.href }
+      : next && {
+          label: "NEXT GAME",
+          value: `${next.homeAway === "away" ? "at" : "vs"} ${(next.opponentSlug && getTeamBySlug(next.opponentSlug)?.shortName) || next.opponent}`,
+          detail: [dateLabel(next.date, false), next.kickoffLabel ?? "time not set", next.broadcast].filter(Boolean).join(" · "),
+          href: next.href,
+        },
+  ].filter((stat) => stat != null && stat !== undefined);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: Changing programs remounts the keyed sections, so observers must reacquire their DOM nodes.
   useEffect(() => {
@@ -119,7 +99,7 @@ export function TeamHub(props: TeamHubProps) {
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 4;
       setActiveSection(
-        atBottom ? "history" : current ? (current.id as SectionId) : "schedule",
+        atBottom ? "stadium" : current ? (current.id as SectionId) : "schedule",
       );
     };
     const onScroll = () => {
@@ -203,14 +183,6 @@ export function TeamHub(props: TeamHubProps) {
               <span className="hub-team-chip">{team.conference}</span>
               <span className="hub-eyebrow">{season} SEASON</span>
               <FavoriteButton teamId={team.slug} teamName={team.shortName} />
-              {team.rank != null ? (
-                <span
-                  className="hub-rank-chip"
-                  title={`AP poll${pollDate ? ` · ${dateLabel(pollDate)}` : ""}`}
-                >
-                  #{team.rank} AP
-                </span>
-              ) : null}
             </div>
             <h1 className="font-display text-balance">
               {city}
@@ -218,26 +190,15 @@ export function TeamHub(props: TeamHubProps) {
             </h1>
             <div className="hub-hero-record">
               <strong>{team.record || "Record not published"}</strong>
-              <span>Overall</span>
+              <span>{season} record</span>
               <span className="hub-record-divider" aria-hidden="true" />
-              <span>{team.conference}</span>
-              <span className="hub-record-divider" aria-hidden="true" />
-              <span>
-                {team.rank != null
-                  ? `AP #${team.rank}${pollDate ? ` · ${dateLabel(pollDate, false)}` : ""}`
-                  : "AP rank not published"}
-              </span>
+              <span>{division?.name ?? team.conference}</span>
             </div>
             <div className="hub-quick-stats">
               {quickStats.map((stat) => (
-                <a href="#numbers" className="hub-stat-chip" key={stat.label}>
+                <a href={stat.href ?? "#schedule"} className="hub-stat-chip" key={stat.label}>
                   <span>{stat.label}</span>
-                  <strong
-                    className="font-display"
-                    data-unavailable={stat.value === "Not published"}
-                  >
-                    {stat.value}
-                  </strong>
+                  <strong className="font-display">{stat.value}</strong>
                   <small>{stat.detail}</small>
                 </a>
               ))}
@@ -247,7 +208,7 @@ export function TeamHub(props: TeamHubProps) {
         <div className="hub-hero-bottom hub-container">
           <span>
             <ShieldCheck size={16} aria-hidden="true" />
-            Sourced. Dated. Never guessed.
+            Division place is by record only, without the league’s tiebreakers.
           </span>
           <a href="/data-sources">
             Dataset as of {dateLabel(asOf)}
@@ -281,69 +242,32 @@ export function TeamHub(props: TeamHubProps) {
       </nav>
       <div className="hub-container hub-content">
         <LiveScoreAnnouncer games={announcerGames} />
-        {liveRow?.live ? (
-          <a className="hub-next-banner" href="#schedule" data-live="true">
-            <span className="hub-chip hub-chip--live">LIVE</span>
-            <strong>
-              {liveRow.homeAway === "away" ? "At" : "vs"} {liveRow.opponent}
-            </strong>
-            <span>
-              {liveRow.live.ownScore}–{liveRow.live.opponentScore} ·{" "}
-              {liveRow.live.statusLabel ?? "In progress"}
-            </span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
-        ) : next ? (
-          <a className="hub-next-banner" href="#schedule">
-            <span className="hub-chip hub-chip--gold">ON DECK</span>
-            <strong>
-              {next.homeAway === "away" ? "At" : "vs"} {next.opponent}
-            </strong>
-            <span>
-              {dateLabel(next.date, false)} ·{" "}
-              {next.kickoffLabel ?? "Time not published"}
-            </span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
-        ) : null}
         <ScheduleSection
           key={`schedule-${team.slug}`}
           schedule={schedule}
           season={season}
           asOf={asOf}
           referenceDate={props.referenceDate}
+          weeks={props.weeks}
         />
-        <PortalSection portal={props.portal} team={team} />
-        <RosterSection
-          key={`roster-${team.slug}`}
-          roster={props.roster}
-          depth={props.depth}
-          coach={props.coach}
-          injuries={props.injuries}
-          injuriesAsOf={props.injuriesAsOf}
-          fantasy={props.fantasy}
-        />
-        <GamedaySection
-          stadium={props.stadium}
-          radio={props.radio}
-          radioAsOf={props.radioAsOf}
-        />
-        <NumbersSection
-          preseason={preseason}
-          ratings={props.ratings}
-          season={season}
-        />
-        <HistorySection
-          seasons={props.seasons}
-          ratings={props.ratings}
-          leaders={props.leaders}
-        />
+        <HubSection id="injuries">
+          <TeamInjuries teamSlug={team.slug} />
+        </HubSection>
+        <HubSection id="stadium">
+          <HubHeading eyebrow="HOME FIELD" title={stadium?.name ?? "Stadium"} />
+          <div className="hub-card hub-stadium">
+            {stadium?.city ? <p>{stadium.city}</p> : null}
+            <div className="hub-stadium-links">
+              {stadium ? <HubLink href={`/stadiums/${stadium.slug}`}>Venue guide</HubLink> : null}
+              <HubLink href="/watch">Where to watch</HubLink>
+              {clubSite ? <HubLink href={clubSite}>{team.name} official site</HubLink> : null}
+            </div>
+          </div>
+        </HubSection>
         <div className="hub-data-note">
           <ShieldCheck size={20} aria-hidden="true" />
           <p>
-            <strong>Good intel starts with honest data.</strong> This hub
-            reflects a dated research release, not a live feed. Unpublished
-            values stay unpublished.
+            Schedule and results are as of {dateLabel(asOf)}, with live scores added on game days.
           </p>
           <a href={`/corrections?record=team-${team.slug}`}>
             Report a correction

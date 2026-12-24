@@ -93,12 +93,12 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           <span className="lt-eyebrow">GAMEDAY FIELD NOTES</span>
           <h1 className="font-display text-balance">Know the venue before kickoff.</h1>
           <p className="text-pretty">
-            Parking, transit, bag policy, tailgating, visitor seating, and accessibility guidance for every NFL home field.
+            Where every NFL team plays its home games. Parking, transit and bag rules appear only once checked.
           </p>
         </div>
-        <div className="lt-hero__count" role="status" aria-label={`${stadiums.length} verified venue guides`}>
+        <div className="lt-hero__count" role="status" aria-label={`${stadiums.length} home stadiums`}>
           <strong className="font-display">{stadiums.length}</strong>
-          <span>Verified venue guides</span>
+          <span>Home stadiums</span>
           {newestVerification ? <small>Current through {formatVerifiedDate(newestVerification)}</small> : null}
         </div>
       </header>
