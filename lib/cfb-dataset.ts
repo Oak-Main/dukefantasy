@@ -306,6 +306,7 @@ export interface TeamScheduleGame {
   opponentSlug: string | null;
   homeAway: string | null;
   isBye: boolean;
+  status: GameStatus;
   result: string | null;
   kickoffLabel: string | null;
   broadcast: string | null;
@@ -334,6 +335,7 @@ export function getTeamSchedule(slug: string): TeamScheduleGame[] {
       opponentSlug: oppSlug,
       homeAway: isHome ? "home" : "away",
       isBye: false,
+      status: g.status,
       result,
       kickoffLabel: g.kickoffLabel.match(/\d{1,2}:\d{2} [AP]M ET/)?.[0] ?? null,
       broadcast: g.broadcast,
@@ -381,13 +383,6 @@ export function tvRowsForWeek(week: number) {
 
 export function broadcastFor(): { tv: string | null; time_et: string | null } | null {
   return null;
-}
-
-export function timeEtLabel(timeEt: string | null): string | null {
-  if (!timeEt) return null;
-  const match = timeEt.match(/(\d{1,2}):(\d{2}) (AM|PM)/);
-  if (!match) return timeEt;
-  return `${match[1]}:${match[2]} ${match[3]} ET`;
 }
 
 // "As of" is the Eastern calendar day of the snapshot: a Sunday-night build

@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
-import { getGame, getTeamBySlug } from "@/lib/cfb-dataset";
 import { patchScheduleGames } from "@/lib/live-scoreboard";
 import type { TeamHubProps } from "@/lib/team-hub";
 import { LiveScoreAnnouncer } from "@/components/broadcast/live-status";
 import { useLiveScoreboard } from "@/components/broadcast/use-live-scoreboard";
 import { FavoriteButton } from "@/components/polish/favorites";
 import { ScheduleSection } from "./schedule";
-import { TeamInjuries } from "@/components/live-injuries";
+import { TeamInjuries } from "@/components/live-injury-board";
+import { useSite } from "@/components/site-context";
 import { dateLabel, HubHeading, HubLink, HubMark, HubSection } from "./ui";
 
 const sections = ["schedule", "injuries", "stadium"] as const;
@@ -17,6 +17,7 @@ type SectionId = (typeof sections)[number];
 
 export function TeamHub(props: TeamHubProps) {
   const { team, season, asOf, division, stadium, clubSite } = props;
+  const { teams } = useSite();
   const [activeSection, setActiveSection] = useState<SectionId>("schedule");
   const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
@@ -43,14 +44,14 @@ export function TeamHub(props: TeamHubProps) {
   const announcerGames = props.schedule.flatMap((game) => {
     if (game.isBye || !game.eventId) return [];
     const opponent =
-      (game.opponentSlug ? getTeamBySlug(game.opponentSlug)?.shortName : null) ??
+      (game.opponentSlug ? teams.get(game.opponentSlug)?.shortName : null) ??
       game.opponent ??
       "Opponent";
     const isHome = game.homeAway === "home";
     return [
       {
         id: game.eventId,
-        status: getGame(game.eventId)?.status ?? "scheduled",
+        status: game.status,
         away: isHome ? opponent : team.shortName,
         home: isHome ? team.shortName : opponent,
       },
@@ -66,7 +67,7 @@ export function TeamHub(props: TeamHubProps) {
       ? { label: "PLAYING NOW", value: `${liveRow.live.ownScore}–${liveRow.live.opponentScore}`, detail: liveRow.opponent, href: liveRow.href }
       : next && {
           label: "NEXT GAME",
-          value: `${next.homeAway === "away" ? "at" : "vs"} ${(next.opponentSlug && getTeamBySlug(next.opponentSlug)?.shortName) || next.opponent}`,
+          value: `${next.homeAway === "away" ? "at" : "vs"} ${(next.opponentSlug && teams.get(next.opponentSlug)?.shortName) || next.opponent}`,
           detail: [dateLabel(next.date, false), next.kickoffLabel ?? "time not set", next.broadcast].filter(Boolean).join(" · "),
           href: next.href,
         },

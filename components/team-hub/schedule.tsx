@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, MapPin, Minus, Tv } from "lucide-react";
-import { getTeamBySlug } from "@/lib/cfb-dataset";
+import { useSite } from "@/components/site-context";
 import type { LiveScheduleRow } from "@/lib/live-scoreboard";
 import type { TeamHubProps } from "@/lib/team-hub";
 import { useLiveCheckedLabel } from "@/components/broadcast/live-status";
@@ -33,7 +33,8 @@ function ScheduleGameRow({
   nextGameId?: string;
   referenceDate: string;
 }) {
-  const opponent = game.opponentSlug ? getTeamBySlug(game.opponentSlug) : null;
+  const { teams } = useSite();
+  const opponent = game.opponentSlug ? teams.get(game.opponentSlug) : null;
   const isNext = game.id === nextGameId;
   const actions = useGameActionSheet();
   const gameLabel = `${game.homeAway === "away" ? "At" : "Vs"} ${game.opponent ?? "opponent"}`;

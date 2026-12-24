@@ -85,7 +85,8 @@ test("server-renders the finished home utility", async () => {
   }
   assert.match(html, /32/);
   assert.match(html, /NFL teams/);
-  assert.match(html, /Current decision boards are not published/);
+  assert.match(html, /Who’s out this week/);
+  assert.doesNotMatch(html.slice(html.indexOf("<main"), html.indexOf("</main>")), /href="\/(?:transactions|stats)"/, "October archives stay off the homepage");
   assert.doesNotMatch(html, /Researched null|transactions in the October 14–20 window/);
   assert.match(html, /Clean Mode/);
   assert.doesNotMatch(html, /feature-cover--homepage/);
@@ -291,7 +292,7 @@ test("the Cowboys–Seahawks mirror cover ships without artwork, calls or a watc
 });
 
 test("both 49ers–Giants reports render the complete game-day lists and dated designations", async () => {
-  for (const route of ["/games/401873095", "/injuries"]) {
+  for (const route of ["/games/401873095", "/injuries/week-13"]) {
     const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
     const report = html.match(/<section[^>]+id="sf-nyg-status"[\s\S]*?<\/section>/)?.[0] ?? "";
     assert.match(report, /datetime="2026-12-04"/i);
@@ -444,27 +445,28 @@ test("critical product routes render dataset-backed content", async () => {
     ["/games/401872657", /49ers|Rams/],
     ["/dfs", /picks you can audit/i],
     ["/dfs", new RegExp(`Week <!-- -->${editorial.week}<!-- --> projections are not published`, "i")],
-    ["/fantasy-desk", new RegExp(`Week (?:<!-- -->)?${editorial.week}(?:<!-- -->)? waiver`)],
+    ["/fantasy-desk", /Paused until each has a dependable weekly source/],
     ["/transactions", /Tanner Hudson/],
     ["/stats", /Matthew Stafford/],
     ["/data-sources", /Source as of/],
-    ["/injuries", /2026-10-19/],
-    ["/injuries", /PUP, NFI/],
+    ["/injuries/week-7", /2026-10-19/],
+    ["/injuries/week-7", /PUP, NFI/],
     ["/dfs", /verification guide/i],
     ["/x-and-ys", /The offense, decoded/],
     ["/x-and-ys", /Wide Zone Tree/],
     ["/x-and-ys", /Mesh/],
     ["/x-and-ys", /Weekly film reviews are not published/i],
     ["/injuries", /The injury report, on the record/],
-    ["/injuries", /LONG-TERM LEDGER/],
-    ["/injuries", /GAME-TIME DECISIONS|week-to-week watch/i],
-    ["/injuries", /Next scheduled check|Week 8 editorial review plan ended/],
+    ["/injuries", new RegExp(`Week (?:<!-- -->)?${editorial.week}(?:<!-- -->)? injury statuses`)],
+    ["/injuries/week-7", /LONG-TERM LEDGER/],
+    ["/injuries/week-13", /GAME-TIME DECISIONS|week-to-week watch/i],
+    ["/injuries/week-8", /Practice reports/],
     ["/api/injuries", /"source": ?"ESPN NFL injuries feed"/],
     ["/watch", /DUKE FANTASY BROADCAST DESK/],
     ["/watch", /televised games/],
     ["/watch", /TicketNetwork/],
     ["/watch", /TicketSmarter/],
-    ["/search", /Try Chiefs, Mahomes/],
+    ["/search", /Try a team, a city or a conference/],
     ["/", /hello@dukefantasy\.com/],
     ["/", /privacy@dukefantasy\.com/],
     ["/privacy", /privacy@dukefantasy\.com/],
@@ -481,7 +483,7 @@ test("critical product routes render dataset-backed content", async () => {
 });
 
 test("Detroit game-day statuses and Dec. 11 designations are available on both routes", async () => {
-  for (const route of ["/injuries", "/games/401873117"]) {
+  for (const route of ["/injuries/week-14", "/games/401873117"]) {
     const response = await fetchRoute(route);
     assert.equal(response.status, 200, route);
     const html = await response.text();
@@ -499,7 +501,7 @@ test("Detroit game-day statuses and Dec. 11 designations are available on both r
 });
 
 test("Rams–49ers game-day statuses retain the Dec. 11 designations on both routes", async () => {
-  for (const route of ["/injuries", "/games/401873120"]) {
+  for (const route of ["/injuries/week-14", "/games/401873120"]) {
     const response = await fetchRoute(route);
     assert.equal(response.status, 200, route);
     const html = (await response.text()).replaceAll("<!-- -->", "");
@@ -519,7 +521,7 @@ test("Rams–49ers game-day statuses retain the Dec. 11 designations on both rou
 });
 
 test("Buffalo and Green Bay publish sourced Dec. 13 statuses alongside Dec. 11 on both routes", async () => {
-  for (const route of ["/injuries", "/games/401873122"]) {
+  for (const route of ["/injuries/week-14", "/games/401873122"]) {
     const response = await fetchRoute(route);
     assert.equal(response.status, 200, route);
     const html = (await response.text()).replaceAll("<!-- -->", "");
@@ -569,7 +571,7 @@ test("Week 15 final and dated team announcements agree across the home, game and
 
 test("Dec. 20 Patriots injury designations and game-specific official TV listing render without starter inference", async () => {
   const matchup = (await (await fetchRoute("/games/401873139")).text()).replaceAll("<!-- -->", "");
-  const injuries = (await (await fetchRoute("/injuries")).text()).replaceAll("<!-- -->", "");
+  const injuries = (await (await fetchRoute("/injuries/week-15")).text()).replaceAll("<!-- -->", "");
   for (const html of [matchup, injuries]) {
     const card = html.match(/<section[^>]+id="week15-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
     assert.match(card, /dateTime="2026-12-20">Dec\. 20<\/time>/i);
@@ -592,19 +594,31 @@ test("Dec. 20 Patriots injury designations and game-specific official TV listing
   assert.doesNotMatch(unrelated, /TreVeyon Henderson ·/);
 });
 
-test("injury tables server-render complete mobile labels and scoped column relationships", async () => {
-  const response = await fetchRoute("/injuries");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /Injury desk · Week 16 and archives/);
-  assert.match(html, /id="week15-availability"/);
-  assert.ok(html.indexOf('id="week15-availability"') < html.indexOf('id="week14-sunday"'));
-  assert.match(html, /id="week14-sunday"/);
-  assert.ok(html.indexOf('id="week14-sunday"') < html.indexOf('id="week-report"'));
-  // The prior weekly report and archived boards remain available.
-  assert.match(html, /id="week-report"/);
-  assert.match(html, /Week 13 injury report/);
-  assert.doesNotMatch(html, /Injury desk · Verified weekly/);
+test("the injury page is current, and each earlier week keeps its own archive page", async () => {
+  const current = await (await fetchRoute("/injuries")).text();
+  const main = current.slice(current.indexOf('<main id="main-content"'), current.indexOf("</main>"));
+  for (const id of ["week15-availability", "week14-sunday", "week-report", "inj-ledger-title", "inj-watch-title"]) {
+    assert.doesNotMatch(main, new RegExp(`id="${id}"`));
+  }
+  for (const week of [15, 14, 13, 8, 7]) assert.match(main, new RegExp(`href="/injuries/week-${week}"`));
+  assert.ok((main.match(/<[a-z]/g) ?? []).length < 1500);
+  for (const [week, ids] of Object.entries({
+    15: ["week15-availability"],
+    14: ["week14-sunday", "week14-jacksonville"],
+    13: ["week-report", "sf-nyg-status", "inj-watch-title"],
+    7: ["reserve-status-title", "inj-ledger-title", "dated-practice-title"],
+  })) {
+    const archive = await (await fetchRoute(`/injuries/week-${week}`)).text();
+    for (const id of ids) assert.match(archive, new RegExp(`id="${id}"`), `week ${week}`);
+    assert.match(archive, /Nothing here describes a player’s status today/);
+  }
+  for (const path of ["/injuries/week-1", `/injuries/week-${currentSnapshot().season.currentWeek}`, "/injuries/week-7/extra", "/injuries/chiefs"]) {
+    assert.equal((await fetchRoute(path)).status, 404, path);
+  }
+});
+
+test("injury archive tables server-render complete mobile labels and scoped column relationships", async () => {
+  const html = `${await (await fetchRoute("/injuries/week-7")).text()}${await (await fetchRoute("/injuries/week-13")).text()}`;
   const structures = [
     ["inj-ledger-title", ["Player", "Team", "Pos", "Status", "Weeks out", "Detail", "Sources"]],
     ["inj-watch-title", ["Player", "Team", "Pos", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Likelihood", "Note"]],
@@ -635,7 +649,7 @@ test("injury tables server-render complete mobile labels and scoped column relat
 });
 
 test("dated practice cards distinguish practice reports from walkthrough estimates", async () => {
-  const response = await fetchRoute("/injuries");
+  const response = await fetchRoute("/injuries/week-7");
   assert.equal(response.status, 200);
   const html = (await response.text()).replaceAll("<!-- -->", "");
   const dated = html.match(/<section[^>]+aria-labelledby="dated-practice-title"[\s\S]*?<\/section>/)?.[0] ?? "";
@@ -723,14 +737,12 @@ test("an official in-game status replaces a likelihood badge instead of inventin
     (row) => row.published_status === "OUT" && row.designation_phase === "in_game" && row.returned_to_game === "did_not_return",
   );
   assert.ok(official, "the published report carries an official in-game OUT that did not return");
-  const response = await fetchRoute("/injuries");
+  const response = await fetchRoute("/injuries/week-13");
   assert.equal(response.status, 200);
   const html = await response.text();
   const table = html.match(/<table[^>]*aria-labelledby="inj-watch-title"[^>]*>([\s\S]*?)<\/table>/)?.[1] ?? "";
   const row = [...table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map((match) => match[0]).find((row) => row.includes(official.player));
   assert.ok(row, `${official.player} watch row renders`);
-  assert.match(html, /Full review as of/);
-  assert.match(html, /Latest dated observation/);
   const text = row.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /Official Week 13 in-game status: OUT · did not return/);
   assert.match(text, new RegExp(official.designation_date));
@@ -758,11 +770,10 @@ test("each game's published inactive list is available on the exact matchup", as
 });
 
 test("Week 8 watch never relabels historical in-game OUT as a current designation", async () => {
-  const response = await fetchRoute("/injuries");
+  const response = await fetchRoute("/injuries/week-13");
   const html = await response.text();
   const watch = html.match(/id="inj-watch-title"[\s\S]*/)?.[0] ?? "";
   assert.doesNotMatch(watch, /Britain Covey|remainder of this game/);
-  assert.match(html, /Historical Week 7 lists remain available/);
   const archive = JSON.parse(readFileSync(new URL("../data/injury-research/archive/week7-through-2026-10-26.json", import.meta.url), "utf8"));
   const covey = archive.watch.find(row => row.player === "Britain Covey");
   assert.equal(covey.designation_phase, "in_game");
@@ -770,17 +781,15 @@ test("Week 8 watch never relabels historical in-game OUT as a current designatio
   assert.equal(covey.designation_week, 7);
 });
 
-test("dated reserve verification advances the latest observation while retaining the comprehensive review date", async () => {
+test("the Week 7 archive keeps the full review date and each later reserve observation", async () => {
   const editorial = JSON.parse(readFileSync(new URL("../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
   const injury = JSON.parse(readFileSync(new URL("../data/injury-research/current.json", import.meta.url), "utf8"));
   const reinstatement = editorial.reserveStatuses.find(row => row.player === "Montez Sweat");
   assert.ok(reinstatement?.asOf, "the published reserve observation has its own verification date");
-  const response = await fetchRoute("/injuries");
+  const response = await fetchRoute("/injuries/week-7");
   assert.equal(response.status, 200);
   const text = (await response.text()).replaceAll("<!-- -->", "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   assert.equal(text.match(/Full review as of (\d{4}-\d{2}-\d{2})/)?.[1], injury.as_of);
-  const latest = text.match(/Latest dated observation (\d{4}-\d{2}-\d{2})/)?.[1];
-  assert.ok(latest && latest >= reinstatement.asOf, "a newer reserve observation must not disappear from the latest-observation label");
   assert.ok(text.includes(`Status checked ${reinstatement.asOf}`));
 });
 
@@ -797,7 +806,7 @@ test("a formal no-designation record keeps its practice history and the live boa
   const injury = JSON.parse(readFileSync(new URL("../data/injury-research/current.json", import.meta.url), "utf8"));
   const ungraded = injury.watch.filter(row => row.likelihood == null);
   assert.ok(ungraded.length > 0, "the published report has rows that carry no availability call");
-  const response = await fetchRoute("/injuries");
+  const response = await fetchRoute("/injuries/week-13");
   assert.equal(response.status, 200);
   const html = await response.text();
   const table = html.match(/<table[^>]*aria-labelledby="inj-watch-title"[^>]*>([\s\S]*?)<\/table>/)?.[1] ?? "";
@@ -935,7 +944,7 @@ test("the Dec. 14 Jacksonville final remains in its matchup and archive as the t
 });
 
 test("Jacksonville's dated game-day list and earlier injury report server-render on both surfaces", async () => {
-  for (const path of ["/games/401873123", "/injuries"]) {
+  for (const path of ["/games/401873123", "/injuries/week-14"]) {
     const response = await fetchRoute(path);
     assert.equal(response.status, 200, path);
     const html = (await response.text()).replaceAll("<!-- -->", "");

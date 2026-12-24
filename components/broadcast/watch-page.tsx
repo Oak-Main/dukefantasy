@@ -15,20 +15,22 @@ import {
 	ticketLinksForTeam,
 } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
-import { timeEtLabel, type RadioStation, type TvRow } from "@/lib/cfb-dataset";
-import type { Stadium, Team } from "@/lib/types";
+import type { RadioStation, TvRow } from "@/lib/cfb-dataset";
+import { timeEtLabel } from "@/lib/eastern";
+import type { BroadcastTeam } from "@/lib/homepage";
+import type { Stadium } from "@/lib/types";
 import { clubSiteUrl } from "@/lib/team-identity";
 import { TeamMark } from "./primitives";
 
 export interface WatchPageProps {
 	tvRows: readonly TvRow[];
-	tvWeeks: () => number[];
+	weeks: readonly number[];
 	broadcastAsOf: string | null;
 	broadcastNote: string | null;
-	radioForTeam: (slug: string) => RadioStation | null;
+	radioStations: readonly RadioStation[];
 	radioAsOf: string | null;
 	stadiums: readonly Stadium[];
-	teams: readonly Team[];
+	teams: readonly BroadcastTeam[];
 }
 
 type NetworkTone = "red" | "blue" | "gold" | "cyan" | "neutral";
@@ -148,7 +150,7 @@ function groupByNetwork(rows: readonly TvRow[]): NetworkGroup[] {
 		);
 }
 
-function TeamLine({ team, slug }: { team?: Team; slug: string }) {
+function TeamLine({ team, slug }: { team?: BroadcastTeam; slug: string }) {
 	const fallback = slug
 		.replaceAll("-", " ")
 		.replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -165,7 +167,7 @@ function NetworkCard({
 	teamsBySlug,
 }: {
 	group: NetworkGroup;
-	teamsBySlug: ReadonlyMap<string, Team>;
+	teamsBySlug: ReadonlyMap<string, BroadcastTeam>;
 }) {
 	return (
 		<article className="watch-network-card" data-tone={group.tone}>
@@ -201,26 +203,23 @@ function NetworkCard({
 
 export function WatchPage({
 	tvRows,
-	tvWeeks,
+	weeks,
 	broadcastAsOf,
 	broadcastNote,
-	radioForTeam,
+	radioStations,
 	radioAsOf,
 	stadiums,
 	teams,
 }: WatchPageProps) {
-	const weeks = useMemo(() => tvWeeks(), [tvWeeks]);
 	const [week, setWeek] = useState(() =>
-		initialWeek(tvRows, tvWeeks(), broadcastAsOf),
+		initialWeek(tvRows, weeks, broadcastAsOf),
 	);
 	const sortedTeams = useMemo(
 		() => [...teams].sort((a, b) => a.shortName.localeCompare(b.shortName)),
 		[teams],
 	);
 	const [selectedTeamSlug, setSelectedTeamSlug] = useState(() =>
-		teams.some((team) => team.slug === "alabama")
-			? "alabama"
-			: (sortedTeams[0]?.slug ?? ""),
+		sortedTeams[0]?.slug ?? "",
 	);
 	const teamsBySlug = useMemo(
 		() => new Map(teams.map((team) => [team.slug, team])),
@@ -236,7 +235,7 @@ export function WatchPage({
 		[weekRows],
 	);
 	const selectedTeam = teamsBySlug.get(selectedTeamSlug);
-	const station = radioForTeam(selectedTeamSlug);
+	const station = radioStations.find((entry) => entry.team === selectedTeamSlug);
 	const isRadioVerified = Boolean(station?.station && station.sources.length);
 	const selectedStadium = stadiums.find(
 		(stadium) => stadium.teamId === selectedTeamSlug,

@@ -117,9 +117,8 @@ export function WeekScoreboard({
 
   return (
     <section
-      className="apex-lane apex-enter"
+      className="apex-lane"
       aria-labelledby="this-week-title"
-      style={{ "--entrance-index": 1 } as React.CSSProperties}
     >
       <div className="apex-week-heading">
         <LaneHeading

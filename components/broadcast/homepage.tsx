@@ -1,11 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { byeTeams, deskLead, fantasyResearchAsOf, refreshWeek, transactions, transactionCoverage } from "@/lib/content-refresh";
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
 import { applyLivePatch, patchGames } from "@/lib/live-scoreboard";
-import { HOME_AEO_GUIDE } from "@/lib/aeo-content";
-import { AeoReferenceGuide } from "@/components/AeoReferenceGuide";
+import type { CardGame } from "@/lib/types";
+import { NextGamesInjuries } from "@/components/live-injury-board";
 import { FinalsStrip } from "./finals-strip";
 import { MarqueeGame } from "./marquee-game";
 import { WeekScoreboard } from "./week-scoreboard";
@@ -17,12 +16,14 @@ import {
 
 export function BroadcastHomepage({
   data,
+  injuryWeek,
   marquee,
+  guide,
 }: {
   data: HomepageData;
-  cleanMode: boolean;
-  onModeRequest: () => void;
+  injuryWeek: readonly CardGame[];
   marquee?: ReactNode;
+  guide: ReactNode;
 }) {
   const { patches } = useLiveScoreboard();
   const scheduledSlate = weekGames(data.games, data.referenceDate);
@@ -89,20 +90,18 @@ export function BroadcastHomepage({
           teams={data.teams}
           datasetAsOf={data.datasetAsOf}
         />
-        <section className="apex-lane research-card" aria-labelledby="weekly-desk-title">
-          <h2 id="weekly-desk-title">Week {refreshWeek} Fantasy Desk</h2>
-          <p>{deskLead}</p>
-          {fantasyResearchAsOf ? <p>Half-PPR redraft research · Source date {fantasyResearchAsOf}. Check each board's week and availability.</p> : <p>Current decision boards are not published. Prior fantasy research remains archived; no current ownership or complete usage feed is available.</p>}
-          <a href="/fantasy-desk">Review fantasy coverage & status →</a>
-          <p>Byes: {byeTeams.map(slug => data.teams.find(team => team.slug === slug)?.name ?? slug).join(", ")}</p>
-        </section>
+        <NextGamesInjuries week={injuryWeek} />
       </div>
-      <section className="research-card-grid" aria-label="Verified NFL research">
-        <div className="research-card"><h2>NFL results & season leaders</h2><p>{data.games.filter(game => game.status === "final").length} completed games, 32 standings and the published yardage leaders. Each module retains its own source date.</p><a href="/scores">NFL scores →</a> <a href="/stats">Season leaders →</a></div>
-        <div className="research-card"><h2>Verified roster moves</h2><p>{transactions.length} dated announcements. {transactionCoverage}</p><a href="/transactions">Read the transaction wire →</a></div>
-      </section>
+      <nav className="home-links" aria-label="More on Duke Fantasy">
+        <a href="/scores"><strong>Scores</strong><span>Results for every week</span></a>
+        <a href="/teams"><strong>Teams</strong><span>All 32 schedules and records</span></a>
+        <a href="/fantasy-desk"><strong>Fantasy desk</strong><span>Injuries and lineup notes</span></a>
+      </nav>
       <GamedayLane stadium={stadium} team={stadiumTeam} />
-      <AeoReferenceGuide guide={HOME_AEO_GUIDE} />
+      <details className="home-guide">
+        <summary>How this site works: scoring formats, sources and common questions</summary>
+        {guide}
+      </details>
       <p className="apex-data-note">
         Independent NFL intelligence · Dataset compiled through{" "}
         {data.datasetAsOf} ·{" "}

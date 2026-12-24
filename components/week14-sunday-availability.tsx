@@ -95,9 +95,9 @@ const games = [
   },
 ] as const;
 
-export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?: string; teamFilter?: string }) {
+export function Week14SundayAvailability({ gameId }: { gameId?: string }) {
   const matchups = games.filter((game) =>
-    (!gameId || game.id === gameId) && (!teamFilter || game.teams.some((team) => team.slug === teamFilter))
+    !gameId || game.id === gameId
   );
   if (gameId && !matchups.length) return null;
 
@@ -108,13 +108,12 @@ export function Week14SundayAvailability({ gameId, teamFilter = "" }: { gameId?:
         Selected designations from the <time dateTime={reportDate}>Dec. 11</time>{" "}
         <a href={leagueReport}>NFL injury report</a>. Game-day updates carry their own date.
       </p>
-      {!matchups.length && <p>No selected Week 14 Sunday designations for this team.</p>}
       <div className="research-card-grid">
         {matchups.map((game) => (
           <article className="research-card" key={game.id}>
             <h3>{gameId ? game.title : <a href={`/games/${game.id}`}>{game.title}</a>}</h3>
             <p>{game.broadcast}</p>
-            {game.teams.filter((team) => !teamFilter || team.slug === teamFilter).map((team) => (
+            {game.teams.map((team) => (
               <div key={team.slug}>
                 {"inGame" in team && (
                   <>

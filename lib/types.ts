@@ -97,6 +97,9 @@ export interface Game {
   provenance: Provenance;
 }
 
+/** What a score or schedule card shows. Lists of games travel to the browser in this shape. */
+export type CardGame = Pick<Game, "id" | "week" | "date" | "kickoffUtc" | "kickoffLabel" | "status" | "statusDetail" | "awayTeamId" | "homeTeamId" | "awayScore" | "homeScore" | "venueSlug" | "venue" | "broadcast" | "weather" | "line" | "neutralSite">;
+
 export interface PortalEvent {
   id: string;
   playerSlug: string;

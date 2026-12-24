@@ -9,7 +9,7 @@ export function TransactionsPage({ teamSlug }: { teamSlug?: string }) {
   const names = new Map(teams.map(t => [t.slug, t.name]));
   const rows = transactions.filter(row => !teamSlug || row.from_team_slug === teamSlug || row.to_team_slug === teamSlug);
   return <div className="db-page">
-    <DataBoardHero eyebrow={`Roster wire · As of ${moduleSources.transactions.sourceAsOf}`} title="NFL transactions, on the record." description={transactionCoverage} />
+    <DataBoardHero eyebrow="Archive · October 14–28, 2026" title="NFL transactions, October 14–28" description={`This list is no longer updated. ${transactionCoverage}`} />
     <p className="apex-container apex-data-note">Last complete wire review: {moduleSources.transactions.sourceAsOf}. The five October 27–28 additions are targeted observations, not a renewed complete review.</p>
     <section className="apex-container db-section" aria-label="Verified NFL transactions">
       <p className="apex-data-note">{rows.length} corroborated moves · October 14–28, 2026 (targeted updates; each move retains its date) · <a href="/data-sources">Coverage & source dates</a></p>
@@ -24,7 +24,7 @@ export function TransactionsPage({ teamSlug }: { teamSlug?: string }) {
 
 export function StatLeadersPage() {
   return <div className="db-page">
-    <DataBoardHero eyebrow={`Historical 2026 regular season · As of ${moduleSources.leaders.sourceAsOf}`} title="NFL yardage leaders through Week 6." description="Historical October 20 edition. Week 7 leader proposals remain single-source research and are withheld until corroborated. These season totals are not weekly production or fantasy projections; complete player/team statistics and snap/route coverage are unavailable." />
+    <DataBoardHero eyebrow={`Archive · ${moduleSources.leaders.sourceAsOf}`} title="NFL yardage leaders through Week 6" description="This October 20 list is no longer updated. Week 7 leader proposals remain single-source research and are withheld until corroborated. These season totals are not weekly production or fantasy projections; complete player/team statistics and snap/route coverage are unavailable." />
     <div className="apex-container research-card-grid db-section">{["passing", "rushing", "receiving"].map(category => <section key={category} className="research-card" aria-labelledby={`leader-${category}`}>
       <h2 id={`leader-${category}`}>{category[0].toUpperCase() + category.slice(1)} yards</h2>
       <ol>{statLeaders.filter(row => row.category === category).map(row => <li key={row.player}><strong>{row.player}</strong> · {row.yards.toLocaleString("en-US")} yards</li>)}</ol>
@@ -46,7 +46,7 @@ export function ContentSourcesPage() {
       <h2>Verification standard</h2><p>{verificationPolicy}</p>
       <EvidenceLinks urls={["https://www.nfl.com/schedules/2026/by-week/week-7", "https://www.espn.com/nfl/scoreboard/_/week/7/year/2026/seasontype/2", "https://www.nfl.com/schedules/2026/reg8/", "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=8&limit=100", "https://www.cbssports.com/nfl/injuries/"]} />
       <h2>Coverage limits</h2><ul>{refreshLimitations.map(note => <li key={note}>{note}</li>)}</ul>
-      <h2>Prior editions</h2><p><a href="/scores?week=7">Week 7 final scores</a> · <a href="https://github.com/Oak-Main/dukefantasy/blob/main/data/fantasy-desk/archive/2026-10-20.json">October 20 fantasy research archive</a> · <a href="https://github.com/Oak-Main/dukefantasy/blob/main/data/injury-research/archive/week7-through-2026-10-26.json">Week 7 injury research archive</a>. Historical evidence is not current availability advice.</p>
+      <h2>Prior editions</h2><p><a href="/transactions">Transactions, October 14–28</a> · <a href="/stats">Yardage leaders through Week 6</a> · <a href="/scores?week=7">Week 7 final scores</a> · <a href="https://github.com/Oak-Main/dukefantasy/blob/main/data/fantasy-desk/archive/2026-10-20.json">October 20 fantasy research archive</a> · <a href="https://github.com/Oak-Main/dukefantasy/blob/main/data/injury-research/archive/week7-through-2026-10-26.json">Week 7 injury research archive</a>. Historical evidence is not current availability advice.</p>
     </section>
     <AeoReferenceGuide guide={DATA_SOURCES_AEO_GUIDE} className="apex-lane apex-citable apex-citable--page" />
   </div>;

@@ -8,7 +8,9 @@ const [component, config] = await Promise.all([
 ]);
 const header = await readFile(new URL("../components/broadcast/header.tsx", import.meta.url), "utf8");
 const footer = await readFile(new URL("../components/broadcast/footer.tsx", import.meta.url), "utf8");
-const source = `${component}\n${config}\n${header}\n${footer}`;
+// Dated archives are linked from the data sources page, not from the menus.
+const research = await readFile(new URL("../components/nfl-research-pages.tsx", import.meta.url), "utf8");
+const source = `${component}\n${config}\n${header}\n${footer}\n${research}`;
 const required = [
   "/scores",
   "/schedule",
@@ -39,4 +41,8 @@ test("all required route families are linked from the product shell", () => {
 
 test("no javascript or placeholder hrefs are used", () => {
   assert.doesNotMatch(component, /href=["'](?:#["']|javascript:)/i);
+});
+
+test("menus never present a dated archive as current", () => {
+  for (const route of ["/transactions", "/stats"]) assert.doesNotMatch(`${header}\n${footer}`, new RegExp(`"${route}"`));
 });

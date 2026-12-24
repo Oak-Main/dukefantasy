@@ -12,8 +12,6 @@ const columns = [
       ["Injury report", "/injuries"],
       ["Fantasy decision boards", "/fantasy-desk"],
       ["Published-pick ledger", "/dfs"],
-      ["NFL transactions", "/transactions"],
-      ["Season yardage leaders", "/stats"],
       ["Newsletter", "/newsletter"],
     ],
   },

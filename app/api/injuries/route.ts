@@ -1,5 +1,6 @@
 import { ESPN_INJURY_FEED } from "@/lib/injury-report";
-import { type LiveInjuryFeed, mapEspnInjuries } from "@/lib/live-injuries";
+import type { LiveInjuryFeed } from "@/lib/injury-list";
+import { mapEspnInjuries } from "@/lib/live-injuries";
 
 export const revalidate = 0;
 

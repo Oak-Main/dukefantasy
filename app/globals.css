@@ -27,7 +27,7 @@
   --red: #ff7066;
   --paper: #e8eef4;
   --black: #060b12;
-  --font-editorial: Georgia, "Times New Roman", serif;
+  --font-editorial: var(--font-geist-sans), Arial, sans-serif;
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
   --radius-sm: 6px;
   --radius: 10px;
@@ -139,7 +139,7 @@ h2 {
   background: #efe7cf;
   color: #16242e;
   display: flex;
-  font-size: 11px;
+  font-size: 12px;
   gap: 16px;
   justify-content: center;
   letter-spacing: 0.06em;
@@ -178,7 +178,7 @@ h2 {
   gap: 30px;
   height: 76px;
   margin: 0 auto;
-  max-width: 1480px;
+  max-width: calc(1320px + 2 * var(--space-page));
   padding: 0 36px;
 }
 
@@ -219,7 +219,7 @@ h2 {
 
 .brand small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   margin-top: 5px;
   text-transform: uppercase;
@@ -275,7 +275,7 @@ h2 {
 }
 
 .mode-button {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   gap: 8px;
   letter-spacing: 0.06em;
@@ -316,7 +316,7 @@ h2 {
 .score-ribbon__rail {
   display: flex;
   margin: 0 auto;
-  max-width: 1480px;
+  max-width: calc(1320px + 2 * var(--space-page));
   min-height: 75px;
   overflow-x: auto;
   padding: 0 36px;
@@ -341,12 +341,12 @@ h2 {
 .ribbon-game .status {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 
 .score-ribbon__date strong {
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 5px;
 }
 
@@ -366,7 +366,7 @@ h2 {
   color: var(--muted);
   display: flex;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   justify-content: space-between;
 }
 
@@ -379,7 +379,7 @@ h2 {
   color: var(--gold);
   display: flex;
   flex: 0 0 125px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   gap: 9px;
   justify-content: center;
@@ -396,7 +396,7 @@ main {
   gap: 72px;
   grid-template-columns: minmax(0, 1fr) minmax(430px, 0.78fr);
   margin: 0 auto;
-  max-width: 1480px;
+  max-width: calc(1320px + 2 * var(--space-page));
   padding: 94px 36px 76px;
   position: relative;
 }
@@ -417,7 +417,7 @@ main {
   color: var(--gold);
   display: block;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
   margin-bottom: 15px;
@@ -503,7 +503,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   gap: 17px;
   letter-spacing: 0.08em;
   margin-top: 36px;
@@ -556,7 +556,7 @@ main {
   color: var(--muted);
   display: inline-flex;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   gap: 7px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -606,7 +606,7 @@ main {
 .feature-game__teams small {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .feature-game__teams strong {
@@ -617,7 +617,7 @@ main {
 
 .feature-game__teams em {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -634,8 +634,8 @@ main {
   justify-content: center;
 }
 
-.monogram--sm { font-size: 9px; height: 28px; width: 28px; }
-.monogram--md { font-size: 11px; height: 38px; width: 38px; }
+.monogram--sm { font-size: 12px; height: 28px; width: 28px; }
+.monogram--md { font-size: 12px; height: 38px; width: 38px; }
 .monogram--lg { font-size: 16px; height: 58px; width: 58px; }
 
 .monogram--img {
@@ -675,13 +675,13 @@ main {
 .probability span {
   color: var(--muted-2);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .feature-game__intel strong {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
   margin-top: 6px;
 }
@@ -724,7 +724,7 @@ main {
 
 .probability small {
   color: var(--muted-2);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .feature-game__link {
@@ -732,7 +732,7 @@ main {
   background: var(--paper);
   color: var(--ink);
   display: flex;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   justify-content: space-between;
   letter-spacing: 0.07em;
@@ -746,7 +746,7 @@ main {
   display: grid;
   grid-template-columns: 1.35fr repeat(5, 1fr);
   margin: 0 auto;
-  max-width: 1480px;
+  max-width: calc(1320px + 2 * var(--space-page));
 }
 
 .quick-deck__intro,
@@ -783,7 +783,7 @@ main {
 .quick-card > span {
   color: var(--muted-2);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .quick-card strong {
@@ -795,7 +795,7 @@ main {
 
 .quick-card small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   margin-top: 8px;
 }
@@ -823,14 +823,18 @@ main {
 .inquiry-band {
   margin-left: auto;
   margin-right: auto;
-  max-width: 1480px;
-  padding-left: 36px;
-  padding-right: 36px;
+  max-width: calc(1320px + 2 * var(--space-page));
+  padding-left: var(--space-page);
+  padding-right: var(--space-page);
 }
 
 .content-section {
   padding-bottom: 74px;
   padding-top: 64px;
+}
+
+.content-section + .content-section {
+  padding-top: 0;
 }
 
 .section-heading {
@@ -853,7 +857,7 @@ main {
 
 .section-heading > a {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   padding: 10px 0;
@@ -886,7 +890,7 @@ main {
 .game-card__topline {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   gap: 10px;
   min-height: 42px;
 }
@@ -895,7 +899,7 @@ main {
   border-radius: 999px;
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -938,7 +942,7 @@ main {
 .team-line small {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .team-line strong {
@@ -949,7 +953,7 @@ main {
 
 .team-line em {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -962,7 +966,7 @@ main {
   border-top: 1px solid var(--border-soft);
   color: var(--muted);
   display: flex;
-  font-size: 9px;
+  font-size: 12px;
   justify-content: space-between;
   padding: 11px 20px;
 }
@@ -975,7 +979,7 @@ main {
 .game-card__actions a {
   color: var(--muted);
   flex: 1;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 750;
   padding: 12px 10px;
   text-align: center;
@@ -1003,7 +1007,7 @@ main {
 .odds-strip span,
 .odds-strip small {
   color: var(--gold);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.07em;
 }
 
@@ -1087,7 +1091,7 @@ main {
   border-radius: var(--radius-sm);
   display: flex;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   height: 30px;
   justify-content: center;
   width: 42px;
@@ -1105,7 +1109,7 @@ main {
 
 .portal-row small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 3px;
 }
 
@@ -1117,7 +1121,7 @@ main {
   background: var(--surface-2);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   padding: 5px 8px;
   text-transform: uppercase;
@@ -1134,7 +1138,7 @@ main {
 .portal-note {
   color: var(--muted);
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   max-width: 320px;
 }
 
@@ -1153,13 +1157,13 @@ main {
 }
 
 .rank-stack strong {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .rank-stack small,
 .panel-note {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .rank-stack > div > b {
@@ -1186,7 +1190,7 @@ main {
 }
 
 .coach-pulse__badge {
-  font-size: 10px;
+  font-size: 12px;
   height: 44px;
   width: 44px;
 }
@@ -1198,7 +1202,7 @@ main {
 
 .coach-pulse span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 4px;
 }
 
@@ -1285,7 +1289,7 @@ main {
   gap: 26px;
   justify-content: space-between;
   margin: 0 auto;
-  max-width: 1480px;
+  max-width: calc(1320px + 2 * var(--space-page));
   padding: 14px 36px;
   position: sticky;
   top: 76px;
@@ -1328,11 +1332,11 @@ main {
 .date-switcher small {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .date-switcher strong {
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 3px;
 }
 
@@ -1353,7 +1357,7 @@ main {
   color: var(--muted);
   cursor: pointer;
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: 12px;
   min-height: 38px;
   padding: 0 14px;
 }
@@ -1392,14 +1396,14 @@ main {
 
 .scoreboard-summary small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   margin-top: 4px;
 }
 
 .scoreboard-summary a {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   padding: 24px;
 }
@@ -1445,7 +1449,7 @@ main {
 .team-hero small {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .team-hero strong {
@@ -1457,7 +1461,7 @@ main {
 
 .team-hero em {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -1491,11 +1495,11 @@ main {
 .game-hero__center span {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .game-hero__center strong {
-  font-size: 11px;
+  font-size: 12px;
   margin: 9px 0;
 }
 
@@ -1518,7 +1522,7 @@ main {
   color: var(--muted);
   cursor: pointer;
   flex: 1;
-  font-size: 10px;
+  font-size: 12px;
   min-height: 48px;
   text-align: center;
 }
@@ -1583,7 +1587,7 @@ main {
 .contract-grid span {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -1595,7 +1599,7 @@ main {
 
 .win-model-card > div:first-child small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .win-model-card__track {
@@ -1651,7 +1655,7 @@ main {
 
 .metric-card__header > span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -1665,14 +1669,14 @@ main {
 
 .metric-row > b {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
 .metric-row > div > span {
   color: var(--muted);
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -1737,11 +1741,11 @@ main {
 .edge span {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .edge strong {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 14px;
 }
 
@@ -1763,13 +1767,13 @@ main {
 
 .sidebar-card p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
 .sidebar-card > a {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -1795,7 +1799,7 @@ main {
 .source-details summary {
   color: var(--gold);
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   list-style: none;
 }
@@ -1830,7 +1834,7 @@ main {
 
 .source-details__body > div {
   display: flex;
-  font-size: 9px;
+  font-size: 12px;
   justify-content: space-between;
   padding: 5px 0;
 }
@@ -1841,7 +1845,7 @@ main {
 }
 
 .source-details__body p {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
   margin: 9px 0 0;
 }
@@ -1874,7 +1878,7 @@ main {
 
 .impact-card small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .impact-card > b {
@@ -1899,7 +1903,7 @@ main {
 label {
   color: var(--muted);
   display: grid;
-  font-size: 9px;
+  font-size: 12px;
   gap: 7px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1928,7 +1932,7 @@ textarea {
 
 .table-tools > span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .data-table-wrap {
@@ -1946,7 +1950,7 @@ textarea {
 .data-table th {
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   padding: 13px 16px;
   text-align: left;
@@ -1956,7 +1960,7 @@ textarea {
 .data-table td {
   background: var(--surface);
   border-top: 1px solid var(--border-soft);
-  font-size: 11px;
+  font-size: 12px;
   padding: 15px 16px;
 }
 
@@ -1968,7 +1972,7 @@ textarea {
 
 .table-caption {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 10px;
 }
 
@@ -2008,7 +2012,7 @@ textarea {
   background: var(--surface-2);
   border-radius: 50%;
   display: flex;
-  font-size: 9px;
+  font-size: 12px;
   height: 34px;
   justify-content: center;
 }
@@ -2020,7 +2024,7 @@ textarea {
 
 .coach-index small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   margin-top: 3px;
 }
 
@@ -2056,7 +2060,7 @@ textarea {
 
 .coach-detail__hero p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   margin: 0;
 }
 
@@ -2077,7 +2081,7 @@ textarea {
 
 .hot-seat-dial span {
   color: var(--muted);
-  font-size: 7px;
+  font-size: 12px;
 }
 
 .contract-grid {
@@ -2099,7 +2103,7 @@ textarea {
 .contract-grid strong {
   display: block;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 5px;
 }
 
@@ -2125,11 +2129,11 @@ textarea {
 .timeline time {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .timeline strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .coach-detail .source-details {
@@ -2164,7 +2168,7 @@ textarea {
 .buyout-total span,
 .buyout-total small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .buyout-total strong {
@@ -2176,13 +2180,13 @@ textarea {
 
 .buyout-card > p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
 .buyout-card > a {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -2250,7 +2254,7 @@ textarea {
 .dfs-card__header small {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .dfs-card__header strong {
@@ -2260,13 +2264,13 @@ textarea {
 
 .dfs-card__header em {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   font-style: normal;
 }
 
 .dfs-card__header > b {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .distribution {
@@ -2300,7 +2304,7 @@ textarea {
 
 .quantiles span {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .quantiles strong {
@@ -2312,7 +2316,7 @@ textarea {
 
 .dfs-card > p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
   margin: 12px 0 0;
 }
@@ -2337,12 +2341,12 @@ textarea {
 
 .responsible-notice span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .responsible-notice a {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -2375,7 +2379,7 @@ textarea {
 
 .team-directory small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .team-directory strong {
@@ -2386,7 +2390,7 @@ textarea {
 
 .team-directory em {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -2439,7 +2443,7 @@ textarea {
 
 .team-kpis span {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2511,13 +2515,13 @@ textarea {
 .stadium-grid small,
 .stadium-grid p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .stadium-grid > a > span {
   color: var(--gold);
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   padding: 0 21px 21px;
 }
@@ -2567,7 +2571,7 @@ textarea {
 .stadium-map b {
   bottom: 12px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   position: absolute;
 }
@@ -2588,7 +2592,7 @@ textarea {
 
 .stadium-detail-grid p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -2600,7 +2604,7 @@ textarea {
 .stadium-detail-grid__source > a {
   color: var(--gold);
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   margin-top: 13px;
 }
@@ -2628,7 +2632,7 @@ textarea {
 
 .rankings-list small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .provider-cards,
@@ -2665,7 +2669,7 @@ textarea {
 .conference-grid p,
 .player-layout p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -2673,13 +2677,13 @@ textarea {
 .method-grid a,
 .player-layout a {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .provider-state {
   border-radius: 999px;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   padding: 5px 8px;
   text-transform: uppercase;
@@ -2740,7 +2744,7 @@ textarea {
 
 .search-results span {
   color: var(--gold);
-  font-size: 8px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -2777,13 +2781,13 @@ textarea {
 
 .newsletter-page legend {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .check-row {
   align-items: center;
   display: flex;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0;
   min-height: 37px;
   text-transform: none;
@@ -2812,7 +2816,7 @@ textarea {
 
 .correction-form p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -2846,7 +2850,7 @@ textarea {
 
 .provider-table p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin: 0;
 }
 
@@ -2857,12 +2861,12 @@ textarea {
 
 .provider-table > article > div:not(:first-of-type) span {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
 .provider-table > article > div:not(:first-of-type) strong {
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 4px;
 }
 
@@ -2892,7 +2896,7 @@ textarea {
 .legal-note {
   background: rgba(241, 184, 75, 0.08);
   border-left: 2px solid var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 27px !important;
   padding: 13px;
 }
@@ -2901,7 +2905,7 @@ textarea {
   border: 1px dashed var(--muted-2);
   color: var(--muted);
   display: inline-block;
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   padding: 5px 8px;
 }
@@ -2919,7 +2923,7 @@ textarea {
 .conference-grid article a {
   border-top: 1px solid var(--border-soft);
   display: flex;
-  font-size: 10px;
+  font-size: 12px;
   justify-content: space-between;
   padding: 10px 0;
 }
@@ -3000,7 +3004,7 @@ textarea {
 }
 
 .mode-dialog .fine-print {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .dialog-actions {
@@ -3029,7 +3033,7 @@ textarea {
 
 .site-footer__brand p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin: 5px 0 0;
 }
 
@@ -3048,14 +3052,14 @@ textarea {
 
 .site-footer__links strong {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .site-footer__links a {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .site-footer__links a:hover {
@@ -3066,7 +3070,7 @@ textarea {
   border-top: 1px solid var(--border-soft);
   color: var(--muted-2);
   display: flex;
-  font-size: 8px;
+  font-size: 12px;
   justify-content: space-between;
   letter-spacing: 0.07em;
   padding-top: 20px;
@@ -3152,7 +3156,7 @@ textarea {
     align-items: center;
     color: var(--muted);
     display: flex;
-    font-size: 9px;
+    font-size: 12px;
     justify-content: center;
   }
 
@@ -3287,7 +3291,7 @@ textarea {
 
 @media (max-width: 620px) {
   .demo-banner {
-    font-size: 8px;
+    font-size: 12px;
     gap: 8px;
     line-height: 1.35;
     overflow: hidden;
@@ -3703,10 +3707,6 @@ textarea {
 
 body {
   overflow-x: clip;
-}
-
-.route-frame {
-  animation: route-frame-in 150ms ease-out both;
 }
 
 @keyframes route-frame-in {
@@ -4262,11 +4262,15 @@ body {
 /* Source-backed weekly NFL boards */
 .research-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-block: 1.5rem; }
 .research-card { padding: 1.25rem; border: 1px solid var(--border, #334155); border-radius: .75rem; background: var(--surface, #101827); min-width: 0; }
+.research-card :is(h3, h4) { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.research-card h4 { font-size: 14px; margin-top: .75rem; }
+.research-card a { text-decoration: underline; text-underline-offset: .2em; }
 .research-card p { margin-block: .75rem; line-height: 1.65; }
 .research-card ol { padding-left: 1.5rem; }
 .research-card li { margin-block: .75rem; }
 .research-sources { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
 .research-sources a { text-decoration: underline; text-underline-offset: .2em; }
+.research-card a, .research-sources a { display: inline-block; min-height: 24px; line-height: 24px; }
 
 /* ==========================================================================
    Fixture feature edition (lib/feature-editions.ts)
@@ -4323,7 +4327,7 @@ body {
   bottom: 12px;
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   position: absolute;
   right: 14px;
@@ -4361,7 +4365,7 @@ body {
 .feature-cover__venue {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   margin: 0 0 14px;
   text-transform: uppercase;
@@ -4410,7 +4414,7 @@ body {
 .feature-feed-note {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   margin: 8px 0 0;
 }
@@ -4428,7 +4432,7 @@ body {
   border-radius: var(--radius-sm);
   display: inline-flex;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
   min-height: 48px;
@@ -4500,7 +4504,7 @@ body {
   color: var(--kc-gold);
   display: block;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   margin-top: 12px;
   text-transform: uppercase;
@@ -4549,7 +4553,7 @@ body {
   color: var(--kc-gold);
   display: block;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   margin-bottom: 8px;
@@ -4584,7 +4588,7 @@ body {
 .feature-calls__scope {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   margin: 8px 0 0;
   text-transform: uppercase;
@@ -4619,7 +4623,7 @@ body {
 .feature-call__head span {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -4627,7 +4631,7 @@ body {
 .feature-call__head em {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -4736,7 +4740,7 @@ body {
 .feature-evidence__item dt {
   color: var(--gold);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
   margin-bottom: 4px;
@@ -4786,7 +4790,7 @@ body {
 .feature-result__note {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   margin: 8px 0 0;
   text-transform: uppercase;
@@ -4960,7 +4964,7 @@ body {
 
   /* The venue stays on screen on every phone size; it only gets tighter. */
   .feature-cover__venue {
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 6px;
   }
 
@@ -5497,4 +5501,9 @@ body {
   #game-result {
     scroll-margin-top: 208px;
   }
+}
+
+/* Dark blue and green logos (Giants, Jets, Rams) need an edge on the dark background. */
+:is(.monogram, .apex-team-mark) img {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.75));
 }
