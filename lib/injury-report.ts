@@ -2,8 +2,8 @@
  * Weekly Injury Report — data layer (NFL).
  *
  * Two layers, kept separate on purpose:
- *  1. ESPN BASE — injury statuses fetched live by the Worker (/api/injuries)
- *     and snapshotted into the build. Always attributed to ESPN.
+ *  1. ESPN BASE — a build snapshot, always attributed to ESPN. Live statuses
+ *     come from /api/injuries and lib/live-injuries.ts.
  *  2. EDITORIAL RESEARCH — practice participation, likelihood-to-play with
  *     confidence, and sourced sentiment from news + verified social accounts.
  *     Ingested weekly from data/injury-research/current.json via

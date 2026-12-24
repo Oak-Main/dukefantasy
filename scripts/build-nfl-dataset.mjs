@@ -341,8 +341,8 @@ try {
   for (const block of injuriesDoc.injuries ?? []) {
     const teamSlug = teamByEspnId.get(String(block.id)) ?? null;
     for (const row of block.injuries ?? []) {
-      const status = STATUS_MAP[row.status] ?? "QUESTIONABLE";
-      if (status === "ACTIVE") continue; // resolved players stay out of the base feed
+      const status = STATUS_MAP[row.status];
+      if (!status || status === "ACTIVE") continue; // never rename a status we do not know; resolved players stay out
       espnInjuries.entries.push({
         player: row.athlete?.displayName ?? "Unknown",
         team_slug: teamSlug,

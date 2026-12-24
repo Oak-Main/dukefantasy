@@ -459,7 +459,7 @@ test("critical product routes render dataset-backed content", async () => {
     ["/injuries", /LONG-TERM LEDGER/],
     ["/injuries", /GAME-TIME DECISIONS|week-to-week watch/i],
     ["/injuries", /Next scheduled check|Week 8 editorial review plan ended/],
-    ["/api/injuries", /"source": ?"ESPN NFL injuries feed \(build snapshot\)"/],
+    ["/api/injuries", /"source": ?"ESPN NFL injuries feed"/],
     ["/watch", /DUKE FANTASY BROADCAST DESK/],
     ["/watch", /televised games/],
     ["/watch", /TicketNetwork/],
@@ -688,7 +688,7 @@ test("health and readiness endpoints disclose dataset state", async () => {
   assert.deepEqual(healthData.sourceCutoffs, manifest.sourceCutoffs);
   const injury = await (await fetchRoute("/api/injuries")).json();
   assert.equal(injury.degraded, true);
-  assert.equal(injury.asOf, "2026-10-20");
+  assert.equal(injury.checkedAt, null);
   assert.equal(injury.count, 0);
   assert.deepEqual(injury.entries, []);
 

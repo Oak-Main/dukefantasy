@@ -11,7 +11,7 @@ const injuryCoverage = injuryReportWeek
   ? `Week ${injuryReportWeek} injury reporting with starters and key players first, each carried by at least two publisher families, plus archived reporting.`
   : "Dated injury reporting with archived coverage.";
 const injuryLedger = moduleSources.injuries.sourceAsOf ? ` The full ledger was reviewed ${moduleSources.injuries.sourceAsOf}.` : "";
-const injuryDescription = `Dated game-day inactives and in-game injury exits. ${injuryCoverage}${injuryLedger}`;
+const injuryDescription = `Current ESPN injury statuses by game, plus dated game-day inactives and in-game injury exits. ${injuryCoverage}${injuryLedger}`;
 
 export const routeSearchCopy: Record<string, { title: string; description: string }> = {
   "/": { title: `NFL Week ${refreshWeek} Schedule, Results & Fantasy Watch`, description: `Plan NFL Week ${refreshWeek} with kickoff times, TV networks, results, standings and sourced fantasy guidance. Latest verified update ${refreshAsOf}; module source dates vary.` },
