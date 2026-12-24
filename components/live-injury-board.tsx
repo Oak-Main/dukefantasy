@@ -119,7 +119,8 @@ export function LiveInjuryBoard({ view, week, weekNumber }: { view: "game" | "de
   const teamFor = useTeamFor();
   const { teams } = useSite();
   const { patches } = useLiveScoreboard();
-  const [chosen, setChosen] = useState("");
+  const [picked, setPicked] = useState("");
+  const chosen = teams.get(picked);
   const shown = view === "board" ? week : unfinished(week, patches);
   const feed = useInjuryFeed(shown.length > 0);
   if (shown.length === 0) return null;
@@ -139,7 +140,7 @@ export function LiveInjuryBoard({ view, week, weekNumber }: { view: "game" | "de
       {view === "board" ? (
         <label className="live-inj-pick">
           <span>Team</span>
-          <select value={chosen} onChange={(event) => setChosen(event.target.value)}>
+          <select value={picked} onChange={(event) => setPicked(event.target.value)}>
             <option value="">All teams, by game</option>
             {[...teams.values()].sort((a, b) => a.name.localeCompare(b.name)).map((team) => <option key={team.slug} value={team.slug}>{team.name}</option>)}
           </select>
@@ -151,8 +152,8 @@ export function LiveInjuryBoard({ view, week, weekNumber }: { view: "game" | "de
       {!feed || feed.degraded ? null : view === "game" ? <div className="live-inj-game">{shown.map(lists)}</div>
         : chosen ? (
           <div className="live-inj-game">
-            <TeamList teamSlug={chosen} entries={entries} fantasyOnly={false} />
-            <p><a href={`/teams/${chosen}`}>{teamFor(chosen).name} schedule and results</a></p>
+            <TeamList teamSlug={chosen.slug} entries={entries} fantasyOnly={false} />
+            <p><a href={`/teams/${chosen.slug}`}>{chosen.name} schedule and results</a></p>
           </div>
         ) : (
           <div className="live-inj-grid">
