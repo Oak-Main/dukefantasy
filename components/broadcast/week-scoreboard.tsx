@@ -191,7 +191,7 @@ export function WeekScoreboard({
         </div>
       </div>
       <section
-        className="apex-horizontal apex-crossfade"
+        className={day === "all" && !rankedOnly ? "apex-horizontal" : "apex-horizontal apex-crossfade"}
         key={`${day}-${rankedOnly}`}
         ref={rail}
         tabIndex={0}
