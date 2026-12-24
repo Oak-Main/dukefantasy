@@ -374,3 +374,11 @@ test("the watch page tells shared-city teams apart and links to club websites", 
     await expect(page.getByRole("link", { name: "Visit the official team site" })).toHaveAttribute("href", site);
   }
 });
+
+test("homepage game cards appear at full brightness and fade only after a day is picked", async ({ page }) => {
+  await page.goto("/");
+  const rail = page.getByRole("region", { name: "This week's games" });
+  await expect(rail).toHaveCSS("animation-name", "none");
+  await page.getByRole("group", { name: "Filter scoreboard by day" }).getByRole("button", { name: "Sun" }).click();
+  await expect(rail).toHaveCSS("animation-name", "apex-fade");
+});
