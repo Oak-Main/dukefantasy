@@ -134,23 +134,6 @@ export interface SeasonRules {
   asOf: string;
 }
 
-export interface SimulationTeamResult {
-  teamId: string;
-  playoff: number;
-  bye: number;
-  title: number;
-  averageSeed: number;
-}
-
-export interface SimulationResult {
-  seed: string;
-  iterations: number;
-  converged: boolean;
-  maxHalfWidth: number;
-  results: SimulationTeamResult[];
-  modelVersion: string;
-}
-
 export interface Coach {
   id: string;
   slug: string;

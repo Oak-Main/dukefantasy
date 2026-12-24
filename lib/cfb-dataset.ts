@@ -144,7 +144,6 @@ export const portalEvents: any[] = [];
 export const fantasyNotes: any[] = [];
 export const dfsPlayers: any[] = [];
 export const stadiums: Stadium[] = (nfl.stadiums as Stadium[]) ?? [];
-export const scenarioGames: any[] = [];
 export const pollTables: PollTable[] = [];
 export const preseasonRatings: Record<string, PreseasonRating> = {};
 export const fantasyNotesAsOf: string | null = null;

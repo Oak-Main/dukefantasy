@@ -12,7 +12,7 @@ Core boundaries:
 - `lib/types.ts`: domain and provenance contracts.
 - `lib/fixtures.ts`: deterministic fictional records.
 - `lib/providers.ts`: typed fixture and unconfigured production adapters.
-- `lib/simulation.ts`, `lib/contracts.ts`: pure bounded domain logic.
+- `lib/contracts.ts`: pure bounded domain logic.
 - `components/`: reusable source-aware UI.
 - `app/api/`: health, readiness, providers, and bounded simulation.
 

@@ -16,7 +16,6 @@ const staticRoots = new Set([
   "scores",
   "schedule",
   "transfer-portal",
-  "playoff-predictor",
   "playoff-bracket",
   "coaches",
   "coaching-carousel",
@@ -142,13 +141,6 @@ async function existingRouteMetadata({
       title: "2026 NFL Playoff Bracket — Publication Status",
       description:
         "NFL postseason format and the publication status of the verified seeding board. Current division standings are available separately.",
-    };
-  }
-  if (root === "playoff-predictor") {
-    return {
-      title: "NFL Playoff Predictor — Clinching Scenarios",
-      description:
-        "Which teams are on pace to make the 2026 NFL playoffs: seeding outlook, clinching scenarios, and division-race stakes across the AFC and NFC, updated through the season.",
     };
   }
   if (root === "transfer-portal") {

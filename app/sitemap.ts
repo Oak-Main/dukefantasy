@@ -50,7 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // so Google had no discovery path once the season race started (2026-09-29
     // GSC ops audit). Weekly cadence matches how seeding shifts.
     { url: `${origin}/playoff-bracket`, lastModified: datasetDate, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${origin}/playoff-predictor`, lastModified: datasetDate, changeFrequency: "weekly", priority: 0.8 },
   ];
   const utilityRoutes: MetadataRoute.Sitemap = ["", "/scores", "/schedule", "/stats", "/transactions", "/data-sources", "/dfs", "/watch"].map(path => ({ url: `${origin}${path}`, lastModified: datasetDate, changeFrequency: "weekly", priority: 0.7 }));
   // Keep discoverability tied to reviewed games, using their reviewed edition date.

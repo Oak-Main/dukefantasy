@@ -17,9 +17,7 @@ import {
   portalEvents,
   radioAsOf,
   radioForTeam,
-  scenarioGames,
   searchPlayers,
-  seasonRules,
   stadiums,
   teams,
   tvRows,
@@ -36,7 +34,6 @@ import {
   requestedScoreboardWeek,
   gamesForWeek,
 } from "@/lib/scoreboard";
-import { normalizeForcedOutcomes, runPlayoffSimulation, type ForcedOutcomes } from "@/lib/simulation";
 import { getTeamHubData } from "@/lib/team-hub";
 import type { Game, Provenance, Team } from "@/lib/types";
 import { PlayerRecordPage } from "./player-record-page";
@@ -864,118 +861,6 @@ function TeamHero({ team, score }: { team: Team; score?: number }) {
   );
 }
 
-function PlayoffPage() {
-  const [forced, setForced] = useState<ForcedOutcomes>({});
-  const [result, setResult] = useState(() => runPlayoffSimulation("saturday-2026", {}, 2_000));
-  const [message, setMessage] = useState("Initial quick run · precision target not guaranteed");
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const restored = normalizeForcedOutcomes(Object.fromEntries(params.entries()));
-    if (Object.keys(restored).length === 0) return;
-    setForced(restored);
-    setResult(runPlayoffSimulation("saturday-2026", restored, 2_000));
-    setMessage("Scenario restored from this URL · run the full simulation when ready");
-  }, []);
-
-  const run = () => {
-    const next = runPlayoffSimulation("saturday-2026", forced, 20_000);
-    setResult(next);
-    setMessage(next.converged ? "Precision target reached" : `Bounded at ${next.iterations.toLocaleString()} runs · ±${(next.maxHalfWidth * 100).toFixed(2)} pts max sampling half-width`);
-  };
-
-  const share = async () => {
-    const query = new URLSearchParams(Object.entries(forced)).toString();
-    const url = `${window.location.origin}/playoff-predictor${query ? `?${query}` : ""}`;
-    window.history.replaceState(null, "", url);
-    if (!navigator.clipboard) {
-      setMessage("Reproducible scenario URL is ready in the address bar");
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setMessage("Reproducible scenario URL copied");
-    } catch {
-      setMessage("Reproducible scenario URL is ready in the address bar");
-    }
-  };
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="PRIORITY 03 · SEEDED SIMULATION"
-        title="You call the Sundays. The field moves."
-        description={`${seasonRules.label}. Committee order is a clearly labeled approximation, never a claim about the real committee.`}
-        actions={<Freshness provenance={teams[0].provenance} />}
-      />
-      <section className="simulator-layout content-section">
-        <div className="scenario-builder">
-          <div className="scenario-builder__header">
-            <span className="eyebrow">FORCE OUTCOMES</span>
-            <button type="button" onClick={() => setForced({})}>Clear all</button>
-          </div>
-          {scenarioGames.map((game) => {
-            const away = teamFor(game.awayTeamId);
-            const home = teamFor(game.homeTeamId);
-            return (
-              <fieldset className="scenario-game" key={game.id}>
-                <legend>Week {game.week}</legend>
-                {[away, home].map((team) => (
-                  <label key={team.id}>
-                    <input
-                      type="radio"
-                      name={game.id}
-                      checked={forced[game.id] === team.id}
-                      onChange={() => setForced((current) => ({ ...current, [game.id]: team.id }))}
-                    />
-                    <Monogram team={team} size="sm" />
-                    <span><strong>{team.shortName}</strong><small>{team.record}</small></span>
-                  </label>
-                ))}
-              </fieldset>
-            );
-          })}
-          <button className="button button--gold button--full" type="button" onClick={run}>Run 20,000 simulations</button>
-          <button className="button button--ghost button--full" type="button" onClick={share}>Copy scenario link</button>
-          <p className="sim-message" role="status">{message}</p>
-        </div>
-        <div className="simulation-results">
-          <div className="simulation-results__header">
-            <div><span className="eyebrow">SIMULATION OUTPUT</span><h2>Projected field</h2></div>
-            <span>{result.iterations.toLocaleString()} runs · seed {result.seed}</span>
-          </div>
-          <div className="field-list">
-            {result.results.slice(0, 12).map((teamResult, index) => {
-              const team = teamFor(teamResult.teamId);
-              return (
-                <div className="field-row" key={team.id}>
-                  <b>{index + 1}</b>
-                  <Monogram team={team} size="sm" />
-                  <span><strong>{team.shortName}</strong><small>{team.conference}</small></span>
-                  <div>
-                    <span>Playoff <strong>{percent(teamResult.playoff)}</strong></span>
-                    <span>Bye <strong>{percent(teamResult.bye)}</strong></span>
-                    <span>Title <strong>{percent(teamResult.title)}</strong></span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="bracket" role="img" aria-label="Accessible playoff bracket">
-            <span className="eyebrow">BRACKET SNAPSHOT</span>
-            <div>
-              {result.results.slice(4, 12).map((entry, index) => (
-                <div key={entry.teamId}><small>Seed {index + 5}</small><strong>{teamFor(entry.teamId).abbreviation}</strong></div>
-              ))}
-            </div>
-            <p>Top four seeds receive byes under the 2026 twelve-team format. Full probabilities appear in the table above.</p>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
 function TeamsPage({ teamSlug }: { teamSlug?: string }) {
   const team = teamSlug ? getTeamBySlug(teamSlug) : undefined;
   if (team) return <TeamDetail team={team} />;
@@ -1070,7 +955,6 @@ function MethodologyPage() {
   const cards = [
     ["Matchup concept", "A future production model would combine play value, pace, continuity, context, and uncertainty; no such trained model or validation artifact ships here."],
     ["Roster moves", "Transaction boards list verified roster moves with dates, positions, and source confidence. Destinations are never inferred and impact scores are not modeled."],
-    ["Playoff simulation", "The implemented seeded Monte Carlo uses the 138-team field, bounded runs, validated ±6 forced-game adjustments, explicit precision, and an approximate committee order. It is not a season results engine."],
     ["Coaching concept", "Contract terms come from the 2026 head-coach contract compilation (dual-sourced where possible; private-school gaps stay null). Hot-seat context is not published and is never treated as a firing probability; buyout math runs only on user-supplied guarantee inputs."],
     ["DFS concept", "Floor, median, ceiling, volume, and availability projections would power the gated interface; none ship in this release. No trained projection model or backtest ships in this preview."],
   ];
@@ -1462,7 +1346,6 @@ export function HubApp({
   else if (root === "schedule") content = <SchedulePage {...common} />;
   else if (root === "games" && parts[1]) content = <GamePage gameId={parts[1]} {...common} />;
   else if (root === "transfer-portal" || root === "transactions") content = <TransactionsPage teamSlug={parts[1]} />;
-  else if (root === "playoff-predictor") content = <PlayoffPage />;
   else if (root === "playoff-bracket") content = <CFPBracketPage />;
   else if (root === "coaching-carousel") content = <CoachingLedger coaches={coaches} teams={teams} />;
   else if (root === "coaches") {

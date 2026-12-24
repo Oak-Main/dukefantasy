@@ -12,15 +12,6 @@ const drafts = [
     canonicalPath: "/",
     altText: "College Football Hub dark command-center preview with fictional matchup and utility modules.",
   },
-  {
-    kind: "playoff_scenario",
-    status: "draft_requires_review",
-    fixture: true,
-    headline: "You call the Saturdays. The field moves.",
-    copy: "Force fictional outcomes, keep the seed, and reproduce the same demonstration playoff path.",
-    canonicalPath: "/playoff-predictor",
-    altText: "Demonstration playoff field with seeded probabilities and visible model version.",
-  },
 ];
 await writeFile(output, `${JSON.stringify(drafts, null, 2)}\n`, "utf8");
 console.log("Generated fact-check-required fixture social drafts.");

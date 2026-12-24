@@ -8,7 +8,7 @@
 | Team season utility | `/teams/[teamSlug]` |
 | Portal movement | `/transfer-portal/[teamSlug]` |
 | Player status | `/players/[playerSlug]` |
-| Playoff scenario | `/playoff-predictor` |
+| Playoff picture | `/playoff-bracket` |
 | Coach contract/buyout | `/coaches/[coachSlug]` |
 | Verified coaching moves | `/coaching-carousel` |
 | DFS projections | `/dfs` after legal/production approval |
