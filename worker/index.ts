@@ -1,4 +1,5 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
+import { movedStadiumPaths } from "../lib/home-stadiums";
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import { isProductionLaunchReady } from "../lib/release-readiness";
@@ -126,11 +127,14 @@ const worker = {
 
     // The playoff predictor ranked NFL teams by college rules and was removed on
     // 2026-12-24. Its address is indexed, so it leads to the bracket page.
-    if (/^\/playoff-predictor\/?$/.test(url.pathname)) {
+    // Three stadium pages were named for former homes and moved the same day.
+    const path = url.pathname.replace(/\/$/, "");
+    const movedTo = path === "/playoff-predictor" ? "/playoff-bracket" : movedStadiumPaths[path];
+    if (movedTo) {
       return secureResponse(
         new Response(null, {
           status: 308,
-          headers: { "Cache-Control": "public, max-age=3600", Location: "/playoff-bracket" },
+          headers: { "Cache-Control": "public, max-age=3600", Location: movedTo },
         }),
         url,
         launchReady,

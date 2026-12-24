@@ -1,156 +1,53 @@
-import {
-  coaches,
-  fantasyNotesForTeam,
-  getDepthChart,
-  getInjuries,
-  getPreseasonRating,
-  getRoster,
-  getTeamBySlug,
-  getTeamLeaders,
-  getTeamRatings,
-  getTeamSchedule,
-  getTeamSeasons,
-  injuriesAsOf,
-  pollTables,
-  portalAsOf,
-  portalEvents,
-  radioAsOf,
-  radioForTeam,
-  seasonRules,
-  stadiums,
-  type FantasyNote,
-  type PreseasonRating,
-  type RadioStation,
-  type TeamDepthChart,
-  type TeamInjuries,
-  type TeamLeaderRow,
-  type TeamRatingRow,
-  type TeamRoster,
-  type TeamScheduleGame,
-  type TeamSeasonRow,
-} from "./cfb-dataset.ts";
+import { datasetAsOf, getTeamSchedule, seasonRules, stadiums, standings, tvWeeks, type TeamScheduleGame } from "./cfb-dataset.ts";
 import { easternDay } from "./eastern.ts";
-import type { Team, Stadium } from "./types";
+import { clubSiteUrl } from "./team-identity.ts";
+import type { Stadium, Team, TeamStanding } from "./types";
 
-export type HubTeam = Pick<
-  Team,
-  | "slug"
-  | "name"
-  | "shortName"
-  | "conference"
-  | "rank"
-  | "record"
-  | "color"
-  | "logo"
->;
-
-export interface HubTransfer {
-  id: string;
-  player: string;
-  position: string | null;
-  from: string | null;
-  to: string | null;
-  date: string | null;
-  href?: string;
-}
+export type HubTeam = Pick<Team, "slug" | "name" | "shortName" | "conference" | "record" | "color" | "logo">;
 
 export interface TeamHubProps {
   team: HubTeam;
   season: number;
   referenceDate: string;
-  asOf: string | null;
-  pollDate: string | null;
-  schedule: TeamScheduleGame[] | null;
-  portal: {
-    incoming: HubTransfer[];
-    outgoing: HubTransfer[];
-    asOf: string | null;
-  } | null;
-  roster: TeamRoster | null;
-  depth: TeamDepthChart | null;
-  stadium: (Omit<Stadium, "capacity"> & { capacity: number | null }) | null;
-  radio: RadioStation | null;
-  radioAsOf: string | null;
-  preseason: PreseasonRating | null;
-  ratings: TeamRatingRow[] | null;
-  seasons: TeamSeasonRow[] | null;
-  leaders: TeamLeaderRow[] | null;
-  coach: { name: string; slug: string } | null;
-  injuries: TeamInjuries | null;
-  injuriesAsOf: string | null;
-  fantasy: FantasyNote[];
+  asOf: string;
+  weeks: number[];
+  division: { name: string; slug: string; place: string } | null;
+  schedule: TeamScheduleGame[];
+  stadium: Pick<Stadium, "slug" | "name" | "city" | "lastVerified"> | null;
+  clubSite: string | null;
 }
 
-function programName(slug: string | null) {
-  if (!slug) return null;
-  return (
-    getTeamBySlug(slug)?.shortName ??
-    slug.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
-  );
-}
+const winPercentage = ({ wins, losses, ties }: TeamStanding) => {
+  const played = wins + losses + ties;
+  return played ? (wins + ties / 2) / played : 0;
+};
 
-function rosterByPosition(roster: TeamRoster | undefined): TeamRoster | null {
-  if (!roster) return null;
-  const order = [
-    "QB",
-    "RB",
-    "FB",
-    "WR",
-    "TE",
-    "OL",
-    "DL",
-    "EDGE",
-    "LB",
-    "CB",
-    "S",
-    "DB",
-    "K",
-    "P",
-    "LS",
-    "ATH",
-    "TBD",
-  ];
-  const units: Record<string, string> = {
-    OT: "OL",
-    OG: "OL",
-    IOL: "OL",
-    G: "OL",
-    C: "OL",
-    T: "OL",
-    DT: "DL",
-    DE: "DL",
-    NT: "DL",
-    FS: "S",
-    SS: "S",
-    SAF: "S",
-    PK: "K",
-  };
-  const groups = new Map<
-    string,
-    TeamRoster["position_groups"][number]["players"]
-  >();
-  for (const source of roster.position_groups) {
-    for (const player of source.players) {
-      const position = player.position?.trim().toUpperCase();
-      const name = position ? (units[position] ?? position) : "TBD";
-      const players = groups.get(name) ?? [];
-      players.push(player);
-      groups.set(name, players);
-    }
-  }
+const ordinals = ["1st", "2nd", "3rd", "4th"];
+
+/** Place by record alone. Equal records say "tied", because the league's tiebreakers are not applied here. */
+export function divisionPlace(slug: string, rows: readonly TeamStanding[] = standings) {
+  const own = rows.find((row) => row.teamSlug === slug);
+  if (!own) return null;
+  const rivals = rows.filter((row) => row.division === own.division && row.teamSlug !== slug);
+  const percentage = winPercentage(own);
+  const place = ordinals[rivals.filter((row) => winPercentage(row) > percentage).length];
+  const tied = rivals.some((row) => winPercentage(row) === percentage);
   return {
-    ...roster,
-    position_groups: [...groups]
-      .map(([name, players]) => ({ name, players }))
-      .sort((a, b) => {
-        const aIndex = order.indexOf(a.name);
-        const bIndex = order.indexOf(b.name);
-        return (
-          (aIndex < 0 ? order.length : aIndex) -
-            (bIndex < 0 ? order.length : bIndex) || a.name.localeCompare(b.name)
-        );
-      }),
+    name: own.division,
+    slug: own.division.toLowerCase().replaceAll(" ", "-"),
+    place: tied ? `Tied for ${place}` : place,
   };
+}
+
+/** Adds the bye when exactly one week of an otherwise full schedule has no game. */
+export function withByeWeek(slug: string, schedule: TeamScheduleGame[], weeks: readonly number[]): TeamScheduleGame[] {
+  const open = weeks.filter((week) => !schedule.some((game) => game.week === week));
+  if (open.length !== 1) return schedule;
+  const bye: TeamScheduleGame = {
+    id: `${slug}-bye`, eventId: null, date: null, week: open[0], opponent: null, opponentSlug: null, homeAway: null,
+    isBye: true, result: null, kickoffLabel: null, broadcast: null, venue: null, href: null,
+  };
+  return [...schedule, bye].sort((a, b) => (a.week ?? 0) - (b.week ?? 0));
 }
 
 export function getTeamHubData(
@@ -159,53 +56,16 @@ export function getTeamHubData(
   // already turned over by the time tonight's primetime game kicks off).
   referenceDate = easternDay(),
 ): TeamHubProps {
-  const pollDate = pollTables.find((poll) =>
-    /associated press|\bAP\b/i.test(`${poll.poll} ${poll.name}`),
-  )?.release_date;
-  const parsedPollDate = pollDate ? Date.parse(pollDate) : Number.NaN;
-  const transfers = portalEvents
-    .map(
-      (event): HubTransfer & { fromSlug: string; toSlug: string | null } => ({
-        id: event.id,
-        player: event.player,
-        position: event.position === "—" ? null : event.position,
-        from: programName(event.fromTeamId),
-        to: programName(event.toTeamId),
-        fromSlug: event.fromTeamId,
-        toSlug: event.toTeamId,
-        date: event.eventDate,
-        href: `/players/${event.playerSlug}`,
-      }),
-    )
-    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+  const weeks = tvWeeks();
   return {
     team,
     season: seasonRules.season,
     referenceDate,
-    asOf: team.provenance.sourceAsOf,
-    pollDate: Number.isNaN(parsedPollDate)
-      ? null
-      : new Date(parsedPollDate).toISOString().slice(0, 10),
-    schedule: getTeamSchedule(team.slug),
-    portal: portalAsOf
-      ? {
-          incoming: transfers.filter((event) => event.toSlug === team.slug),
-          outgoing: transfers.filter((event) => event.fromSlug === team.slug),
-          asOf: portalAsOf,
-        }
-      : null,
-    roster: rosterByPosition(getRoster(team.slug)),
-    depth: getDepthChart(team.slug) ?? null,
+    asOf: datasetAsOf,
+    weeks,
+    division: divisionPlace(team.slug),
+    schedule: withByeWeek(team.slug, getTeamSchedule(team.slug), weeks),
     stadium: stadiums.find((stadium) => stadium.teamId === team.slug) ?? null,
-    radio: radioForTeam(team.slug),
-    radioAsOf,
-    preseason: getPreseasonRating(team.slug),
-    ratings: getTeamRatings(team.slug),
-    seasons: getTeamSeasons(team.slug),
-    leaders: getTeamLeaders(team.slug),
-    coach: coaches.find((coach) => coach.teamId === team.slug) ?? null,
-    injuries: getInjuries(team.slug) ?? null,
-    injuriesAsOf,
-    fantasy: fantasyNotesForTeam(team.slug),
+    clubSite: clubSiteUrl(team.slug),
   };
 }

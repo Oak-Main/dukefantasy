@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CalendarDays, MapPin, Minus, Tv } from "lucide-react";
+import { ArrowRight, MapPin, Minus, Tv } from "lucide-react";
 import { getTeamBySlug } from "@/lib/cfb-dataset";
 import type { LiveScheduleRow } from "@/lib/live-scoreboard";
 import type { TeamHubProps } from "@/lib/team-hub";
@@ -51,7 +51,7 @@ function ScheduleGameRow({
           <span className="hub-eyebrow">
             {game.week != null ? `WEEK ${game.week}` : "WEEK TBD"}
           </span>
-          <strong>{dateLabel(game.date, false)}</strong>
+          {game.isBye ? null : <strong>{dateLabel(game.date, false)}</strong>}
         </div>
         {game.isBye ? (
           <div className="hub-game-opponent">
@@ -60,7 +60,6 @@ function ScheduleGameRow({
             </span>
             <div>
               <h3>Bye week</h3>
-              <p>A week to reset.</p>
             </div>
           </div>
         ) : (
@@ -84,7 +83,6 @@ function ScheduleGameRow({
                         : ""}
                 </span>
                 <h3>
-                  {opponent?.rank != null ? <small>#{opponent.rank} </small> : null}
                   {opponent ? (
                     <a href={`/teams/${opponent.slug}`}>{opponent.shortName}</a>
                   ) : (
@@ -114,7 +112,7 @@ function ScheduleGameRow({
               </strong>
               <span className="hub-tv">
                 <Tv size={14} aria-hidden="true" />
-                {game.broadcast ?? "TV not published"}
+                {game.broadcast ?? "TV not announced"}
               </span>
             </>
           ) : game.result ? (
@@ -127,11 +125,11 @@ function ScheduleGameRow({
               <strong>
                 {game.date && game.date < referenceDate
                   ? "Result not published"
-                  : (game.kickoffLabel ?? "Kickoff not published")}
+                  : (game.kickoffLabel ?? "Kickoff not announced")}
               </strong>
               <span className="hub-tv">
                 <Tv size={14} aria-hidden="true" />
-                {game.broadcast ?? "TV not published"}
+                {game.broadcast ?? "TV not announced"}
               </span>
             </>
           )}
@@ -171,24 +169,20 @@ export function ScheduleSection({
   season,
   asOf,
   referenceDate,
-}: Pick<TeamHubProps, "season" | "asOf" | "referenceDate"> & {
+  weeks,
+}: Pick<TeamHubProps, "season" | "asOf" | "referenceDate" | "weeks"> & {
   /** Baked rows with the live overlay already applied (see TeamHub). */
-  schedule: ReadonlyArray<ScheduleGame> | null;
+  schedule: ReadonlyArray<ScheduleGame>;
 }) {
   const liveChecked = useLiveCheckedLabel(
-    schedule?.flatMap((game) => (game.eventId ? [game.eventId] : [])),
+    schedule.flatMap((game) => (game.eventId ? [game.eventId] : [])),
   );
   const [selectedWeek, setSelectedWeek] = useState<number | null>(null);
-  const [showAll, setShowAll] = useState(false);
-  const weeks = Array.from({ length: 14 }, (_, index) => index + 1);
-  if (schedule?.some((game) => game.week === 0)) weeks.unshift(0);
-  const filtered =
-    selectedWeek == null
-      ? (schedule ?? [])
-      : (schedule ?? []).filter((game) => game.week === selectedWeek);
   const visible =
-    showAll || selectedWeek != null ? filtered : filtered.slice(0, 5);
-  const nextGame = schedule?.find(
+    selectedWeek == null
+      ? schedule
+      : schedule.filter((game) => game.week === selectedWeek);
+  const nextGame = schedule.find(
     (game) =>
       !game.isBye &&
       !game.result &&
@@ -201,13 +195,10 @@ export function ScheduleSection({
     <HubSection id="schedule">
       <HubHeading eyebrow="THE ROAD AHEAD" title={`${season} schedule`}>
         <span className="hub-muted">
-          {schedule
-            ? `${schedule.filter((game) => !game.isBye).length} games`
-            : "Not published"}{" "}
-          · Regular season
+          {schedule.filter((game) => !game.isBye).length} games · Regular season
         </span>
       </HubHeading>
-      {schedule?.length ? (
+      {schedule.length ? (
         <>
           <fieldset className="hub-week-strip">
             <legend className="sr-only">Filter schedule by week</legend>
@@ -266,19 +257,6 @@ export function ScheduleSection({
                 referenceDate={referenceDate}
               />
             ))}
-            {selectedWeek == null && filtered.length > 5 ? (
-              <button
-                className="hub-expand-button"
-                type="button"
-                aria-expanded={showAll}
-                onClick={() => setShowAll(!showAll)}
-              >
-                <CalendarDays size={16} aria-hidden="true" />
-                {showAll
-                  ? "Show fewer games"
-                  : `View full ${season} schedule (${filtered.length} entries)`}
-              </button>
-            ) : null}
           </div>
           <div className="hub-section-foot">
             <span>
@@ -292,8 +270,7 @@ export function ScheduleSection({
         </>
       ) : (
         <HubEmpty title="Schedule not published">
-          No verified schedule is available for this program. Unlisted weeks are
-          not assumed to be byes.
+          No verified schedule is available for this team.
         </HubEmpty>
       )}
     </HubSection>

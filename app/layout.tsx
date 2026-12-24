@@ -35,20 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: brand.description,
     applicationName: brand.name,
-    robots: {
-      // Page-level metadata allows indexing once the launch gates pass; the
-      // Worker enforces X-Robots-Tag: noindex and a disallow-all robots.txt
-      // until isProductionLaunchReady() is true.
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
     openGraph: {
       type: "website",
       title: `${brand.name} — ${brand.tagline}`,
