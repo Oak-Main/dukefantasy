@@ -143,6 +143,51 @@ test("the settled Chiefs–Rams feature keeps the reviewed result and a separate
   await expect(page.locator(".game-hero .status")).toHaveText("Final");
 });
 
+const openGame = snapshot.schedule.find((game: { week: number; status: string }) => game.week === editionWeek && game.status !== "final");
+
+test("current injury statuses appear on the desk, board and game page as one labeled source", async ({ page }, info) => {
+  test.skip(!openGame, "every game in the edition week is final");
+  const name = (slug: string) => snapshot.teams.find((team: { slug: string }) => team.slug === slug).name as string;
+  const entry = (player: string, teamSlug: string, position: string, status: string, statusLabel: string) =>
+    ({ player, teamSlug, position, status, statusLabel, injury: "Knee", asOf: "2026-12-23" });
+  await page.route("**/api/nfl-scoreboard", (route) => route.fulfill({ json: { events: [] } }));
+  await page.route("**/api/injuries", (route) => route.fulfill({ json: { checkedAt: "2026-12-24T11:40:00Z", entries: [
+    entry("Test Runner", openGame.homeSlug, "RB", "IR", "Injured Reserve"),
+    entry("Test Receiver", openGame.awaySlug, "WR", "OTHER", "Physically Unable to Perform"),
+    entry("Test Tackle", openGame.homeSlug, "OT", "OUT", "Out"),
+  ] } }));
+  for (const path of ["/fantasy-desk", "/injuries", `/games/${openGame.id}`]) {
+    await page.goto(path);
+    const section = page.locator("#current-injuries");
+    await expect(section).toContainText("only, not confirmed by a second source");
+    await expect(section).toContainText("Last checked Dec 24, 6:40 AM ET");
+    if (path === "/injuries") {
+      const panel = section.locator("details", { hasText: name(openGame.homeSlug) });
+      await expect(panel.locator("summary")).toContainText("3 listed");
+      await panel.locator("summary").click();
+    }
+    const home = section.getByRole("list", { name: `${name(openGame.homeSlug)} injury statuses` });
+    await expect(home.getByText("Test Runner")).toBeVisible();
+    await expect(home).toContainText("Injured Reserve");
+    await expect(home.getByText("Test Tackle")).toHaveCount(path === "/fantasy-desk" ? 0 : 1);
+    await expect(section.getByText("Physically Unable to Perform")).toBeVisible();
+    await expect(section).not.toContainText("Questionable");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const axe = await new AxeBuilder({ page }).include("#current-injuries").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(axe.violations).toEqual([]);
+    await section.screenshot({ path: info.outputPath(`current-injuries-${path.split("/")[1]}.png`) });
+  }
+});
+
+test("a failed injury feed says so and lists nobody", async ({ page }) => {
+  test.skip(!openGame, "every game in the edition week is final");
+  await page.route("**/api/injuries", (route) => route.fulfill({ status: 503, body: "" }));
+  await page.goto("/fantasy-desk");
+  const section = page.locator("#current-injuries");
+  await expect(section).toContainText("Current statuses could not be loaded.");
+  await expect(section.locator("li")).toHaveCount(0);
+});
+
 const routes = ["/", "/scores", "/schedule", "/watch", "/injuries", "/fantasy-desk", "/stats", "/data-sources"];
 
 test("the Week 14 marquee keeps Rams–49ers across the live feed and reviewed final", async ({ page }) => {

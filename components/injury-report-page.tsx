@@ -7,6 +7,7 @@ import { practiceReports, reserveStatuses } from "@/lib/content-refresh";
 import { GameDayInactiveLists } from "./game-day-inactive-lists";
 import { EvidenceLinks } from "./evidence-links";
 import { DataBoardHero, DataBoardSummary } from "./data-board-primitives";
+import { LiveInjuries } from "./live-injuries";
 import { FortyNinersGiantsStatus, fortyNinersGiantsReportDate } from "./49ers-giants-status";
 import { WeeklyInjuryReport } from "./weekly-injury-report";
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
@@ -167,14 +168,15 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
       <DataBoardHero
         eyebrow="Injury desk · Week 16 and archives"
         title="The injury report, on the record."
-        description="Review dated Week 16 team announcements and practice reports, plus archived Week 15 game-day availability. Earlier injury reports retain their original dates."
+        description="See ESPN’s current statuses by game. Below them, review dated Week 16 team announcements and practice reports, plus archived Week 15 game-day availability. Earlier injury reports retain their original dates."
         action={
-          <a className="db-hero-link" href="#week15-availability">
-            Week 15 team updates
+          <a className="db-hero-link" href="#current-injuries">
+            Current statuses
             <CalendarClock size={16} aria-hidden="true" />
           </a>
         }
       />
+      <LiveInjuries view="board" />
       <Week16Availability teamFilter={teamFilter} />
       <Week15Availability teamFilter={teamFilter} />
       <Week14SundayAvailability teamFilter={teamFilter} />

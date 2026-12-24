@@ -49,6 +49,7 @@ import { useLiveScoreboard } from "./broadcast/use-live-scoreboard";
 import { WatchPage } from "./broadcast/watch-page";
 import { CoachingLedger } from "./coaching-ledger";
 import { DfsHubPage } from "./dfs-hub";
+import { LiveInjuries } from "./live-injuries";
 import { InjuryReportPage } from "./injury-report-page";
 import { FortyNinersGiantsStatus, fortyNinersGiantsGameId } from "./49ers-giants-status";
 import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availability";
@@ -684,6 +685,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
           )}
         </section>
       )}
+      <LiveInjuries view="game" gameId={gameId} />
       <Week16Availability gameId={gameId} />
       <Week16Stakes gameId={game.id} status={game.status} />
       <Week15Availability gameId={gameId} />

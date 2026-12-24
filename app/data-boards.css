@@ -2352,3 +2352,34 @@
     white-space: normal;
   }
 }
+
+/* Current injury statuses (ESPN, single source) */
+.live-inj { overflow-wrap: anywhere; scroll-margin-top: 240px; }
+.live-inj h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; line-height: 1.2; }
+.live-inj > p { line-height: 1.6; margin-top: 8px; }
+.live-inj a { text-decoration: underline; }
+.live-inj-grid {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  margin-top: 1.5rem;
+}
+.live-inj summary { cursor: pointer; font-weight: 700; line-height: 1.5; min-height: 24px; }
+.live-inj small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.live-inj-game { display: grid; gap: 1rem 2rem; margin-top: 1rem; }
+.content-section > .live-inj-game { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.live-inj-team h3 { font-size: 14px; font-weight: 700; }
+.live-inj-team ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.live-inj .live-inj-team li {
+  align-items: baseline;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 8px 0;
+}
+.live-inj-team li small { margin-left: auto; }
+.live-inj-team p { color: var(--muted); font-size: 14px; margin-top: 6px; }
