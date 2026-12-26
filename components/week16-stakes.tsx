@@ -2,8 +2,26 @@ import type { GameStatus } from "@/lib/types";
 
 const billsBroncosGameId = "401873142";
 
-/** Pregame clinching scenarios. They stop applying at kickoff, so only a scheduled game shows them. */
+/** Dated pregame scenarios and narrowly scoped, sourced final notes. */
 export function Week16Stakes({ gameId, status }: { gameId: string; status: GameStatus }) {
+  if (gameId === "401873143" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-seattle-result">
+        <h2 id="week16-seattle-result">Seattle receiving highlight</h2>
+        <p>In the Dec. 25 final, Jaxon Smith-Njigba caught nine passes for 121 receiving yards and one touchdown.</p>
+        <p><a href="https://www.seahawks.com/news/rapid-reactions-seahawks-fend-off-rams-in-critical-20-13-win">Seahawks recap</a>{" · "}<a href="https://www.therams.com/news/game-recap-rams-fall-to-seahawks-20-13-in-seattle">Rams recap</a></p>
+      </section>
+    );
+  }
+  if (gameId === billsBroncosGameId && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-buffalo-result">
+        <h2 id="week16-buffalo-result">Buffalo's Christmas result and playoff seeding</h2>
+        <p>After Buffalo's Dec. 25 win, the league's Week 16 No. 1 seed and first-round bye scenario still required a Jacksonville loss or tie. The Christmas result alone did not secure the bye.</p>
+        <p><a href="https://media.nfl.com/football-information/2026/playoff-scenarios/week-16-playoff-scenarios">NFL Week 16 playoff scenarios</a>{" · "}<a href="https://www.buffalobills.com/news/bills-24-broncos-20-final-score-recap-highlights">Bills recap</a></p>
+      </section>
+    );
+  }
   if (gameId !== billsBroncosGameId || status !== "scheduled") return null;
   return (
     <section className="content-section" aria-labelledby="week16-stakes-title">

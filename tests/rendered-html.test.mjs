@@ -354,6 +354,39 @@ test("a Monday final and updated team records render from the verified snapshot"
   }
 });
 
+test("Christmas finals, team records and independently confirmed playoff berths render together", async () => {
+  const snapshot = currentSnapshot();
+  for (const [id, awayScore, homeScore] of [["401873141", 19, 21], ["401873142", 24, 20], ["401873143", 13, 20]]) {
+    const game = snapshot.schedule.find((entry) => entry.id === id);
+    assert.equal(game?.status, "final");
+    assert.equal(game.awayScore, awayScore);
+    assert.equal(game.homeScore, homeScore);
+    const response = await fetchRoute("/games/" + id);
+    assert.equal(response.status, 200);
+    const html = (await response.text()).replaceAll("<!-- -->", "");
+    const hero = html.match(/class="game-hero__matchup"[\s\S]*?class="game-action-row"/)?.[0] ?? "";
+    assert.match(html, /class="status status--final">Final<\/span>/);
+    for (const [slug, score] of [[game.awaySlug, awayScore], [game.homeSlug, homeScore]]) {
+      const team = snapshot.teams.find((entry) => entry.slug === slug);
+      assert.ok(team?.record);
+      assert.ok(hero.includes(team.record) && hero.includes("<b>" + score + "</b>"), slug);
+    }
+    if (id === "401873141") {
+      assert.match(html, /Chicago clinched a playoff berth/);
+      assert.match(html, /Detroit clinched a playoff berth/);
+      assert.match(html, /bears-lions-clinch-playoff-berths-packers-loss/);
+    }
+    if (id === "401873142") {
+      assert.match(html, /Christmas result alone did not secure the bye/);
+      assert.doesNotMatch(html, /id="week16-stakes-title"/);
+    }
+    if (id === "401873143") {
+      assert.match(html, /Jaxon Smith-Njigba caught nine passes for 121 receiving yards and one touchdown/);
+      assert.match(html, /game-recap-rams-fall-to-seahawks-20-13-in-seattle/);
+    }
+  }
+});
+
 test("the score ticker leads with the latest kickoff among published finals", async () => {
   const finals = currentSnapshot().schedule.filter(game => game.status === "final");
   const latestKickoff = Math.max(...finals.map(game => Date.parse(game.kickoffUtc)).filter(Number.isFinite));
