@@ -15,6 +15,80 @@ const notices: Week16Notice[] = [
   {
     gameId: "401873140",
     matchup: "Texans at Eagles",
+    date: "2026-12-24",
+    dateLabel: "Dec. 24, 2026",
+    kind: "official game-day inactives",
+    items: [
+      "Houston inactives · Jaden Crumedy, Tank Dell, Ed Ingram, Marlin Klein, Wyatt Teller, Tommy Togiai and Henry To’oTo’o.",
+      "Philadelphia inactives · Grant Calcaterra, Ajani Cornelius, Darius Cooper, Jonathan Jones, Will Shipley and Riq Woolen.",
+      "Philadelphia listed Jalen Carter, Dallas Goedert and Kelee Ringo as active. Saquon Barkley, Joe Milton and Byron Young were on injured reserve, separate from the inactive list.",
+    ],
+    sources: [
+      { label: "Texans inactives", url: "https://www.houstontexans.com/news/inactives-week-16-at-philadelphia-eagles" },
+      { label: "Eagles game-day report", url: "https://www.philadelphiaeagles.com/news/texans-vs-eagles-inactives-nfl-week-16-thursday-night-football-christmas-eve-saquon-barkley-nolan-smith-joe-milton" },
+    ],
+  },
+  {
+    gameId: "401873141",
+    matchup: "Packers at Bears",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "official game-day inactives",
+    items: [
+      "Green Bay inactives · Jager Burton, Brandon Cisse, Travis Glover, Kamal Hadden, Donovan Jennings and Kaleb Johnson.",
+      "Chicago inactives · Salvon Ahmed, Kyler Gordon, Buddy Johnson, Case Keenum (emergency third quarterback), Clark Phillips III and Jordan van den Berg.",
+    ],
+    sources: [
+      { label: "NFL Christmas inactives", url: "https://www.nfl.com/news/week-16-christmas-inactives-green-bay-packers-at-chicago-bears-buffalo-bills-at-denver-broncos-los-angeles-rams-at-seattle-seahawks" },
+    ],
+  },
+  {
+    gameId: "401873142",
+    matchup: "Bills at Broncos",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "official game-day inactives",
+    items: [
+      "Buffalo confirmed Greg Rousseau was active. The Bills listed Skyler Bell, Jude Bowry, Michael Danna, Landon Jackson, Jalon Kilgore and Keleki Latu as inactive.",
+      "Denver inactives · Dallen Bentley, Jonathon Cooper, Sam Ehlinger (emergency third quarterback), Kage Casey, Tyler Onyedim, Taylor Rapp and Alex Singleton.",
+    ],
+    sources: [
+      { label: "Bills game-day report", url: "https://www.buffalobills.com/news/buffalo-bills-inactives-vs-broncos-week-16" },
+      { label: "NFL Christmas inactives", url: "https://www.nfl.com/news/week-16-christmas-inactives-green-bay-packers-at-chicago-bears-buffalo-bills-at-denver-broncos-los-angeles-rams-at-seattle-seahawks" },
+    ],
+  },
+  {
+    gameId: "401873143",
+    matchup: "Rams at Seahawks",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "official game-day inactives",
+    items: [
+      "Los Angeles inactives · Desjuan Johnson, Larrell Murchison, Brennan Presley, Maximus Pulley, Ty Simpson (emergency third quarterback) and Omar Speights.",
+      "Seattle inactives · Zach Charbonnet, Irvin Charles, Deven Eastern, Bobby Hart, Joshua Jobe, Chase Lundt and Nick Mullens (emergency third quarterback).",
+    ],
+    sources: [
+      { label: "Rams game-day report", url: "https://www.therams.com/news/omar-speights-and-larrell-murchison-among-rams-inactives-for-week-16-2026-at-seahawks" },
+      { label: "NFL Christmas inactives", url: "https://www.nfl.com/news/week-16-christmas-inactives-green-bay-packers-at-chicago-bears-buffalo-bills-at-denver-broncos-los-angeles-rams-at-seattle-seahawks" },
+    ],
+  },
+  {
+    gameId: "401873154",
+    matchup: "Jaguars at Cowboys",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "final injury report",
+    items: [
+      "Trevor Lawrence cleared concussion protocol on Dec. 24. Jacksonville reported full participation all week and no game designation on Friday. The team expects him to start in Dallas on Dec. 27. Check the game-day list before kickoff.",
+    ],
+    sources: [
+      { label: "Jaguars clearance announcement", url: "https://www.jaguars.com/news/lawrence-clears-protocol-doing-great" },
+      { label: "Friday team report", url: "https://www.jaguars.com/news/jaguars-friday-hunter-questionable-for-sunday" },
+    ],
+  },
+  {
+    gameId: "401873140",
+    matchup: "Texans at Eagles",
     date: "2026-12-22",
     dateLabel: "Dec. 22, 2026",
     kind: "team announcement",
@@ -137,10 +211,10 @@ export function Week16Availability({ gameId }: { gameId?: string }) {
   return (
     <section className="apex-container db-section" id="week16-availability" aria-labelledby="week16-availability-title">
       <h2 id="week16-availability-title">Week 16 team availability</h2>
-      <p>Dated team announcements and practice reports; later reports may supersede these updates.</p>
+      <p>Game-day lists appear before earlier team and practice reports. Check the date on each report.</p>
       <div className="research-card-grid">
         {shown.map((notice) => (
-          <div className="research-card" key={notice.gameId}>
+          <div className="research-card" key={`${notice.gameId}-${notice.date}-${notice.kind}`}>
             <h3>{gameId ? notice.matchup : <a href={`/games/${notice.gameId}`}>{notice.matchup}</a>}</h3>
             <p><time dateTime={notice.date}>{notice.dateLabel}</time> {notice.kind}</p>
             {notice.items.length === 1
