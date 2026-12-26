@@ -1010,6 +1010,15 @@ test("Week 16 team announcements are dated and scoped to their exact games", asy
   assert.doesNotMatch(patriots, /id="week16-availability"/);
   assert.match(injuries, /id="week16-availability"/);
   const eagles = (await (await fetchRoute("/games/401873140")).text()).replaceAll("<!-- -->", "");
+  assert.match(eagles, /Houston inactives · Jaden Crumedy, Tank Dell/);
+  assert.match(eagles, /Byron Young were on injured reserve/);
+  assert.ok(eagles.indexOf("Houston inactives") < eagles.indexOf("Tanner McKee · Named"));
+  const bills = await (await fetchRoute("/games/401873142")).text();
+  assert.match(bills, /Greg Rousseau was active/);
+  assert.doesNotMatch(bills, /Houston inactives/);
+  const jaguars = await (await fetchRoute("/games/401873154")).text();
+  assert.match(jaguars, /Trevor Lawrence cleared concussion protocol/);
+  assert.doesNotMatch(jaguars, /Greg Rousseau was active/);
   assert.match(eagles, /Tanner McKee · Named Philadelphia’s starting quarterback/);
   assert.match(eagles, /not the official game-day inactive list/);
   const bears = (await (await fetchRoute("/games/401873141")).text()).replaceAll("<!-- -->", "");
