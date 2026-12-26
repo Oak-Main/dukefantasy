@@ -78,3 +78,9 @@ Refreshed schedule, results and standings for the 2026 NFL season. This is a dra
 | — | — | — | — | — |
 
 Review the dated desk notes and scoped injury coverage before publication.
+
+### Christmas editorial verification
+
+- Chicago and Detroit playoff berths: confirmed by the NFL and independently corroborated by the Chicago Bears and Detroit Lions. Observation checked before the edition cutoff; no division title or bye inferred.
+- Jaxon Smith-Njigba: nine receptions, 121 receiving yards, one TD; official Seahawks and Rams recaps agree.
+- Buffalo's Week 16 bye scenario was conditional following the Christmas final, not a clinch.
