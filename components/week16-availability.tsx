@@ -1,4 +1,4 @@
-export const week16AvailabilityDate = "2026-12-24";
+export const week16AvailabilityDate = "2026-12-25";
 
 interface Week16Notice {
   gameId: string;
@@ -59,6 +59,61 @@ const notices: Week16Notice[] = [
     sources: [
       { label: "Rams’ Dec. 23 announcement", url: "https://www.therams.com/news/rams-wide-receiver-davante-adams-ruled-out-against-the-seahawks-on-christmas-night" },
       { label: "Rams’ final injury report", url: "https://www.therams.com/news/rams-injury-report-week-16-2026-at-seahawks-davante-adams-ruled-out-and-omar-speights-ruled-out-josh-wallace-no-game-status-designation" },
+    ],
+  },
+  {
+    gameId: "401873145",
+    matchup: "Bengals at Colts",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "updated final injury report and roster moves",
+    items: [
+      "Chase Brown, Bengals · Questionable (ankle).",
+      "Oren Burks, Bengals · Activated from Reserve/Injured; remains questionable (groin).",
+      "Kyle Dugger, Bengals · Placed on Reserve/Injured (ankle) and removed from the injury report.",
+      "Akeem Davis-Gaither, Colts · Activated from Reserve/Injured (knee); the updated team report removed his questionable designation.",
+    ],
+    note: "The Dec. 25 team update supersedes earlier designations. These are not game-day inactives or starting lineup confirmations.",
+    sources: [
+      { label: "Bengals–Colts injury report, updated Dec. 25", url: "https://www.bengals.com/news/week-16-2026-injury-report-colts-bengals" },
+      { label: "Colts’ Dec. 25 activation", url: "https://www.colts.com/news/colts-activate-lb-akeem-davis-gaither-from-ir" },
+      { label: "NFL Week 16 injury report", url: "https://amp.nfl.com/news/nfl-week-16-injury-report-2026-season" },
+    ],
+  },
+  {
+    gameId: "401873146",
+    matchup: "Buccaneers at Falcons",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "final injury report",
+    items: [
+      "Bijan Robinson · Out (knee).",
+      "Drake London · Out (concussion).",
+    ],
+    note: "The final designations supersede earlier practice statuses; no replacement workload or production is projected. Atlanta’s Friday practice report was an estimate.",
+    sources: [
+      { label: "Falcons’ Dec. 25 final injury report", url: "https://www.atlantafalcons.com/news/falcons-injury-report-bijan-robinson-drake-london-out-buccaneers" },
+      { label: "NFL Week 16 injury report", url: "https://amp.nfl.com/news/nfl-week-16-injury-report-2026-season" },
+    ],
+  },
+  {
+    gameId: "401873153",
+    matchup: "49ers at Chiefs",
+    date: "2026-12-25",
+    dateLabel: "Dec. 25, 2026",
+    kind: "final injury report",
+    items: [
+      "Mike Evans · Out (Achilles).",
+      "Deebo Samuel Sr. · Out (shoulder).",
+      "Dominick Puni · Out (knee).",
+      "Deommodore Lenoir · Out (knee).",
+      "Isaac Guerendo · Questionable (pectoral); must be activated from Reserve/PUP before playing.",
+      "Dre Greenlaw · Questionable (neck).",
+    ],
+    note: "Official game designations, not game-day inactives or confirmed starting lineups.",
+    sources: [
+      { label: "49ers’ Dec. 25 final injury report", url: "https://www.49ers.com/news/evans-lenoir-puni-and-samuel-sr-ruled-out-vs-chiefs-practice-report-sfvskc" },
+      { label: "NFL Week 16 injury report", url: "https://amp.nfl.com/news/nfl-week-16-injury-report-2026-season" },
     ],
   },
   {

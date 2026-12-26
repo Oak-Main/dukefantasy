@@ -987,6 +987,36 @@ test("Week 16 team announcements are dated and scoped to their exact games", asy
   for (const name of ["Tanner McKee", "Josh Jacobs, Packers", "Davante Adams", "Carson Beck"]) assert.ok(injuries.includes(name), name);
 });
 
+test("Christmas Week 16 availability uses final designations and preserves roster distinctions", async () => {
+  const routes = ["/games/401873145", "/games/401873146", "/games/401873153", "/injuries", "/fantasy-desk"];
+  const pages = await Promise.all(routes.map(async route => {
+    const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
+    return html.match(/<section[^>]*id="week16-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  }));
+  const [colts, falcons, chiefs, injuries, desk] = pages;
+  for (const section of pages) {
+    assert.match(section, /dateTime="2026-12-25"/i);
+  }
+  assert.match(colts, /Chase Brown, Bengals · Questionable \(ankle\)/);
+  assert.match(colts, /Oren Burks, Bengals · Activated from Reserve\/Injured; remains questionable/);
+  assert.match(colts, /Kyle Dugger, Bengals · Placed on Reserve\/Injured/);
+  assert.match(colts, /Akeem Davis-Gaither, Colts · Activated from Reserve\/Injured.*removed his questionable designation/);
+  assert.doesNotMatch(colts, /Bijan Robinson · Out/);
+  assert.match(falcons, /Bijan Robinson · Out \(knee\)/);
+  assert.match(falcons, /Drake London · Out \(concussion\)/);
+  assert.doesNotMatch(falcons, /Chase Brown, Bengals/);
+  for (const name of ["Mike Evans", "Deebo Samuel Sr.", "Dominick Puni", "Deommodore Lenoir"]) {
+    assert.ok(chiefs.includes(name + " · Out"), name);
+  }
+  assert.match(chiefs, /Isaac Guerendo · Questionable.*must be activated/);
+  assert.match(chiefs, /Dre Greenlaw · Questionable/);
+  for (const section of [injuries, desk]) {
+    assert.match(section, /Bijan Robinson · Out/);
+    assert.match(section, /Chase Brown, Bengals · Questionable/);
+    assert.match(section, /Mike Evans · Out/);
+  }
+});
+
 test("Week 16 shows the league's Monday simulcast and pregame clinching scenarios", async () => {
   const lions = await (await fetchRoute("/games/401873155")).text();
   assert.match(lions, /ESPN\/ABC/);
