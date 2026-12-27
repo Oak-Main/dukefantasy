@@ -1069,6 +1069,26 @@ test("Week 16 shows the league's Monday simulcast and pregame clinching scenario
   assert.doesNotMatch(await (await fetchRoute("/games/401873141")).text(), /id="week16-stakes-title"/);
 });
 
+test("Week 16 Saturday finals, game-day inactives and later injury designations render on their own routes", async () => {
+  const routes = ["/games/401873145", "/games/401873147", "/games/401873153", "/injuries", "/fantasy-desk"];
+  const [bengals, commanders, chiefs, injuries, desk] = await Promise.all(routes.map(async route => {
+    return (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
+  }));
+  assert.match(bengals, /Samaje Perine totaled 166 scrimmage yards and two touchdowns/);
+  assert.match(bengals, /Chase Brown — inactive/);
+  assert.match(commanders, /Jayden Daniels completed 13 of 19 passes for 218 yards/);
+  assert.match(commanders, /Carson Wentz — emergency third QB/);
+  assert.doesNotMatch(commanders, /Minnesota clinched/);
+  for (const page of [chiefs, injuries, desk]) {
+    assert.match(page, /Isaac Guerendo · Downgraded to out/);
+    assert.match(page, /Dre Greenlaw · Questionable/);
+  }
+  for (const page of [injuries, desk]) {
+    assert.match(page, /Ikem Ekwonu, Panthers · Activated from Reserve\/PUP.*remains questionable/);
+    assert.match(page, /Amon-Ra St\. Brown, Lions · Questionable/);
+  }
+});
+
 test("team pages carry NFL content only, and every sitemap page has its own title and description", async () => {
   const sitemap = await (await fetchRoute("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/<]+([^<]*)<\/loc>/g)].map((match) => match[1] || "/");

@@ -1,4 +1,9 @@
-export const week16AvailabilityDate = "2026-12-25";
+export const week16AvailabilityDate = "2026-12-26";
+
+const saturdayUpdate = {
+  label: "NFL’s Dec. 26 updates",
+  url: "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-saturday-dec-26",
+};
 
 interface Week16Notice {
   gameId: string;
@@ -71,6 +76,72 @@ const notices: Week16Notice[] = [
       { label: "Rams game-day report", url: "https://www.therams.com/news/omar-speights-and-larrell-murchison-among-rams-inactives-for-week-16-2026-at-seahawks" },
       { label: "NFL Christmas inactives", url: "https://www.nfl.com/news/week-16-christmas-inactives-green-bay-packers-at-chicago-bears-buffalo-bills-at-denver-broncos-los-angeles-rams-at-seattle-seahawks" },
     ],
+  },
+  {
+    gameId: "401873144",
+    matchup: "Panthers at Steelers",
+    date: week16AvailabilityDate,
+    dateLabel: "Dec. 26, 2026",
+    kind: "injury designations and roster moves",
+    items: [
+      "Ikem Ekwonu, Panthers · Activated from Reserve/PUP (knee). He remains questionable.",
+      "Jaycee Horn, Panthers · Out (quad). He was not activated from injured reserve.",
+      "Pat Freiermuth, Steelers · Downgraded to out (knee/hamstring).",
+      "Nick Herbig (ribs) and Chris Boswell (back), Steelers · No game designation.",
+    ],
+    sources: [saturdayUpdate],
+  },
+  {
+    gameId: "401873149",
+    matchup: "Browns at Ravens",
+    date: week16AvailabilityDate,
+    dateLabel: "Dec. 26, 2026",
+    kind: "injury designation update",
+    items: ["Quincy Williams, Browns · Cleared concussion protocol and has no game designation."],
+    sources: [saturdayUpdate],
+  },
+  {
+    gameId: "401873151",
+    matchup: "Patriots at Jets",
+    date: week16AvailabilityDate,
+    dateLabel: "Dec. 26, 2026",
+    kind: "injury designation update",
+    items: ["Christian Gonzalez, Patriots · Added to the injury report as questionable (illness)."],
+    sources: [saturdayUpdate],
+  },
+  {
+    gameId: "401873153",
+    matchup: "49ers at Chiefs",
+    date: week16AvailabilityDate,
+    dateLabel: "Dec. 26, 2026",
+    kind: "injury designation update",
+    items: ["Isaac Guerendo · Downgraded to out (pectoral) for Sunday’s game."],
+    sources: [saturdayUpdate, { label: "49ers’ Week 16 injury report", url: "https://www.49ers.com/team/injury-report/week/reg-16" }],
+  },
+  {
+    gameId: "401873154",
+    matchup: "Jaguars at Cowboys",
+    date: week16AvailabilityDate,
+    dateLabel: "Dec. 26, 2026",
+    kind: "roster moves",
+    items: [
+      "Tyler Goodson, Cowboys · Activated from injured reserve.",
+      "Camden Brown, Cowboys · Placed on injured reserve.",
+    ],
+    note: "Goodson’s game-day status was pending at the time of the activation.",
+    sources: [saturdayUpdate],
+  },
+  {
+    gameId: "401873155",
+    matchup: "Giants at Lions",
+    date: week16AvailabilityDate,
+    dateLabel: "Dec. 26, 2026",
+    kind: "injury designations",
+    items: [
+      "Amon-Ra St. Brown, Lions · Questionable (ribs).",
+      "Isiah Pacheco, Lions · Questionable (ankle).",
+    ],
+    sources: [{ label: "Lions’ Dec. 26 injury report", url: "https://www.detroitlions.com/news/lions-vs-giants-injury-report-dec-26-stbrown-miller-cochran" }],
   },
   {
     gameId: "401873154",

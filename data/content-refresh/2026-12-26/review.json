@@ -1,16 +1,251 @@
 {
   "version": 1,
   "week": 16,
-  "cutoffUtc": "2026-12-26T08:00:32.831Z",
-  "compiledAt": "2026-12-26T08:00:32.831Z",
-  "retrievedAt": "2026-12-26T08:00:32.831Z",
+  "cutoffUtc": "2026-12-27T07:43:23.803Z",
+  "compiledAt": "2026-12-27T07:43:23.803Z",
+  "retrievedAt": "2026-12-27T07:43:23.803Z",
   "sourceAsOf": "2026-12-26",
   "completedWeek": 15,
+  "gameDayReview": true,
   "baseline": {
     "snapshot": "2026-12-25/snapshot.json",
     "week": 16,
     "sourceAsOf": "2026-12-25",
     "finalsDigest": "859f232b59bd6756c7b19fe910739e3a84710904cdf65d7fd5e117125b008512"
+  },
+  "revision": {
+    "priorCutoffUtc": "2026-12-26T08:00:32.831Z",
+    "finalIds": [
+      "401872656",
+      "401872657",
+      "401872658",
+      "401872659",
+      "401872660",
+      "401872661",
+      "401872922",
+      "401872923",
+      "401872924",
+      "401872925",
+      "401872926",
+      "401872927",
+      "401872928",
+      "401872929",
+      "401872930",
+      "401872931",
+      "401872932",
+      "401872933",
+      "401872934",
+      "401872935",
+      "401872936",
+      "401872937",
+      "401872938",
+      "401872939",
+      "401872946",
+      "401872940",
+      "401872941",
+      "401872942",
+      "401872943",
+      "401872944",
+      "401872945",
+      "401872947",
+      "401872948",
+      "401872949",
+      "401872950",
+      "401872951",
+      "401872952",
+      "401872953",
+      "401872954",
+      "401872955",
+      "401872956",
+      "401872957",
+      "401872958",
+      "401872959",
+      "401872960",
+      "401872961",
+      "401872962",
+      "401872963",
+      "401872964",
+      "401872965",
+      "401872966",
+      "401872967",
+      "401872968",
+      "401872969",
+      "401872970",
+      "401872971",
+      "401872972",
+      "401872973",
+      "401872974",
+      "401872975",
+      "401872976",
+      "401872977",
+      "401872978",
+      "401872979",
+      "401872980",
+      "401872981",
+      "401872982",
+      "401872983",
+      "401872984",
+      "401872985",
+      "401872986",
+      "401872987",
+      "401872988",
+      "401872990",
+      "401872989",
+      "401872991",
+      "401872992",
+      "401872993",
+      "401872994",
+      "401872995",
+      "401872996",
+      "401872997",
+      "401872998",
+      "401872999",
+      "401873000",
+      "401873001",
+      "401873002",
+      "401873003",
+      "401873004",
+      "401873005",
+      "401873006",
+      "401873007",
+      "401873008",
+      "401873010",
+      "401873011",
+      "401873012",
+      "401873013",
+      "401873014",
+      "401873015",
+      "401873016",
+      "401873017",
+      "401873018",
+      "401873019",
+      "401873020",
+      "401873021",
+      "401873022",
+      "401873009",
+      "401873023",
+      "401873024",
+      "401873025",
+      "401873026",
+      "401873027",
+      "401873028",
+      "401873029",
+      "401873030",
+      "401873031",
+      "401873032",
+      "401873033",
+      "401873034",
+      "401873035",
+      "401873036",
+      "401873037",
+      "401873038",
+      "401873039",
+      "401873040",
+      "401873041",
+      "401873042",
+      "401873043",
+      "401873044",
+      "401873045",
+      "401873046",
+      "401873047",
+      "401873048",
+      "401873049",
+      "401873050",
+      "401873051",
+      "401873052",
+      "401873053",
+      "401873054",
+      "401873055",
+      "401873056",
+      "401873057",
+      "401873058",
+      "401873059",
+      "401873060",
+      "401873061",
+      "401873062",
+      "401873063",
+      "401873064",
+      "401873065",
+      "401873066",
+      "401873067",
+      "401873068",
+      "401873070",
+      "401873071",
+      "401873072",
+      "401873073",
+      "401873076",
+      "401873074",
+      "401873069",
+      "401873075",
+      "401873077",
+      "401873078",
+      "401873079",
+      "401873081",
+      "401873080",
+      "401873082",
+      "401873083",
+      "401873084",
+      "401873085",
+      "401873087",
+      "401873088",
+      "401873089",
+      "401873090",
+      "401873093",
+      "401873091",
+      "401873092",
+      "401873086",
+      "401873094",
+      "401873096",
+      "401873095",
+      "401873097",
+      "401873098",
+      "401873099",
+      "401873100",
+      "401873101",
+      "401873102",
+      "401873103",
+      "401873104",
+      "401873105",
+      "401873106",
+      "401873107",
+      "401873108",
+      "401873109",
+      "401873110",
+      "401873111",
+      "401873112",
+      "401873113",
+      "401873114",
+      "401873115",
+      "401873116",
+      "401873117",
+      "401873119",
+      "401873118",
+      "401873120",
+      "401873121",
+      "401873122",
+      "401873123",
+      "401873124",
+      "401873125",
+      "401873126",
+      "401873127",
+      "401873128",
+      "401873129",
+      "401873130",
+      "401873131",
+      "401873132",
+      "401873133",
+      "401873134",
+      "401873135",
+      "401873136",
+      "401873137",
+      "401873138",
+      "401873139",
+      "401873140",
+      "401873141",
+      "401873142",
+      "401873143"
+    ],
+    "finalsDigest": "9f80a2d3cafc732c54faaffd6b173a6d5407c323cfcc6743b14b934d6896c2ca"
   },
   "expected": {
     "games": 272,
@@ -18,7 +253,7 @@
     "weeks": 18
   },
   "totals": {
-    "finals": 228,
+    "finals": 230,
     "finalsByWeek": {
       "1": 16,
       "2": 16,
@@ -35,7 +270,7 @@
       "13": 14,
       "14": 15,
       "15": 16,
-      "16": 4
+      "16": 6
     },
     "weekFinals": 16,
     "publishedWeeks": [
@@ -49,63 +284,63 @@
     {
       "name": "espn-week-1",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=1&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.291Z",
+      "checkedAt": "2026-12-27T07:42:34.994Z",
       "status": 200,
       "bytes": 141277,
-      "sha256": "4ce725a29f2137ed6edf0d927bddba56967d1cac19e806e52a4de639597c1f0c"
+      "sha256": "89a366d701f460ab181502ed793b9e5dae77253c345205c6740ddc41908a9d3f"
     },
     {
       "name": "espn-week-2",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=2&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.385Z",
+      "checkedAt": "2026-12-27T07:42:35.773Z",
       "status": 200,
       "bytes": 141141,
-      "sha256": "f8530e9d4dab6ca63d037bd908d918bbfcd7705db129aef85e0e67b518285e9a"
+      "sha256": "c39123ade828fca333221c0c8df056fb5b3a922f4ec614c86e90f42b60987683"
     },
     {
       "name": "espn-week-3",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=3&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.478Z",
+      "checkedAt": "2026-12-27T07:42:36.211Z",
       "status": 200,
       "bytes": 140476,
-      "sha256": "602b291061101a08c82d073ec4757c97085114bde814da60562c6b63d4598203"
+      "sha256": "23365a1931062fb2bbcffc5f0ce69251b738095772d8ea985e72f1ca23fca7a9"
     },
     {
       "name": "espn-week-4",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=4&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.572Z",
+      "checkedAt": "2026-12-27T07:42:36.911Z",
       "status": 200,
       "bytes": 142706,
-      "sha256": "c46e6abc0de158c9aac34f15b8897cd999d635a4e9c57ac0e17e3bad4ada98e3"
+      "sha256": "2434c8f8e377054f39f4b89a1a33b1d55b2bf673538860c32866c12ad702f588"
     },
     {
       "name": "espn-week-5",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=5&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.659Z",
+      "checkedAt": "2026-12-27T07:42:37.231Z",
       "status": 200,
       "bytes": 135424,
-      "sha256": "21e42072e01e58ba1a6e0183a934e4cf92847bf662def4289f966ff9e7fd2901"
+      "sha256": "50d60265ac829852d380e7c853ef55e3b6cbd52ed885070192a5d45078197f03"
     },
     {
       "name": "espn-week-6",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=6&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.743Z",
+      "checkedAt": "2026-12-27T07:42:37.636Z",
       "status": 200,
       "bytes": 126607,
-      "sha256": "22b52681c8dd3ccd1942f8d2f66b0213f12c3ed7112f94bd766b5fe88088e646"
+      "sha256": "91ae6e0dbdaa181fe82adafc403a6b2855421ac08ee371cbf9e11070d8f3eb0e"
     },
     {
       "name": "espn-week-7",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.827Z",
+      "checkedAt": "2026-12-27T07:42:38.416Z",
       "status": 200,
       "bytes": 126774,
-      "sha256": "9f851b395d626917fd942f193aa7f903a320bd09d150ad4b7d1ada199fe0986c"
+      "sha256": "5424ba37a6726eed11eaccc7ac90aef7018771fe8ebf88f527376b4fc2d73a19"
     },
     {
       "name": "espn-week-8",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=8&limit=100",
-      "checkedAt": "2026-12-26T08:00:25.906Z",
+      "checkedAt": "2026-12-27T07:42:39.221Z",
       "status": 200,
       "bytes": 126134,
       "sha256": "e1cdcafc29a09df6fa5d9b76a265db7cfe8d5755b95ac247b34f45114d2de839"
@@ -113,7 +348,7 @@
     {
       "name": "espn-week-9",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=9&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.006Z",
+      "checkedAt": "2026-12-27T07:42:39.796Z",
       "status": 200,
       "bytes": 134039,
       "sha256": "8fbff048e7b02d89434c7d1b3a29df1aa77fd2aa63ff8e2981c0c891281aa4d6"
@@ -121,15 +356,15 @@
     {
       "name": "espn-week-10",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=10&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.093Z",
+      "checkedAt": "2026-12-27T07:42:40.189Z",
       "status": 200,
       "bytes": 125972,
-      "sha256": "738e2f98e823d529847c95fe6ae4cd7af2b78ecf0c10cf2675b9af6b35b82833"
+      "sha256": "788b5ad5087f39d777f8a0ddbd1b58fed93ab1876d3b268d522cd93fe4fd324e"
     },
     {
       "name": "espn-week-11",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=11&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.190Z",
+      "checkedAt": "2026-12-27T07:42:40.447Z",
       "status": 200,
       "bytes": 118656,
       "sha256": "294bae64f6609be5da79e0ab493e5b8291424a673ac13fbe8d55c9257038e33b"
@@ -137,15 +372,15 @@
     {
       "name": "espn-week-12",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=12&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.310Z",
+      "checkedAt": "2026-12-27T07:42:40.797Z",
       "status": 200,
       "bytes": 141075,
-      "sha256": "6413ba68b43d0a7e8cf0c470655670a5337b5a88f1c4400db8bf2ccc320a3c70"
+      "sha256": "f6aeb7f8d23a3682eec1b704d93ecac09e851cdaadc2fc992b8e7ec8c1ee5a0b"
     },
     {
       "name": "espn-week-13",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.455Z",
+      "checkedAt": "2026-12-27T07:42:41.324Z",
       "status": 200,
       "bytes": 126581,
       "sha256": "d143cd1e65e7777c82b1c884a0adce2fc709b04fa70b648b02eae7564f148a20"
@@ -153,354 +388,370 @@
     {
       "name": "espn-week-14",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.571Z",
+      "checkedAt": "2026-12-27T07:42:41.702Z",
       "status": 200,
       "bytes": 133718,
-      "sha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c"
+      "sha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca"
     },
     {
       "name": "espn-week-15",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.746Z",
+      "checkedAt": "2026-12-27T07:42:41.968Z",
       "status": 200,
       "bytes": 141652,
-      "sha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872"
+      "sha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833"
     },
     {
       "name": "espn-week-16",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.889Z",
+      "checkedAt": "2026-12-27T07:42:42.413Z",
       "status": 200,
-      "bytes": 288890,
-      "sha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716"
+      "bytes": 279717,
+      "sha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf"
     },
     {
       "name": "espn-week-17",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
-      "checkedAt": "2026-12-26T08:00:26.992Z",
+      "checkedAt": "2026-12-27T07:42:42.954Z",
       "status": 200,
-      "bytes": 288387,
-      "sha256": "f8a08233c015dd681db349ac4c9b6a22169fc5dc02e3bb83fabb593a46200f96"
+      "bytes": 288385,
+      "sha256": "75e27f1c075252b9999c46592d0d83f185d754186e5ecff6ce51f7ec0dc4b9f1"
     },
     {
       "name": "espn-week-18",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=18&limit=100",
-      "checkedAt": "2026-12-26T08:00:27.095Z",
+      "checkedAt": "2026-12-27T07:42:43.501Z",
       "status": 200,
-      "bytes": 179564,
-      "sha256": "e57b009d307de70b4db29f18b412432958889f98b0175459ddc360712575f701"
+      "bytes": 179597,
+      "sha256": "cc0a2c0d76c930ecd9e9fd3b93bb38b7be3c35d85ab1777c4f9c1cffe129f1e5"
     },
     {
       "name": "espn-standings",
       "url": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&level=3",
-      "checkedAt": "2026-12-26T08:00:27.418Z",
+      "checkedAt": "2026-12-27T07:42:44.902Z",
       "status": 200,
-      "bytes": 168393,
-      "sha256": "bf3fbe12d83070bc10fc0166941ade4c26b393d3bd46771863ec08a5b106ed6c"
+      "bytes": 168388,
+      "sha256": "689cf08ad521ff0bc2c423b4e6fb42510b2f8ffdf3dcad46926e2ec3ef6a0cca"
     },
     {
       "name": "nfl-week-14",
       "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-      "checkedAt": "2026-12-26T08:00:27.638Z",
+      "checkedAt": "2026-12-27T07:42:48.473Z",
       "status": 200,
       "bytes": null,
-      "sha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d"
+      "sha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd"
     },
     {
       "name": "nfl-week-15",
       "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "checkedAt": "2026-12-26T08:00:27.695Z",
+      "checkedAt": "2026-12-27T07:42:50.326Z",
       "status": 200,
       "bytes": null,
-      "sha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef"
+      "sha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75"
     },
     {
       "name": "nfl-week-16",
       "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-      "checkedAt": "2026-12-26T08:00:27.746Z",
+      "checkedAt": "2026-12-27T07:42:51.658Z",
       "status": 200,
       "bytes": null,
-      "sha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03"
+      "sha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add"
     },
     {
       "name": "game-401873109",
       "url": "https://www.nfl.com/games/vikings-at-patriots-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:28.025Z",
+      "checkedAt": "2026-12-27T07:42:52.434Z",
       "status": 200,
-      "bytes": 1187132,
-      "sha256": "405151b99063f40070202716e78ee0143e001d47e3542271d65f52f423ecd6b4"
+      "bytes": 1188524,
+      "sha256": "e42ba319f60784cc9adc0be66d18fe50d9f3e0d3fc3deaa4cf6a89362e4486a2"
     },
     {
       "name": "game-401873110",
       "url": "https://www.nfl.com/games/falcons-at-browns-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:28.268Z",
+      "checkedAt": "2026-12-27T07:42:53.486Z",
       "status": 200,
-      "bytes": 1163537,
-      "sha256": "ae5b4e3fa69beaac130bc015555ec6a7bae0071f0c19177017c13d21a72cc739"
+      "bytes": 1165018,
+      "sha256": "ec0ba29080ede8d9e60221a9f2a8336dcce5443adf395c5aa5ea9e8781350baa"
     },
     {
       "name": "game-401873111",
       "url": "https://www.nfl.com/games/bears-at-dolphins-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:28.614Z",
+      "checkedAt": "2026-12-27T07:42:53.892Z",
       "status": 200,
-      "bytes": 1219589,
-      "sha256": "c46bc7bc1aeca66b531b8a66141c299874784b8b354f8db52168778a35a486e3"
+      "bytes": 1220981,
+      "sha256": "390976517086f77d928e5bf13ff34d9aa88104711041311cd77ce62d252c3876"
     },
     {
       "name": "game-401873112",
       "url": "https://www.nfl.com/games/broncos-at-jets-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:28.881Z",
+      "checkedAt": "2026-12-27T07:42:54.253Z",
       "status": 200,
-      "bytes": 1209751,
-      "sha256": "f7015a048d69afda41fb5e1c0bd88bf0b8494ab375fae3585eeb0f36fe875502"
+      "bytes": 1211059,
+      "sha256": "735439f2cadd5e400b305de491bda8e39a76affe15def7f05a676ce2c5322dbe"
     },
     {
       "name": "game-401873113",
       "url": "https://www.nfl.com/games/texans-at-commanders-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:28.952Z",
+      "checkedAt": "2026-12-27T07:42:54.713Z",
       "status": 200,
-      "bytes": 1234055,
-      "sha256": "fc68b26cdca76229cd0cc113bc89fb602c6eb262815f738ec8c082a50495a5fc"
+      "bytes": 1235471,
+      "sha256": "e287dff6bb0f6ec7ebda5837d6041675198505037e572e6071d80fee51c873af"
     },
     {
       "name": "game-401873114",
       "url": "https://www.nfl.com/games/colts-at-eagles-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:29.231Z",
+      "checkedAt": "2026-12-27T07:42:56.522Z",
       "status": 200,
-      "bytes": 1164031,
-      "sha256": "e5a1122aa421d4e8a9ad6ab70a807d1acbdc275a4cd64e9a04267ae6a8815dc5"
+      "bytes": 1165281,
+      "sha256": "3db4005dac0d4d758e0909ed7d9f61596442aebfe8f52ef8429596f92a758a48"
     },
     {
       "name": "game-401873115",
       "url": "https://www.nfl.com/games/saints-at-panthers-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:29.563Z",
+      "checkedAt": "2026-12-27T07:42:57.333Z",
       "status": 200,
-      "bytes": 1219127,
-      "sha256": "f8a759630a62379e70e1cf538f4cec746003cfa87cb98ce526aa42808c44a6da"
+      "bytes": 1220476,
+      "sha256": "b9697415e37b904ed602b7c67c6d3c6b985830f89c48bf145226210eca0b1217"
     },
     {
       "name": "game-401873116",
       "url": "https://www.nfl.com/games/buccaneers-at-ravens-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:29.823Z",
+      "checkedAt": "2026-12-27T07:42:57.755Z",
       "status": 200,
-      "bytes": 1223588,
-      "sha256": "65572a8514d39c49615032593d2b1feb87066bf063c0c363accb2b6151c3b98b"
+      "bytes": 1224811,
+      "sha256": "641142fec39e0dd414ba379d892ddc1bd3a5ce9ad3bd03f08c939a9f856dc776"
     },
     {
       "name": "game-401873117",
       "url": "https://www.nfl.com/games/titans-at-lions-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.079Z",
+      "checkedAt": "2026-12-27T07:42:59.445Z",
       "status": 200,
-      "bytes": 1194184,
-      "sha256": "2ad3bd87a3aaa01ad41f32a7883b2dbc9c0db5f7dcd3e207a6c89d0f14c86fb9"
+      "bytes": 1195534,
+      "sha256": "6ed96f23118eba728d2fdbe12c05ab47b835c938ed747f11abba477f35682607"
     },
     {
       "name": "game-401873119",
       "url": "https://www.nfl.com/games/chiefs-at-bengals-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.154Z",
+      "checkedAt": "2026-12-27T07:43:01.315Z",
       "status": 200,
-      "bytes": 1201947,
-      "sha256": "c66dae49a57cb48ff422888891f62cfba0a2efe386df8ffbbd6d2f2c3682a000"
+      "bytes": 1203300,
+      "sha256": "cecb0e8ec812659129c9ff4ec976faf6b8b579973218ac74dbf2f3e7b98d90f7"
     },
     {
       "name": "game-401873118",
       "url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.233Z",
+      "checkedAt": "2026-12-27T07:43:04.078Z",
       "status": 200,
-      "bytes": 1205757,
-      "sha256": "bf16d3e8d0f56b9615a0ef9e8ad1182244c3d1af70acfeff799b3492ed4fc225"
+      "bytes": 1207106,
+      "sha256": "b477d3ac606b44faf5660a8d603f942c48d4a290bd51b408b1bd453eee6f1ba2"
     },
     {
       "name": "game-401873120",
       "url": "https://www.nfl.com/games/rams-at-49ers-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.299Z",
+      "checkedAt": "2026-12-27T07:43:05.172Z",
       "status": 200,
-      "bytes": 1156631,
-      "sha256": "37dd78b0fe4193764ce0e46e3153325157c64535c0dff3bbd30de117e511c0a7"
+      "bytes": 1158033,
+      "sha256": "c08294727984d58a6ec5339b491c6366e5bfaa98cd35b9c173743cc433c2ac8b"
     },
     {
       "name": "game-401873121",
       "url": "https://www.nfl.com/games/giants-at-seahawks-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.649Z",
+      "checkedAt": "2026-12-27T07:43:05.765Z",
       "status": 200,
-      "bytes": 1176528,
-      "sha256": "30d4671b0620671b2d4f8e3daa27e9ef13fe0004a466dd367d3a2c3cd58ba0a3"
+      "bytes": 1177818,
+      "sha256": "79aa92fa2f3e8b0d06d1642532e53c73e75b3b08498c697db75281effdf4f0da"
     },
     {
       "name": "game-401873122",
       "url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.723Z",
+      "checkedAt": "2026-12-27T07:43:06.708Z",
       "status": 200,
-      "bytes": 1237726,
-      "sha256": "833952b258f46c77b7a3921670c5a3688958b661a196df3d645364dd009767fc"
+      "bytes": 1238932,
+      "sha256": "6d777fbbd44707b6d3032ae5b16cd0d421c9d57fc868a9e017db5f1d0d67ea05"
     },
     {
       "name": "game-401873123",
       "url": "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14",
-      "checkedAt": "2026-12-26T08:00:30.793Z",
+      "checkedAt": "2026-12-27T07:43:07.812Z",
       "status": 200,
-      "bytes": 1160067,
-      "sha256": "29bd23a36fc5583eb697e5afb6dc54ab9dd4fe7d766e86ac80ad178e0948ad18"
+      "bytes": 1161337,
+      "sha256": "94e855dd7178f32ea9f520d2fad174f13a6ed56b371784bf7a7de52df0861c6a"
     },
     {
       "name": "game-401873124",
       "url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:30.861Z",
+      "checkedAt": "2026-12-27T07:43:09.017Z",
       "status": 200,
-      "bytes": 1203395,
-      "sha256": "01a7d6cc154d8f3f42d67423dd89c59e4142fa3c73df155ce86eac6985b46720"
+      "bytes": 1204616,
+      "sha256": "4560815f178cc6accc6dff4bfd32df17d6cb7389184d3e6c1fc8b8e6c2d300ab"
     },
     {
       "name": "game-401873125",
       "url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:30.932Z",
+      "checkedAt": "2026-12-27T07:43:10.241Z",
       "status": 200,
-      "bytes": 1181655,
-      "sha256": "75bfaff8a6c80e7e2ea76f513a37ba9cb754deb3b4c529ea2b802902fdeafd27"
+      "bytes": 1182910,
+      "sha256": "eff94105177028ac177a223b69aaa3c893c5a6907222f74eddd025eaa659533c"
     },
     {
       "name": "game-401873126",
       "url": "https://www.nfl.com/games/bears-at-bills-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.004Z",
+      "checkedAt": "2026-12-27T07:43:10.845Z",
       "status": 200,
-      "bytes": 1202295,
-      "sha256": "4c4c1b0cf41286def453cc7f671e2eecdc039369f268aac128635495fe3719bc"
+      "bytes": 1203550,
+      "sha256": "6ba8798c26c76190611bb3293c13743a4bb89b1abf2904f0adc590e86eb32735"
     },
     {
       "name": "game-401873127",
       "url": "https://www.nfl.com/games/falcons-at-commanders-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.072Z",
+      "checkedAt": "2026-12-27T07:43:11.541Z",
       "status": 200,
-      "bytes": 1184417,
-      "sha256": "08b31074b563598c8f6b2ce872b3dc14b9327080becc2f61154178e8661c6052"
+      "bytes": 1186026,
+      "sha256": "aaa44e36c913b8fb63a8732be2597eb863bdb106e7e113e10251caafcef8d764"
     },
     {
       "name": "game-401873128",
       "url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.376Z",
+      "checkedAt": "2026-12-27T07:43:12.173Z",
       "status": 200,
-      "bytes": 1184497,
-      "sha256": "e9ad87a241f93cc6074bc26a00b7d6b0cdeeea87cf9beee43f33f560b5c09c50"
+      "bytes": 1185854,
+      "sha256": "a360f520de827ae24fb49d1a8455eaa013a7431bc259fdd9f1718f9681a5bacb"
     },
     {
       "name": "game-401873129",
       "url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.446Z",
+      "checkedAt": "2026-12-27T07:43:12.935Z",
       "status": 200,
-      "bytes": 1206650,
-      "sha256": "ba898eee4d0997c04acaab03ab9c2e2d03acbece2c9b0b92d264a9a57b815dbf"
+      "bytes": 1207882,
+      "sha256": "91c9c1eb810de4ce200f892812592a841cc1155018b167bf93f2390c6192cd5a"
     },
     {
       "name": "game-401873130",
       "url": "https://www.nfl.com/games/browns-at-giants-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.513Z",
+      "checkedAt": "2026-12-27T07:43:13.822Z",
       "status": 200,
-      "bytes": 1170096,
-      "sha256": "d6b9a94b387215144a00eac9d56887e057a0cf8754c7e1af9eb72177a27bcd71"
+      "bytes": 1171222,
+      "sha256": "825a8fbbd32ac0e0830f8dc1dcc56cfa89e45fadd7d3a40620c12352170aa520"
     },
     {
       "name": "game-401873131",
       "url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.582Z",
+      "checkedAt": "2026-12-27T07:43:14.614Z",
       "status": 200,
-      "bytes": 1134065,
-      "sha256": "839c4d60addce818fc924c5eb855e2b78701216b1b5153049ada83a7aaa7dbbb"
+      "bytes": 1135638,
+      "sha256": "b833650d4bc68bfe71b51e974720b0ca0eb6ff8e997270f68040317c7e6b41a8"
     },
     {
       "name": "game-401873132",
       "url": "https://www.nfl.com/games/jaguars-at-texans-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.651Z",
+      "checkedAt": "2026-12-27T07:43:15.564Z",
       "status": 200,
-      "bytes": 1123805,
-      "sha256": "6d7956faab7378346f98ed590be6fb2d79f63dc030987eb1271a1e572045cad0"
+      "bytes": 1125156,
+      "sha256": "3b80e94079344f42091552b2108066e43c816f8e1e97847b2335e4a3fac414ab"
     },
     {
       "name": "game-401873133",
       "url": "https://www.nfl.com/games/dolphins-at-packers-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.719Z",
+      "checkedAt": "2026-12-27T07:43:16.006Z",
       "status": 200,
-      "bytes": 1128189,
-      "sha256": "8950c48636bb8f8b1e5431b54678780b93a400a102d88354dd439516e4cec383"
+      "bytes": 1129494,
+      "sha256": "e6a669cffbe747d835195d535583f54a376895c25dfa3b684864fcdbaed9ac48"
     },
     {
       "name": "game-401873134",
       "url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:31.786Z",
+      "checkedAt": "2026-12-27T07:43:16.810Z",
       "status": 200,
-      "bytes": 1191407,
-      "sha256": "38c7da6343ff5ff19b4ae25959199f0ab53fea434bfcc1a1e943fc6e95477e5c"
+      "bytes": 1192852,
+      "sha256": "18856531a1e8abc091db999b9a8a3e50ae98753a9d71ab8ca676f9d5d839f218"
     },
     {
       "name": "game-401873135",
       "url": "https://www.nfl.com/games/jets-at-cardinals-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:32.027Z",
+      "checkedAt": "2026-12-27T07:43:17.370Z",
       "status": 200,
-      "bytes": 1175964,
-      "sha256": "8c44d1246f83c1114c2fec6fbbcc5c38cfdc56323d28b465959b053a406fca98"
+      "bytes": 1177314,
+      "sha256": "76cb2e13d142ec0dba98ed0db2b7a6fa3983b12998950f0b1eadb43150305de4"
     },
     {
       "name": "game-401873136",
       "url": "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:32.095Z",
+      "checkedAt": "2026-12-27T07:43:18.190Z",
       "status": 200,
-      "bytes": 1189783,
-      "sha256": "cb3f643e7ff631dc9ed2d3afbb9a3fe17416cf0ae7e4a6f394e4578357a2102c"
+      "bytes": 1191101,
+      "sha256": "4b2d75f5ab1b6bd15843e09c4fd42986582a46c0288b78fbbed82b0d69e6b25c"
     },
     {
       "name": "game-401873137",
       "url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:32.358Z",
+      "checkedAt": "2026-12-27T07:43:18.956Z",
       "status": 200,
-      "bytes": 1201838,
-      "sha256": "e06b23dda2a529fa2383e3548b06c6ca494dfe904b29deba5195f09b979a5d1a"
+      "bytes": 1203231,
+      "sha256": "c4807b4f69d25b62d63c29cd87d7a6f4aa653823b61dbbb4f6eef5e7c8595295"
     },
     {
       "name": "game-401873138",
       "url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:32.627Z",
+      "checkedAt": "2026-12-27T07:43:19.534Z",
       "status": 200,
-      "bytes": 1118362,
-      "sha256": "a673f51905bafdc4f8997c62a86887403679d5bf17b784bed9f7ee66d1f7c479"
+      "bytes": 1119711,
+      "sha256": "51758a2d94da471b47d3bde3c2a2384e9c46d84f7b2e7e87fd0ffeae053e5f22"
     },
     {
       "name": "game-401873139",
       "url": "https://www.nfl.com/games/patriots-at-chiefs-2026-reg-15",
-      "checkedAt": "2026-12-26T08:00:32.693Z",
+      "checkedAt": "2026-12-27T07:43:19.904Z",
       "status": 200,
-      "bytes": 1176413,
-      "sha256": "1ea2f4a8e1f5f254374f7acf537baebce0d12c2f3dda4056cfac9907f995c1d9"
+      "bytes": 1177675,
+      "sha256": "28aebf94df26d4a9fd1511d2773ec24927f153eb3f4007ce0cfc10f4a20019ee"
     },
     {
       "name": "game-401873140",
       "url": "https://www.nfl.com/games/texans-at-eagles-2026-reg-16",
-      "checkedAt": "2026-12-26T08:00:32.727Z",
+      "checkedAt": "2026-12-27T07:43:20.400Z",
       "status": 200,
-      "bytes": 1203211,
-      "sha256": "3e22acc768bbc776144eeee324aafd2f6da26a5f22e9a87b175fc4a967af57ff"
+      "bytes": 1204752,
+      "sha256": "8cb70e1f0be07d907b3fe91b429e0afd604557ac0df048b1f0ed5876f953dc91"
     },
     {
       "name": "game-401873141",
       "url": "https://www.nfl.com/games/packers-at-bears-2026-reg-16",
-      "checkedAt": "2026-12-26T08:00:32.760Z",
+      "checkedAt": "2026-12-27T07:43:20.746Z",
       "status": 200,
-      "bytes": 1163727,
-      "sha256": "07815b0ae170a03ef08f22f433c2fcad12e969ad762abb37413f31fb6d77ca65"
+      "bytes": 1164583,
+      "sha256": "a2dcec414400b0d2438508259f98d1f70709dd4bc44c38333dbaa1af7b6b5feb"
     },
     {
       "name": "game-401873142",
       "url": "https://www.nfl.com/games/bills-at-broncos-2026-reg-16",
-      "checkedAt": "2026-12-26T08:00:32.794Z",
+      "checkedAt": "2026-12-27T07:43:21.147Z",
       "status": 200,
-      "bytes": 1212735,
-      "sha256": "0c2b36774b171a7fe59c6d36aeb34aa69b1cc469d75320d5ffdab3c50a90bada"
+      "bytes": 1221667,
+      "sha256": "5397bc392fcf65ddfe4e31747383dca9e0fa1a04985c82ce957c2acbe620877a"
     },
     {
       "name": "game-401873143",
       "url": "https://www.nfl.com/games/rams-at-seahawks-2026-reg-16",
-      "checkedAt": "2026-12-26T08:00:32.828Z",
+      "checkedAt": "2026-12-27T07:43:21.434Z",
       "status": 200,
-      "bytes": 1154105,
-      "sha256": "d764bf8534aacd6ba0dde87e26398d96989894e700429e4239fe892147ebe688"
+      "bytes": 1168561,
+      "sha256": "6f9486af3178076f555bad7a598095dc577c49a64d96186b3666d09ccb191026"
+    },
+    {
+      "name": "game-401873145",
+      "url": "https://www.nfl.com/games/bengals-at-colts-2026-reg-16",
+      "checkedAt": "2026-12-27T07:43:22.600Z",
+      "status": 200,
+      "bytes": 1239574,
+      "sha256": "d8c36b8e3174c627536ec6efd59602e782f4b88802f22226c9f47207c3077920"
+    },
+    {
+      "name": "game-401873147",
+      "url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
+      "checkedAt": "2026-12-27T07:43:23.704Z",
+      "status": 200,
+      "bytes": 1178879,
+      "sha256": "cbdd2d3b0ec0295caff5eefff0bb71313708d0dea8f93e2baacdd4687afe3ac4"
     }
   ],
   "sourceDiscrepancies": [],
@@ -531,14 +782,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873109"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "vikings-at-patriots-2026-reg-14"
         }
       ]
@@ -568,14 +819,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873110"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "falcons-at-browns-2026-reg-14"
         }
       ]
@@ -605,14 +856,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873111"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "bears-at-dolphins-2026-reg-14"
         }
       ]
@@ -642,14 +893,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873112"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "broncos-at-jets-2026-reg-14"
         }
       ]
@@ -679,14 +930,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873113"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "texans-at-commanders-2026-reg-14"
         }
       ]
@@ -716,14 +967,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873114"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "colts-at-eagles-2026-reg-14"
         }
       ]
@@ -753,14 +1004,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873115"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "saints-at-panthers-2026-reg-14"
         }
       ]
@@ -790,14 +1041,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873116"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "buccaneers-at-ravens-2026-reg-14"
         }
       ]
@@ -827,14 +1078,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873117"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "titans-at-lions-2026-reg-14"
         }
       ]
@@ -864,14 +1115,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873118"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "chargers-at-raiders-2026-reg-14"
         }
       ]
@@ -901,14 +1152,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873119"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "chiefs-at-bengals-2026-reg-14"
         }
       ]
@@ -938,14 +1189,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873120"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "rams-at-49ers-2026-reg-14"
         }
       ]
@@ -975,14 +1226,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873121"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "giants-at-seahawks-2026-reg-14"
         }
       ]
@@ -1012,14 +1263,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873122"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "bills-at-packers-2026-reg-14"
         }
       ]
@@ -1049,14 +1300,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.571Z",
-          "rawSha256": "7e56ae8d485354efa3d85d9874c5c38ddd4aa9a73a798b6784724b681dd37c0c",
+          "checkedAt": "2026-12-27T07:42:41.702Z",
+          "rawSha256": "01175e607c40842d4d848a4bf35ceb71d060c74354007589e35fa824155728ca",
           "record": "401873123"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
-          "checkedAt": "2026-12-26T08:00:27.638Z",
-          "rawSha256": "8f139e581c4cd80a6e6c5166725803c1d589a95ae7921b6c9d456c770bdd030d",
+          "checkedAt": "2026-12-27T07:42:48.473Z",
+          "rawSha256": "0efe1b60fc1876f1da88fdeb5664686da0812f3eb6ff8e5843d010665c2c60bd",
           "record": "steelers-at-jaguars-2026-reg-14"
         }
       ]
@@ -1086,14 +1337,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873124"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "49ers-at-chargers-2026-reg-15"
         }
       ]
@@ -1123,14 +1374,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873125"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "seahawks-at-eagles-2026-reg-15"
         }
       ]
@@ -1160,14 +1411,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873126"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "bears-at-bills-2026-reg-15"
         }
       ]
@@ -1197,14 +1448,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873127"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "falcons-at-commanders-2026-reg-15"
         }
       ]
@@ -1234,14 +1485,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873128"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "ravens-at-steelers-2026-reg-15"
         }
       ]
@@ -1271,14 +1522,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873129"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "bengals-at-panthers-2026-reg-15"
         }
       ]
@@ -1308,14 +1559,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873130"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "browns-at-giants-2026-reg-15"
         }
       ]
@@ -1345,14 +1596,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873131"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "colts-at-titans-2026-reg-15"
         }
       ]
@@ -1382,14 +1633,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873132"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "jaguars-at-texans-2026-reg-15"
         }
       ]
@@ -1419,14 +1670,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873133"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "dolphins-at-packers-2026-reg-15"
         }
       ]
@@ -1456,14 +1707,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873134"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "saints-at-buccaneers-2026-reg-15"
         }
       ]
@@ -1493,14 +1744,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873135"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "jets-at-cardinals-2026-reg-15"
         }
       ]
@@ -1530,14 +1781,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873136"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "cowboys-at-rams-2026-reg-15"
         }
       ]
@@ -1567,14 +1818,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873137"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "broncos-at-raiders-2026-reg-15"
         }
       ]
@@ -1604,14 +1855,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873138"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "lions-at-vikings-2026-reg-15"
         }
       ]
@@ -1641,14 +1892,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.746Z",
-          "rawSha256": "e4253da76260945efe371886ea2cfb11c3402a0ebf406df7c368eae70a45c872",
+          "checkedAt": "2026-12-27T07:42:41.968Z",
+          "rawSha256": "bc228fd721132727d46534c4453bd3b8539d3cef37f1d76f455e826e556a7833",
           "record": "401873139"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
-          "checkedAt": "2026-12-26T08:00:27.695Z",
-          "rawSha256": "c2a54bd018e9d0508bc738f8f30d109ff08b7f015b14fde7fb088e82d0acf6ef",
+          "checkedAt": "2026-12-27T07:42:50.326Z",
+          "rawSha256": "377a5c3efef70b7f7cb335f5048b2cd3f305ea2f466168f91eac06db48db5a75",
           "record": "patriots-at-chiefs-2026-reg-15"
         }
       ]
@@ -1678,14 +1929,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873140"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "texans-at-eagles-2026-reg-16"
         }
       ]
@@ -1715,14 +1966,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873141"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "packers-at-bears-2026-reg-16"
         }
       ]
@@ -1752,14 +2003,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873142"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "bills-at-broncos-2026-reg-16"
         }
       ]
@@ -1789,14 +2040,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873143"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "rams-at-seahawks-2026-reg-16"
         }
       ]
@@ -1823,14 +2074,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873144"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "panthers-at-steelers-2026-reg-16"
         }
       ]
@@ -1845,26 +2096,29 @@
       "networks": [
         "NFL Network"
       ],
-      "status": "scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "final",
+      "awayScore": 41,
+      "homeScore": 23,
       "verifiedFields": [
         "opponents",
         "date",
         "kickoff",
-        "primary_network"
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
       ],
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873145"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "bengals-at-colts-2026-reg-16"
         }
       ]
@@ -1891,14 +2145,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873146"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "buccaneers-at-falcons-2026-reg-16"
         }
       ]
@@ -1913,26 +2167,29 @@
       "networks": [
         "NFL Network"
       ],
-      "status": "scheduled",
-      "awayScore": null,
-      "homeScore": null,
+      "status": "final",
+      "awayScore": 17,
+      "homeScore": 10,
       "verifiedFields": [
         "opponents",
         "date",
         "kickoff",
-        "primary_network"
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
       ],
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873147"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "commanders-at-vikings-2026-reg-16"
         }
       ]
@@ -1959,14 +2216,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873148"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "cardinals-at-saints-2026-reg-16"
         }
       ]
@@ -1993,14 +2250,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873149"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "browns-at-ravens-2026-reg-16"
         }
       ]
@@ -2027,14 +2284,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873150"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "chargers-at-dolphins-2026-reg-16"
         }
       ]
@@ -2061,14 +2318,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873151"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "patriots-at-jets-2026-reg-16"
         }
       ]
@@ -2095,14 +2352,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873152"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "titans-at-raiders-2026-reg-16"
         }
       ]
@@ -2129,14 +2386,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873153"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "49ers-at-chiefs-2026-reg-16"
         }
       ]
@@ -2163,14 +2420,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873154"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "jaguars-at-cowboys-2026-reg-16"
         }
       ]
@@ -2197,14 +2454,14 @@
       "sources": [
         {
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
-          "checkedAt": "2026-12-26T08:00:26.889Z",
-          "rawSha256": "2092732ee1acdfcf3167fedd9dc120409d37af51df660b55f7b23b752a2ca716",
+          "checkedAt": "2026-12-27T07:42:42.413Z",
+          "rawSha256": "9ce13101911d5e6bc162326fd60f8d581038ce6cb603569cf8e2c80b5d3bf7bf",
           "record": "401873155"
         },
         {
           "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
-          "checkedAt": "2026-12-26T08:00:27.746Z",
-          "rawSha256": "4929fce4a175114e9f362ba4dbc854e6c6ea632c6df7223f540d52002cdf6a03",
+          "checkedAt": "2026-12-27T07:42:51.658Z",
+          "rawSha256": "bca77f5ecb085de28fcc4f7c50f999758cfcdf3042f94b70b0558ce82dca5add",
           "record": "giants-at-lions-2026-reg-16"
         }
       ]
