@@ -11,7 +11,7 @@ const editorial = JSON.parse(readFileSync(new URL("../data/content-refresh/curre
 const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: new URL("..", import.meta.url), encoding: "utf8" }).trim();
 const checks = [];
 async function get(path) {
-  const response = await fetchReleaseResponse(new URL(path, base), { version: manifest.sourceAsOf, revision: candidate.publicationId });
+  const response = await fetchReleaseResponse(new URL(path, base), { version: manifest.sourceAsOf, revision: candidate.publicationId, sourceCommit });
   assert.equal(response.status, 200, `${path}: HTTP ${response.status}`);
   assert.equal(response.headers.get("x-content-version"), manifest.sourceAsOf, `${path}: wrong release`);
   assert.equal(response.headers.get("x-content-revision"), candidate.publicationId, `${path}: wrong content revision`);
