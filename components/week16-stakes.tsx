@@ -1,9 +1,28 @@
 import type { GameStatus } from "@/lib/types";
 
 const billsBroncosGameId = "401873142";
+const saturdayRecap = "https://www.nfl.com/news/week-16-saturday-doubleheader-what-we-learned-from-bengals-colts-commanders-vikings";
 
 /** Dated pregame scenarios and narrowly scoped, sourced final notes. */
 export function Week16Stakes({ gameId, status }: { gameId: string; status: GameStatus }) {
+  if (gameId === "401873145" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-cincinnati-result">
+        <h2 id="week16-cincinnati-result">Cincinnati’s Dec. 26 box score</h2>
+        <p>Samaje Perine totaled 166 scrimmage yards and two touchdowns. Joe Burrow threw four touchdown passes. Chase Brown was inactive with an ankle injury.</p>
+        <p><a href={saturdayRecap}>NFL recap</a>{" · "}<a href="https://www.bengals.com/game-day/2026/regular-season/week-16-colts/highlights">Bengals highlights</a></p>
+      </section>
+    );
+  }
+  if (gameId === "401873147" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-washington-result">
+        <h2 id="week16-washington-result">Washington’s Dec. 26 box score</h2>
+        <p>Jayden Daniels completed 13 of 19 passes for 218 yards and one touchdown. Jacory Croskey-Merritt rushed for 128 yards and a touchdown.</p>
+        <p><a href={saturdayRecap}>NFL recap</a>{" · "}<a href="https://www.vikings.com/news/defense-unable-to-pry-football-from-commanders-week-16">Vikings recap</a></p>
+      </section>
+    );
+  }
   if (gameId === "401873143" && status === "final") {
     return (
       <section className="content-section" aria-labelledby="week16-seattle-result">
