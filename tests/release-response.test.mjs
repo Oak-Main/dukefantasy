@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { fetchReleaseResponse } from "../scripts/release-response.mjs";
 
-const response = (version, revision, status = 200) => new Response("body", { status, headers: { "x-content-version": version, "x-content-revision": revision } });
-const expected = { version: "2026-10-23", revision: "checked-candidate", delayMs: 0, wait: async () => {} };
+const sourceCommit = "a".repeat(40);
+const response = (version, revision, status = 200, build = sourceCommit) => new Response("body", { status, headers: { "x-content-version": version, "x-content-revision": revision, "x-source-revision": build } });
+const expected = { sourceCommit, version: "2026-10-23", revision: "checked-candidate", delayMs: 0, wait: async () => {} };
 
 test("release retries reject an excessive or invalid request count before any fetch", async () => {
   let calls = 0;
@@ -45,4 +46,35 @@ test("transport failure is not hidden by revision retries", async () => {
   let calls = 0;
   await assert.rejects(fetchReleaseResponse("https://example.com/", { ...expected, request: async () => { calls++; throw new Error("network unavailable"); } }), /network unavailable/);
   assert.equal(calls, 1);
+});
+
+test("an unchanged dataset waits for the new code to reach the edge", async () => {
+  const previous = response(expected.version, expected.revision, 200, "b".repeat(40));
+  const current = response(expected.version, expected.revision);
+  let calls = 0, waits = 0;
+  const result = await fetchReleaseResponse("https://example.com/", {
+    ...expected, attempts: 2,
+    request: async () => ++calls === 1 ? previous : current,
+    wait: async () => { waits++; },
+  });
+  assert.equal(result, current);
+  assert.equal(previous.bodyUsed, true);
+  assert.equal(calls, 2);
+  assert.equal(waits, 1);
+});
+
+test("stale or absent build headers cannot pass on the final attempt", async () => {
+  for (const missing of [false, true]) {
+    let calls = 0;
+    await assert.rejects(fetchReleaseResponse("https://example.com/", {
+      ...expected, attempts: 2,
+      request: async () => {
+        calls++;
+        const old = response(expected.version, expected.revision, 200, "c".repeat(40));
+        if (missing) old.headers.delete("x-source-revision");
+        return old;
+      },
+    }), /did not converge after 2 requests/);
+    assert.equal(calls, 2);
+  }
 });
