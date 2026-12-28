@@ -18,6 +18,36 @@ interface Week16Notice {
 
 const notices: Week16Notice[] = [
   {
+    gameId: "401873144",
+    matchup: "Panthers at Steelers",
+    date: "2026-12-27",
+    dateLabel: "Dec. 27, 2026",
+    kind: "game-day inactives and postgame quarterback announcement",
+    items: [
+      "Will Howard started Week 16; Drew Allar replaced him during the game. Pittsburgh plans to start Allar in Week 17 against Tennessee.",
+      "Mason Rudolph and Pat Freiermuth were inactive. Cooper Rush was listed as the emergency third quarterback.",
+    ],
+    sources: [
+      { label: "Steelers game-day report", url: "https://www.steelers.com/news/steelers-inactives-for-week-16-vs-carolina" },
+      { label: "NFL Sunday inactives", url: "https://amp.nfl.com/news/nfl-week-16-inactives-players-ruled-out-sunday-2026-season" },
+      { label: "Steelers postgame report", url: "https://www.steelers.com/news/batko-s-quick-6-steelers-vs-panthers" },
+      { label: "NFL quarterback report", url: "https://amp.nfl.com/news/steelers-to-start-qb-drew-allar-in-week-17-vs-titans" },
+    ],
+  },
+  {
+    gameId: "401873154",
+    matchup: "Jaguars at Cowboys",
+    date: "2026-12-27",
+    dateLabel: "Dec. 27, 2026",
+    kind: "verified game participation",
+    items: ["Trevor Lawrence returned and played against Dallas after clearing concussion protocol. His Week 16 participation is confirmed by the postgame report and box score."],
+    sources: [
+      { label: "Jaguars game report", url: "https://www.jaguars.com/news/game-report-2026-week-16-jaguars-30-cowboys-24" },
+      { label: "ESPN box score", url: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873154" },
+    ],
+  },
+
+  {
     gameId: "401873140",
     matchup: "Texans at Eagles",
     date: "2026-12-24",
