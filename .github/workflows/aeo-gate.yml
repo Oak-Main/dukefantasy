@@ -54,6 +54,11 @@ jobs:
             --dist-dir dist-aeo \
             --mode master
 
+      - name: Package and verify exact release-bound Markdown assets
+        run: |
+          node scripts/pack-release-mirrors.mjs
+          node --test --test-concurrency=1 tests/aeo-release-mirrors.test.mjs
+
       - name: Run Gemini Cosine Similarity Gate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

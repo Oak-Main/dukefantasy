@@ -37,6 +37,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install beautifulsoup4 httpx
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
       - name: Check current NFL and ESPN source agreement
@@ -56,6 +60,14 @@ jobs:
           fi
           node scripts/refresh-weekly-edition.mjs "${args[@]}"
       - run: npm run cf:types && npm run dataset:verify:pinned && npm run release:preflight
+      - name: Package and verify exact release-bound Markdown assets
+        run: |
+          node scripts/render-aeo-html.mjs
+          python scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir dist-aeo
+          python scripts/aeo_build_linter.py --config aeo.config.json --dist-dir dist-aeo --mode master
+          node scripts/pack-release-mirrors.mjs
+          node --test --test-concurrency=1 tests/aeo-release-mirrors.test.mjs
+          npx --no-install wrangler deploy --config wrangler.deploy.jsonc --dry-run
       - name: Confirm main still points to the reviewed revision
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,7 +86,11 @@ jobs:
           npx --no-install wrangler deploy --config wrangler.deploy.jsonc
       - name: Verify the live Worker and both custom domains
         run: node scripts/smoke-release.mjs https://dukefantasy.com "$RUNNER_TEMP/live-release.json"
+      - name: Verify exact deployed public Markdown bytes
+        run: node scripts/verify-live-release-mirrors.mjs "$RUNNER_TEMP/live-mirrors.json"
       - uses: actions/upload-artifact@v4
         with:
           name: dukefantasy-live-release
-          path: ${{ runner.temp }}/live-release.json
+          path: |
+            ${{ runner.temp }}/live-release.json
+            ${{ runner.temp }}/live-mirrors.json
