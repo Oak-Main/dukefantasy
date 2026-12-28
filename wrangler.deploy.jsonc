@@ -29,7 +29,6 @@
     }
   ],
   "vars": {
-    "AEO_RELEASE_MIRRORS": "true",
     "DEMO_MODE": "false",
     "DISABLE_LIVE_PROVIDERS": "false",
     "DISABLE_OFFICIAL_POLLS": "false",

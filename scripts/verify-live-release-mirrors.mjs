@@ -7,7 +7,7 @@ const base = new URL("https://dukefantasy.com");
 const manifest = JSON.parse(readFileSync(new URL("../data/content-refresh/current.json", import.meta.url), "utf8"));
 const generated = readFileSync(new URL("../lib/nfl-generated.ts", import.meta.url), "utf8");
 const candidate = JSON.parse(generated.slice(generated.indexOf("export default ") + 15).replace(/;\s*$/, ""));
-const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const sourceCommit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: new URL("..", import.meta.url), encoding: "utf8" }).trim();
 const checks = [];
 for (const {name, sha256: hash} of expectedMirrors()) {
   const paths = name === "llms.txt" ? [["/llms.txt", "GET", false]] : [
@@ -22,10 +22,9 @@ for (const {name, sha256: hash} of expectedMirrors()) {
     assert.equal(res.status, 200, path);
     assert.match(res.headers.get("content-type") || "", /^text\/markdown\b/i, path);
     assert.equal(res.headers.get("x-robots-tag"), "noindex", path);
-    assert.match(res.headers.get("vary") || "", /\bAccept\b/i, path);
-    const bytes = Buffer.from(await res.arrayBuffer());
-    if (method === "HEAD") assert.equal(bytes.length, 0, path);
-    else assert.equal(sha256(bytes), hash, path);
+    assert.match(res.headers.get("vary") || "", /(?:^|,)\s*Accept\s*(?:,|$)/i, path);
+    // Fetch suppresses HEAD bodies; only status and headers are verified for HEAD.
+    if (method !== "HEAD") assert.equal(sha256(Buffer.from(await res.arrayBuffer())), hash, path);
     checks.push({ path, method, negotiate, status: 200, sha256: method === "HEAD" ? null : hash });
   }
 }

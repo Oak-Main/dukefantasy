@@ -1097,8 +1097,13 @@ test("Week 16 Sunday finals, selected box scores, actual clinches and Monday pen
     const html = (await (await fetchRoute("/games/" + id)).text()).replaceAll("<!-- -->", "");
     assert.match(html, /status--final/);
   }
-  const monday = week.find(game => game.id === "401873155");
-  if (monday.status === "scheduled") assert.deepEqual([monday.awayScore, monday.homeScore], [null, null]);
+  const sundayArchive = JSON.parse(readFileSync(new URL("../data/content-refresh/2026-12-28/snapshot.json", import.meta.url), "utf8"));
+  const archivedMonday = sundayArchive.schedule.find(game => game.id === "401873155");
+  assert.deepEqual([archivedMonday.status, archivedMonday.awayScore, archivedMonday.homeScore], ["scheduled", null, null]);
+  if (currentSnapshot().compiledAt === sundayArchive.compiledAt) {
+    const monday = week.find(game => game.id === "401873155");
+    assert.deepEqual([monday.status, monday.awayScore, monday.homeScore], ["scheduled", null, null]);
+  }
   const routes = ["/games/401873144","/games/401873151","/games/401873153","/games/401873154","/games/401873155","/fantasy-desk"];
   const [car,den,kc,jax,det,desk] = await Promise.all(routes.map(async route => (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "")));
   assert.match(car, /lost two fumbles/);

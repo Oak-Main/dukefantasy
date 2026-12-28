@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install beautifulsoup4 httpx
+      - run: python -m pip install --require-hashes --only-binary=:all: -r requirements-aeo.txt
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
       - name: Check current NFL and ESPN source agreement
@@ -62,12 +62,8 @@ jobs:
       - run: npm run cf:types && npm run dataset:verify:pinned && npm run release:preflight
       - name: Package and verify exact release-bound Markdown assets
         run: |
-          node scripts/render-aeo-html.mjs
-          python scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir dist-aeo
-          python scripts/aeo_build_linter.py --config aeo.config.json --dist-dir dist-aeo --mode master
-          node scripts/pack-release-mirrors.mjs
-          node --test --test-concurrency=1 tests/aeo-release-mirrors.test.mjs
-          npx --no-install wrangler deploy --config wrangler.deploy.jsonc --dry-run
+          npm run aeo:release-prepare
+          npx --no-install wrangler deploy --config wrangler.deploy.jsonc --var AEO_RELEASE_MIRRORS:true --dry-run
       - name: Confirm main still points to the reviewed revision
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,7 +79,7 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN"
           node --use-env-proxy scripts/verify-cloudflare-deploy-access.mjs
           npx --no-install wrangler deployments list --config wrangler.deploy.jsonc
-          npx --no-install wrangler deploy --config wrangler.deploy.jsonc
+          npx --no-install wrangler deploy --config wrangler.deploy.jsonc --var AEO_RELEASE_MIRRORS:true
       - name: Verify the live Worker and both custom domains
         run: node scripts/smoke-release.mjs https://dukefantasy.com "$RUNNER_TEMP/live-release.json"
       - name: Verify exact deployed public Markdown bytes

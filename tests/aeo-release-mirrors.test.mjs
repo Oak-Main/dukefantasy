@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { expectedMirrors, sha256 } from "../scripts/pack-release-mirrors.mjs";
 const config = JSON.parse(readFileSync(new URL("../wrangler.deploy.jsonc", import.meta.url), "utf8"));
-assert.equal(config.vars.AEO_RELEASE_MIRRORS, "true");
+assert.equal(config.vars.AEO_RELEASE_MIRRORS, undefined, "unpackaged manual deployments retain the legacy path");
 assert.ok(config.assets.run_worker_first.includes("/_aeo_kv/*"));
 const modulesRoot = fileURLToPath(new URL("../dist/server", import.meta.url));
 const assets = fileURLToPath(new URL("../dist/client/_aeo_kv/release/", import.meta.url));
