@@ -39,7 +39,7 @@ A partial reserve-status update may carry its own `asOf` verification date and a
 
 ## Checks and deployment
 
-`npm run week7:preflight` requires the evidence gate, full `npm run verify`, fresh `dataset:verify`, production dependency audit, Cloudflare types and a Wrangler dry run. `npm run week7:deploy` runs that preflight, deploys the checked build and runs `scripts/smoke-release.mjs` against the public domain. Preserve production flags and all commercial kill switches. No deployment for a source conflict, invalid data, failing test, failed audit, stale evidence or another active writer.
+`npm run week7:preflight` requires the evidence gate, full `npm run verify`, fresh `dataset:verify`, production dependency audit, Cloudflare types and a Wrangler dry run. Before running `npm run week7:deploy`, install the release compiler prerequisites from the repository root with `python -m pip install --require-hashes --only-binary=:all: -r requirements-aeo.txt` in the active Python environment. The command runs that preflight, compiles and packages the release-bound Markdown mirrors, deploys the checked build, and verifies both the public smoke and exact Markdown bytes. Preserve production flags and all commercial kill switches. No deployment for a source conflict, invalid data, failing test, failed audit, stale evidence or another active writer.
 
 Each generated publication has a deterministic content hash in `X-Content-Revision`. Production smoke checks require the exact candidate hash, so an older deployment from the same calendar day cannot pass merely by sharing its date. A build clock does not change this hash or renew module source dates.
 
