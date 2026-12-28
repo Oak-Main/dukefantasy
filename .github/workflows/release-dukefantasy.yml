@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install --require-hashes --only-binary=:all: -r requirements-aeo.txt
+      - run: "python -m pip install --require-hashes --only-binary=:all: -r requirements-aeo.txt"
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
       - name: Check current NFL and ESPN source agreement
