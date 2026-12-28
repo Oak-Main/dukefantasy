@@ -1089,6 +1089,37 @@ test("Week 16 Saturday finals, game-day inactives and later injury designations 
   }
 });
 
+test("Week 16 Sunday finals, selected box scores, actual clinches and Monday pending status", async () => {
+  const week = currentSnapshot().schedule.filter(game => game.week === 16);
+  for (const [id, away, home] of [["401873144",16,6],["401873146",26,9],["401873148",16,41],["401873149",20,23],["401873150",22,20],["401873151",0,34],["401873152",10,16],["401873153",9,20],["401873154",30,24]]) {
+    const game = week.find(g => g.id === id);
+    assert.deepEqual([game.status, game.awayScore, game.homeScore], ["final", away, home]);
+    const html = (await (await fetchRoute("/games/" + id)).text()).replaceAll("<!-- -->", "");
+    assert.match(html, /status--final/);
+  }
+  const sundayArchive = JSON.parse(readFileSync(new URL("../data/content-refresh/2026-12-28/snapshot.json", import.meta.url), "utf8"));
+  const archivedMonday = sundayArchive.schedule.find(game => game.id === "401873155");
+  assert.deepEqual([archivedMonday.status, archivedMonday.awayScore, archivedMonday.homeScore], ["scheduled", null, null]);
+  if (currentSnapshot().compiledAt === sundayArchive.compiledAt) {
+    const monday = week.find(game => game.id === "401873155");
+    assert.deepEqual([monday.status, monday.awayScore, monday.homeScore], ["scheduled", null, null]);
+  }
+  const routes = ["/games/401873144","/games/401873151","/games/401873153","/games/401873154","/games/401873155","/fantasy-desk"];
+  const [car,den,kc,jax,det,desk] = await Promise.all(routes.map(async route => (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "")));
+  assert.match(car, /lost two fumbles/);
+  assert.match(car, /15\.7 non-PPR, 16\.7 half-PPR or 17\.7 full-PPR/);
+  assert.match(car, /Will Howard started Week 16/);
+  assert.match(car, /plans to start Allar against Tennessee in Week 17/);
+  assert.match(den, /Denver clinched a playoff berth/);
+  assert.doesNotMatch(den, /Denver clinched the AFC West/);
+  assert.match(kc, /did not clinch the NFC’s No\. 1 seed/);
+  assert.match(jax, /made all three field goals/);
+  assert.match(jax, /already clinched the AFC South in Week 15/);
+  assert.match(det, /Detroit clinched a playoff berth/);
+  assert.match(det, /Amon-Ra St\. Brown, Lions · Questionable/);
+  assert.match(desk, /Trevor Lawrence returned and played against Dallas/);
+});
+
 test("team pages carry NFL content only, and every sitemap page has its own title and description", async () => {
   const sitemap = await (await fetchRoute("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/<]+([^<]*)<\/loc>/g)].map((match) => match[1] || "/");

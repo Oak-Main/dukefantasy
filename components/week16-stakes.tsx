@@ -5,6 +5,37 @@ const saturdayRecap = "https://www.nfl.com/news/week-16-saturday-doubleheader-wh
 
 /** Dated pregame scenarios and narrowly scoped, sourced final notes. */
 export function Week16Stakes({ gameId, status }: { gameId: string; status: GameStatus }) {
+  if (gameId === "401873144" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-carolina-result">
+        <h2 id="week16-carolina-result">Carolina’s Dec. 27 box score and Pittsburgh quarterback update</h2>
+        <p>Chuba Hubbard carried 27 times for 124 yards and a touchdown, caught two passes for 13 yards and lost two fumbles. His 20th scrimmage touchdown of the season tied DeAngelo Williams’ franchise record.</p>
+        <p>Illustrative scoring: with one point per 10 scrimmage yards, six per scrimmage touchdown and minus two per lost fumble, Hubbard earned 15.7 non-PPR, 16.7 half-PPR or 17.7 full-PPR points. League-specific settings may differ.</p>
+        <p>Will Howard started Week 16 (10 of 26, 116 yards, four interceptions). Drew Allar entered in relief (6 of 7, 62 yards, one interception and a rushing touchdown). Mike McCarthy said Pittsburgh plans to start Allar against Tennessee in Week 17; this does not change the Week 16 starter.</p>
+        <p><a href="https://www.nfl.com/players/chuba-hubbard/stats/logs/">NFL game log</a>{" · "}<a href="https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873144">ESPN box score</a>{" · "}<a href="https://www.panthers.com/news/chuba-hubbard-vows-to-be-better-his-teammates-trust-him-to-do-so">Panthers recap</a>{" · "}<a href="https://www.steelers.com/news/batko-s-quick-6-steelers-vs-panthers">Steelers report</a></p>
+      </section>
+    );
+  }
+  if (gameId === "401873153" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-kansas-city-result">
+        <h2 id="week16-kansas-city-result">Kansas City’s Dec. 27 result</h2>
+        <p>Patrick Mahomes completed 23 of 35 passes for 196 yards, two touchdowns and one interception; five rushes gained zero yards. Kansas City is 10–5 and San Francisco is 13–2. San Francisco has won its division but did not clinch the NFC’s No. 1 seed in Week 16.</p>
+        <p><a href="https://www.nfl.com/players/patrick-mahomes/stats/logs/">NFL game log</a>{" · "}<a href="https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873153">ESPN box score</a>{" · "}<a href="https://media.nfl.com/football-information/2026/playoff-scenarios/week-16-playoff-scenarios">NFL scenarios</a></p>
+      </section>
+    );
+  }
+  if (gameId === "401873154" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-jacksonville-result">
+        <h2 id="week16-jacksonville-result">Jacksonville’s Dec. 27 box score</h2>
+        <p>Trevor Lawrence returned and completed 12 of 24 passes for 141 yards, two touchdowns and one interception. He also rushed four times for 20 yards. Cam Little made all three field goals (each from at least 50 yards) and all three extra points.</p>
+        <p>With five fantasy points per made 50-plus-yard field goal and one per extra point, Little’s illustrative total is 18 points; league settings can differ. Jacksonville is 11–4 and had already clinched the AFC South in Week 15.</p>
+        <p><a href="https://www.jaguars.com/news/game-report-2026-week-16-jaguars-30-cowboys-24">Jaguars recap</a>{" · "}<a href="https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873154">ESPN box score</a>{" · "}<a href="https://www.nfl.com/players/cam-little/stats/logs/">NFL kicking log</a></p>
+      </section>
+    );
+  }
+
   if (gameId === "401873145" && status === "final") {
     return (
       <section className="content-section" aria-labelledby="week16-cincinnati-result">

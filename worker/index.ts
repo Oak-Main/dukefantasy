@@ -17,6 +17,7 @@ interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   AEO_MD_KV?: AeoKvStore;
+  AEO_RELEASE_MIRRORS?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {

@@ -37,6 +37,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: "python -m pip install --require-hashes --only-binary=:all: -r requirements-aeo.txt"
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
       - name: Check current NFL and ESPN source agreement
@@ -56,6 +60,10 @@ jobs:
           fi
           node scripts/refresh-weekly-edition.mjs "${args[@]}"
       - run: npm run cf:types && npm run dataset:verify:pinned && npm run release:preflight
+      - name: Package and verify exact release-bound Markdown assets
+        run: |
+          npm run aeo:release-prepare
+          npx --no-install wrangler deploy --config wrangler.deploy.jsonc --var AEO_RELEASE_MIRRORS:true --dry-run
       - name: Confirm main still points to the reviewed revision
         env:
           GH_TOKEN: ${{ github.token }}
@@ -71,10 +79,14 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN"
           node --use-env-proxy scripts/verify-cloudflare-deploy-access.mjs
           npx --no-install wrangler deployments list --config wrangler.deploy.jsonc
-          npx --no-install wrangler deploy --config wrangler.deploy.jsonc
+          npx --no-install wrangler deploy --config wrangler.deploy.jsonc --var AEO_RELEASE_MIRRORS:true
       - name: Verify the live Worker and both custom domains
         run: node scripts/smoke-release.mjs https://dukefantasy.com "$RUNNER_TEMP/live-release.json"
+      - name: Verify exact deployed public Markdown bytes
+        run: node scripts/verify-live-release-mirrors.mjs "$RUNNER_TEMP/live-mirrors.json"
       - uses: actions/upload-artifact@v4
         with:
           name: dukefantasy-live-release
-          path: ${{ runner.temp }}/live-release.json
+          path: |
+            ${{ runner.temp }}/live-release.json
+            ${{ runner.temp }}/live-mirrors.json

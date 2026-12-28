@@ -3,8 +3,8 @@
  *
  * Enforces Strict Zero-Telemetry Mode (no AEO_DB binding, HTTP 405 on /_aeo/attribution,
  * zero GA4 or D1 telemetry writes). Serves /llms.txt, /*.md, /aeo/*.md, and RFC 9110
- * quality-aware Accept: text/markdown from AEO_MD_KV (with optional ASSETS /_aeo_kv/
- * fallback) and appends Link alternate Markdown + Vary: Accept on compiled HTML routes.
+ * quality-aware Accept: text/markdown from release-bound ASSETS on compiled routes.
+ * Legacy KV and asset fallback remains for non-release paths and local compatibility.
  */
 
 export interface AeoKvStore {
@@ -18,6 +18,7 @@ export interface AeoAssetsFetcher {
 export interface AeoEnv {
   ASSETS?: AeoAssetsFetcher;
   AEO_MD_KV?: AeoKvStore;
+  AEO_RELEASE_MIRRORS?: string;
 }
 
 export const CANONICAL_HOST = "dukefantasy.com";
@@ -106,12 +107,34 @@ function resolveRequestHost(request: Request, url: URL): string {
   return candidate.replace(/:\d+$/, "");
 }
 
+function releaseAssetPath(path: string): string | null {
+  const canonical = path.startsWith("/aeo/") ? path.slice(4) : path;
+  if (canonical === "/llms.txt" || [...MIRRORED_HTML_ROUTES].some(route => canonicalMdPathFor(route) === canonical)) {
+    return "/_aeo_kv/release" + canonical;
+  }
+  return null;
+}
+
 async function lookupMarkdownMirror(
   env: AeoEnv,
   host: string,
   lookupPath: string,
   assetOrigin: string,
 ): Promise<string | null> {
+  // The release workflow packages these exact mirrors alongside the Worker.
+  // Never fall back to a stale shared KV value for a compiled release route.
+  const packagedPath = releaseAssetPath(lookupPath);
+  if (env.AEO_RELEASE_MIRRORS === "true" && packagedPath) {
+    if (!env.ASSETS) return null;
+    try {
+      const res = await env.ASSETS.fetch(new Request(new URL(packagedPath, assetOrigin), { method: "GET" }));
+      if (!res.ok || (res.headers.get("Content-Type") || "").toLowerCase().includes("text/html")) return null;
+      const body = await res.text();
+      return body.trim() ? body : null;
+    } catch {
+      return null;
+    }
+  }
   if (env.AEO_MD_KV) {
     const candidates = new Set<string>();
     const hosts = [host.toLowerCase(), normalizeHost(host), CANONICAL_HOST];
@@ -185,6 +208,11 @@ export async function handleAeoRequest(
   const url = new URL(request.url);
   const host = resolveRequestHost(request, url);
 
+  // Internal build assets must only be reached via the ASSETS binding.
+  if (url.pathname === "/_aeo_kv" || url.pathname.startsWith("/_aeo_kv/")) {
+    return new Response(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
+
   // Strict Zero-Telemetry Mode: refuse all attribution telemetry writes with HTTP 405.
   if (url.pathname === "/_aeo/attribution") {
     return new Response(null, {
@@ -237,6 +265,9 @@ export async function handleAeoRequest(
       const content = await lookupMarkdownMirror(env, host, lookupPath, url.origin);
       if (content !== null) {
         return markdownResponse(request.method, content);
+      }
+      if (env.AEO_RELEASE_MIRRORS === "true" && releaseAssetPath(lookupPath)) {
+        return new Response(null, { status: 503, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", Vary: "Accept" } });
       }
     }
 

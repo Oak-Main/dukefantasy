@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-28",
   "fetchedAt": null,
   "week": 16,
   "byes": [],
@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-27T07:43:23.803Z",
+  "compiledAt": "2026-12-28T10:57:48.210Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7884,9 +7884,9 @@
   ],
   "moduleSources": {
     "schedule": {
-      "sourceAsOf": "2026-12-26",
-      "fetchedAt": "2026-12-27T07:43:23.803Z",
-      "compiledAt": "2026-12-27T07:43:23.803Z"
+      "sourceAsOf": "2026-12-28",
+      "fetchedAt": "2026-12-28T10:57:48.210Z",
+      "compiledAt": "2026-12-28T10:57:48.210Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -10238,6 +10238,22 @@
       "sources": [
         "https://www.nfl.com/news/bears-lions-clinch-playoff-berths-packers-loss",
         "https://www.detroitlions.com/news/lions-clinch-playoff-spot-ahead-of-mnf"
+      ]
+    },
+    {
+      "teamSlug": "denver-broncos",
+      "week": 16,
+      "kind": "playoff_berth",
+      "heading": "Denver clinched a playoff berth",
+      "detail": "New England’s 34–0 loss to the Jets secured Denver’s postseason berth. Denver is 11–4; Kansas City is 10–5 after its Sunday win. The AFC West remains undecided.",
+      "confirmedAt": "2026-12-28T10:57:48.210Z",
+      "triggerGameIds": [
+        "401873151"
+      ],
+      "officialSource": "https://www.nfl.com/news/broncos-clinch-playoff-berth",
+      "sources": [
+        "https://www.nfl.com/news/broncos-clinch-playoff-berth",
+        "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/the-broncos-have-clinched-a-playoff-spot"
       ]
     }
   ]
