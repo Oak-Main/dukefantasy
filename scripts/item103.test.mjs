@@ -20,3 +20,22 @@ test("both supplemental endpoints deny before fetch on every retry", async t => 
   }
   assert.equal(network.mock.callCount(), 0);
 });
+
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { materializeVerifiedSnapshot } from "./verified-snapshot.mjs";
+test("unverified evidence cannot become a public edition or trigger refreshes", () => {
+  assert.throws(()=>materializeVerifiedSnapshot(null), /Item 103: mixed NFL edition unavailable/);
+  for (const name of ["verify-nfl-dataset.mjs","refresh-logos.mjs"]) {
+    const script=fileURLToPath(new URL(name,import.meta.url));
+    const result=spawnSync(process.execPath,["--input-type=module","-e",
+      "globalThis.fetch=()=>process.exit(70);await import("+JSON.stringify(new URL(name,import.meta.url).href)+")","--",script,"--force"],{encoding:"utf8"});
+    assert.equal(result.status,69,result.stderr);
+    assert.match(result.stderr,/unavailable/);
+  }
+  for(const name of ["broadcast/use-live-scoreboard.ts","live-injury-board.tsx"]){
+    const code=readFileSync(new URL("../components/"+name,import.meta.url),"utf8");
+    assert.doesNotMatch(code,/createLiveScoreboardStore|fetch\(|ESPN_PAGE/);
+  }
+});

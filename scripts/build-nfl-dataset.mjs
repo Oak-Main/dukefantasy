@@ -222,6 +222,9 @@ for (const et of espnTeams) {
   const logoHref = et.logos?.find((l) => l.rel?.includes("full") || l.rel?.includes("default"))?.href ?? et.logos?.[0]?.href;
   if (!logoHref) continue;
   try {
+    if (/(^|\.)espn(?:cdn)?\.com$/i.test(new URL(logoHref).hostname)) {
+      throw new Error("Item 103: ESPN artwork unavailable");
+    }
     const res = await fetch(logoHref);
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > 1000) {

@@ -1,13 +1,13 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { type LiveInjuryEntry, type LiveInjuryResponse, type LiveInjuryStatus, keyInjuries, teamInjuries } from "@/lib/injury-list";
 import type { CardGame } from "@/lib/types";
 import { useLiveScoreboard } from "./broadcast/use-live-scoreboard";
 import type { LivePatchMap } from "@/lib/live-scoreboard";
 import { useSite, useTeamFor } from "./site-context";
 
-const ESPN_PAGE = "https://www.espn.com/nfl/injuries";
+
 
 const PILL: Record<LiveInjuryStatus, string> = {
   IR: "inj-pill--ir",
@@ -52,34 +52,22 @@ function TeamList({ teamSlug, entries, fantasyOnly }: { teamSlug: string; entrie
   );
 }
 
-function useInjuryFeed(enabled: boolean) {
-  const [feed, setFeed] = useState<LiveInjuryResponse | null>(null);
-  useEffect(() => {
-    if (!enabled) return;
-    const controller = new AbortController();
-    fetch("/api/injuries", { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then((body: LiveInjuryResponse) => setFeed(body))
-      .catch(() => {
-        if (!controller.signal.aborted) setFeed({ checkedAt: null, degraded: true, entries: [] });
-      });
-    return () => controller.abort();
-  }, [enabled]);
-  return feed;
+function useInjuryFeed(enabled: boolean): LiveInjuryResponse | null {
+  return enabled ? {checkedAt:null,degraded:true,entries:[]} : null;
 }
 
 function SourceLine({ feed, children }: { feed: LiveInjuryResponse | null; children?: ReactNode }) {
   return (
     <>
       <p>
-        Source: <a href={ESPN_PAGE}>ESPN’s injury list</a> only, not confirmed by a second source.
+        Supplemental injury updates are unavailable.
         {feed?.checkedAt ? <> Last checked <time dateTime={feed.checkedAt}>{clock.format(new Date(feed.checkedAt))} ET</time>.</> : null}
         {children}
         {" "}Teams name inactive players about 90 minutes before kickoff.
       </p>
       <div aria-live="polite">
         {!feed ? <p>Loading current statuses.</p> : null}
-        {feed?.degraded ? <p>Current statuses could not be loaded. Check <a href={ESPN_PAGE}>ESPN’s injury list</a> or your team’s report.</p> : null}
+        {feed?.degraded ? <p>Check the team’s official availability report.</p> : null}
       </div>
     </>
   );

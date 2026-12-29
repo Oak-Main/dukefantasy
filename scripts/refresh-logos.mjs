@@ -20,6 +20,10 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const force = process.argv.includes("--force");
 const sources = JSON.parse(readFileSync(join(root, "scripts/logo-sources.json"), "utf8"));
 
+if (Object.entries(sources).some(([slug,row]) => slug !== "#" && /(^|\.)espn(?:cdn)?\.com$/i.test(new URL(row.url).hostname))) {
+  console.error("Item 103: ESPN artwork refresh unavailable, including forced refresh");
+  process.exit(69);
+}
 let ok = 0;
 let missing = 0;
 let differing = 0;
