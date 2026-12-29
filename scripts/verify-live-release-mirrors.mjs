@@ -28,7 +28,12 @@ for (const {name, sha256: hash} of expectedMirrors()) {
     checks.push({ path, method, negotiate, status: 200, sha256: method === "HEAD" ? null : hash });
   }
 }
-const internal = await fetch(new URL("/_aeo_kv/release/index.md", base), { redirect: "manual", signal: AbortSignal.timeout(30000) });
+// The hidden 404 can converge after the public mirrors. Give its exact-release
+// headers up to 16 requests with six-second spacing (90 seconds of waiting).
+const internal = await fetchReleaseResponse(new URL("/_aeo_kv/release/index.md", base), {
+  version: manifest.sourceAsOf, revision: candidate.publicationId, sourceCommit,
+  expectedStatus: 404, delayMs: 6_000,
+});
 assert.equal(internal.status, 404, "internal asset is not directly accessible");
 assert.equal(internal.headers.get("x-robots-tag"), "noindex");
 assert.equal(internal.headers.get("x-source-revision"), sourceCommit);

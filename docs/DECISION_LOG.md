@@ -480,6 +480,8 @@ The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one
 
 - 2026-12-29. The standard two-publisher refresh closes Week 16 with Detroit's 17–10 final and advances to Week 17. The December 28 snapshot is retained. Both clubs' complete Monday inactives enter the Week 16 game and injury archive; reported Week 17 health updates appear on their own fixture, injury and Fantasy Desk views. Detroit and Chicago retain their confirmed playoff berths, while the NFC North and East remain open at the Week 16 cutoff. The existing Home and Fantasy Desk Markdown mirrors carry the same dated results and viewing guidance, with explicit citation-row links retained by the compiler.
 
+- 2026-12-29. Production release run 52538536747 initially failed when the hidden 404 still reported the preceding source revision, then passed independent readback and the exact-release retry. Reuse the existing bounded release-response helper for the expected hidden 404, with six-second spacing to allow up to 90 seconds of waiting after the first request. Require the exact content date, publication and source revision together before accepting the response, retain the 404/noindex assertions, and surface unexpected HTTP and transport failures immediately.
+
 ### 2026-12-29 · Item 103
 
 Disable supplemental responses and block ESPN requests in current dataset builders before retry. Keep release on hold until bundled, static and historical outputs have source parity and a safe rollback.

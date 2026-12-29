@@ -278,6 +278,8 @@ Acceptance evidence. `npm run verify` exits 0 on this change: typecheck, lint (6
 
 - 2026-12-29. `data/content-refresh/2026-12-29` closes Week 16 and publishes verified Week 17 fixtures through the standard edition engine. `components/week16-stakes.tsx`, the archived inactive lists, and `components/week17-availability.tsx` retain dated factual distinctions. Rendered tests check the 16/0 scoreboard, both complete inactive lists, and scoped upcoming statuses. The release-bound Markdown tests check the updated Home and Week 17 Fantasy Desk guide text.
 
+- 2026-12-29. The release-bound Markdown verifier checks the hidden asset's expected HTTP 404 against the same exact content date, publication and source revision as the public mirrors. `scripts/release-response.mjs` and `scripts/verify-live-release-mirrors.mjs` apply bounded convergence while preserving the 404/noindex gate. `tests/release-response.test.mjs` covers transient stale headers, persistent mismatches and unexpected HTTP statuses. `tests/aeo-release-mirrors.test.mjs` verifies the hidden route's identity headers against the built Worker's public mirror.
+
 ### 2026-12-29 · Item 103
 
 The supplemental scoreboard and injury endpoints must withhold all provider results, including stale data and image fields. Run node --test scripts/item103.test.mjs on Node 24.

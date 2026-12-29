@@ -52,7 +52,13 @@ test("release-bound canonical, alias, negotiation and HEAD mirror bytes override
   }
   const internal = await request("/_aeo_kv/release/index.md");
   assert.equal(internal.status, 404); assert.equal(internal.headers.get("x-robots-tag"), "noindex");
-  const homeMarkdown = await (await request("/index.md")).text();
+  const homeResponse = await request("/index.md");
+  for (const header of ["x-content-version", "x-content-revision", "x-source-revision"]) {
+    const expected = homeResponse.headers.get(header);
+    assert.ok(expected, header);
+    assert.equal(internal.headers.get(header), expected, header);
+  }
+  const homeMarkdown = await homeResponse.text();
   assert.match(homeMarkdown, /Detroit defeated the New York Giants 17–10/);
   assert.ok(homeMarkdown.includes("[Week 16 score archive](https://dukefantasy.com/scores?week=16)"));
   const editorial = JSON.parse(readFileSync(new URL("../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
