@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import {fileURLToPath} from "node:url";
+const guard=fileURLToPath(new URL("check-editorial-artifact.mjs",import.meta.url));
+const seal=new URL("../dist/item103-editorial-release.json",import.meta.url);
+assert.equal(existsSync(seal),false,"Fresh build must not be pre-sealed");
+const result=spawnSync(process.execPath,[guard],{encoding:"utf8"});
+assert.notEqual(result.status,0);
+assert.match(result.stderr,/No sealed independent editorial build/);
+console.log("PASS unsealed editorial build refused");

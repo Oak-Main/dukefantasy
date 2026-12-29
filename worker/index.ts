@@ -112,12 +112,12 @@ const worker = {
     if (normalized === "/_aeo_kv" || normalized?.startsWith("/_aeo_kv/")) return secureResponse(new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}}),url,launchReady);
     const mirrorRoute = normalized?.replace(/^\/aeo\//,"/").replace(/\.md$/,"");
     const isMirror = normalized?.endsWith(".md") && editorialMirrors.has(mirrorRoute === "/index" ? "/" : mirrorRoute ?? "");
-    const isAsset = normalized && !normalized.includes("..") && (/^\/(?:assets|_next\/static)\/[A-Za-z0-9._/-]+\.(?:js|css|woff2?)$/.test(normalized) || ["/favicon.ico","/icon.png","/robots.txt","/sitemap.xml","/ads.txt","/llms.txt","/.well-known/security.txt"].includes(normalized));
+    const isStatic = normalized && !normalized.includes("..") && (/^\/(?:assets|_next\/static)\/[A-Za-z0-9._/-]+\.(?:js|css|woff2?)$/.test(normalized) || ["/favicon.ico","/icon.png","/ads.txt","/.well-known/security.txt","/16dca2ec6b26e82cb0317e33085e0bc4.txt","/d390aee0a606d453b3585684871efd3e.txt"].includes(normalized));
     if (normalized === "/api/nfl-scoreboard" || normalized === "/api/injuries") {
       const denied = await (normalized === "/api/nfl-scoreboard" ? denyScores() : denyInjuries());
       return secureResponse(request.method === "HEAD" ? new Response(null,denied) : denied,url,launchReady);
     }
-    if (!normalized || !(editorialRoutes.has(normalized) || isMirror || isAsset || ["/admin","/api/health",ANALYTICS_CHOICE_PATH,"/_aeo/attribution"].includes(normalized))) {
+    if (!normalized || !(editorialRoutes.has(normalized) || isMirror || isStatic || ["/robots.txt","/sitemap.xml","/llms.txt"].includes(normalized) || ["/admin","/api/health",ANALYTICS_CHOICE_PATH,"/_aeo/attribution"].includes(normalized))) {
       const response = editorialDenied(normalized);
       return secureResponse(request.method==="HEAD"?new Response(null,response):response,url,launchReady);
     }
@@ -165,6 +165,11 @@ const worker = {
       return secureResponse(await handleAnalyticsChoice(request), url, launchReady);
     }
 
+    if (isStatic) {
+      if (request.method !== "GET" && request.method !== "HEAD") return secureResponse(new Response(null,{status:405,headers:{"Cache-Control":"no-store","Allow":"GET, HEAD"}}),url,launchReady);
+      const asset = await env.ASSETS.fetch(request);
+      return secureResponse(asset,url,launchReady);
+    }
     const aeoResponse = await handleAeoRequest(request, env);
     if (aeoResponse) {
       return secureResponse(aeoResponse, url, launchReady);
@@ -172,6 +177,7 @@ const worker = {
 
     const response = await handler.fetch(stripSpoofableAuthHeaders(request), env, ctx);
     const decorated = decorateHtmlResponse(request, response);
+    if (decorated.headers.get("content-type")?.includes("text/html")) { decorated.headers.set("Cache-Control","no-store"); decorated.headers.set("CDN-Cache-Control","no-store"); }
     return secureResponse(decorated, url, launchReady);
   },
 };

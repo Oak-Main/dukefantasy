@@ -38,11 +38,13 @@ try{
    await route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:Buffer.from(await res.arrayBuffer())});
   });
   const page=await context.newPage();
+  page.on("response",res=>{if(/\.(css|js)(\?|$)/.test(res.url())&&res.status()>=400)console.error("asset failed",res.status(),new URL(res.url()).pathname)});
   for(const path of allowed){
    const res=await page.goto(origin+path,{waitUntil:"domcontentloaded"});assert.equal(res.status(),200,path);
    assert.match(res.headers()["x-robots-tag"],/noindex/);
    assert.equal(await page.locator("h1").count(),1,path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,path);
+   for(const href of await page.locator("nav a").evaluateAll(els=>els.map(e=>e.getAttribute("href"))))assert.ok(allowed.includes(href),path+" internal navigation "+href);
    assert.doesNotMatch(await page.content(),/SportsEvent|SportsTeam|STALE_PROTECTED|Detroit defeated the New York Giants 17-10/);
    for(const schema of await page.locator('script[type="application/ld+json"]').allTextContents()){const data=JSON.parse(schema);assert.equal(data["@type"],"Organization")}
   }
@@ -52,8 +54,9 @@ try{
    assert.doesNotMatch(await page.content(),/STALE_PROTECTED|SportsEvent|Detroit defeated the New York Giants 17-10/);
   }
   await page.goto(origin+"/fantasy-desk",{waitUntil:"domcontentloaded"});
+  assert.equal(await page.locator("body").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(7, 12, 20)","editorial stylesheet loaded");
   const results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
-  assert.deepEqual(results.violations.map(v=>({id:v.id,impact:v.impact})),[],name+" independent page accessibility");
+  assert.deepEqual(results.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[],name+" independent page accessibility");
   console.log(name,allowed.length,"allowed,",denied.length,"denied, axe PASS");
   await context.close();
  }
