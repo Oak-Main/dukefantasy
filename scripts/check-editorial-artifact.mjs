@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readdirSync,readFileSync,writeFileSync,existsSync} from "node:fs";
+import {join,relative,resolve} from "node:path";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {requireEditorialSource} from "./check-editorial-source.mjs";
+const root=resolve(fileURLToPath(new URL("..",import.meta.url)));
+const dist=join(root,"dist"), receipt=join(dist,"item103-editorial-release.json");
+const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8"}).trim();
+const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
+const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>{assert.ok(!e.isSymbolicLink(),"Unexpected symlink");return e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]});
+requireEditorialSource();
+const commit=git("rev-parse","HEAD");
+assert.equal(git("status","--porcelain","--untracked-files=normal"),"","Release requires exact clean tree");
+const files=[...walk(join(dist,"server")),...walk(join(dist,"client"))].sort();
+const paths=files.map(f=>relative(dist,f).replaceAll(String.fromCharCode(92),"/"));
+assert.ok(!paths.some(p=>/rights-hold|nfl-history|(^|\/)logos\/|(^|\/)dfs\.md$/i.test(p)),"Mixed/public historical artifact");
+const js=files.filter(f=>f.endsWith(".js")).map(f=>readFileSync(f,"utf8")).join("\n");
+assert.ok(js.includes(commit)&&js.includes("item103-editorial-1"),"Built Worker does not match current safe revision");
+assert.ok(!/Detroit defeated the New York Giants 17-10|STALE_PROTECTED/.test(js),"Historical dataset in bundle");
+const mirrorNames=["about.md","data-sources.md","fantasy-desk.md","index.md","llms.txt","methodology.md"];
+assert.deepEqual(readdirSync(join(dist,"client","_aeo_kv","release")).sort(),mirrorNames);
+const manifest={commit,tree:git("rev-parse","HEAD^{tree}"),revision:"item103-editorial-1",files:Object.fromEntries(paths.map((p,i)=>[p,sha(readFileSync(files[i]))]))};
+if(process.argv.includes("--seal")) writeFileSync(receipt,JSON.stringify(manifest));
+else {
+  assert.ok(existsSync(receipt),"No sealed independent editorial build; mixed or stale artifacts cannot deploy");
+  assert.deepEqual(JSON.parse(readFileSync(receipt,"utf8")),manifest,"Artifact changed after exact editorial acceptance");
+}
+console.log("Item 103 editorial artifact",commit,manifest.tree,files.length,"files");

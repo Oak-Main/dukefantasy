@@ -277,3 +277,15 @@ Acceptance evidence. `npm run verify` exits 0 on this change: typecheck, lint (6
 - 2026-12-23. Week 16 team notices are data-driven and dated per card on exact matchups, the injury desk and the Fantasy Desk. Rendered HTML tests cover the Eagles, Packers and Bears cards, the Monday simulcast label and the pregame-only clinching scenarios.
 
 - 2026-12-29. `data/content-refresh/2026-12-29` closes Week 16 and publishes verified Week 17 fixtures through the standard edition engine. `components/week16-stakes.tsx`, the archived inactive lists, and `components/week17-availability.tsx` retain dated factual distinctions. Rendered tests check the 16/0 scoreboard, both complete inactive lists, and scoped upcoming statuses. The release-bound Markdown tests check the updated Home and Week 17 Fantasy Desk guide text.
+
+- 2026-12-29. The release-bound Markdown verifier checks the hidden asset's expected HTTP 404 against the same exact content date, publication and source revision as the public mirrors. `scripts/release-response.mjs` and `scripts/verify-live-release-mirrors.mjs` apply bounded convergence while preserving the 404/noindex gate. `tests/release-response.test.mjs` covers transient stale headers, persistent mismatches and unexpected HTTP statuses. `tests/aeo-release-mirrors.test.mjs` verifies the hidden route's identity headers against the built Worker's public mirror.
+
+### 2026-12-29 · Item 103
+
+The supplemental scoreboard and injury endpoints must withhold all provider results, including stale data and image fields. Run node --test scripts/item103.test.mjs on Node 24.
+
+The weekly acceptance workflow now checks isolated history, denied API retries, refused refreshes and blocked direct imports before building. The normal full release checks remain mandatory. No approval for publication, old assets, mirrors, caches or rollback is implied.
+
+The December 29 Week 17 snapshot from #174 remains available for pinned private checks. Both mixed-edition CLIs stop before reading game-day submissions or contacting providers. A build that separates independently publishable pages is still required. Do not release this interim hold as a whole-site outage.
+
+Direct Wrangler deployment must pass the same edition check as the build. Only packaged release mirrors are eligible. Missing and failed packages cannot fall back to shared KV or unversioned files.

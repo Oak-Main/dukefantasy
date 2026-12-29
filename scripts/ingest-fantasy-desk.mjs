@@ -1,3 +1,6 @@
+// Item 103: stop before input, acquisition or mixed-edition publication.
+console.error("Item 103: mixed edition unavailable pending data permission.");
+process.exit(69);
 /**
  * Ingests the weekly fantasy-desk research JSON (research prompts 11-14) into
  * the editorial layer. Mirrors ingest-injury-research.mjs: inbox scan, loud

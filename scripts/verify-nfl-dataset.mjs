@@ -1,5 +1,5 @@
 /**
- * Cross-source verification of the baked NFL snapshot (lib/nfl-generated.ts).
+ * Cross-source verification of the baked NFL snapshot (data/rights-hold/nfl-history.ts).
  *
  * The unit tests prove the snapshot is internally consistent and offline;
  * this script proves it still agrees with ESPN itself:
@@ -23,7 +23,11 @@ const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 const STANDINGS = "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&level=3";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-const source = readFileSync(`${root}lib/nfl-generated.ts`, "utf8");
+if (!process.argv.includes("--evidence")) {
+  console.error("Item 103: live scoreboard verification unavailable. Pinned evidence is historical only.");
+  process.exit(69);
+}
+const source = readFileSync(`${root}data/rights-hold/nfl-history.ts`, "utf8");
 const snapshot = JSON.parse(source.slice(source.indexOf("export default ") + "export default ".length).replace(/;\s*$/, ""));
 const evidenceFlag = process.argv.indexOf("--evidence");
 const evidence = evidenceFlag < 0 ? null : JSON.parse(readFileSync(process.argv[evidenceFlag + 1], "utf8"));
@@ -36,7 +40,7 @@ if (evidence) {
     if (pinned.has(row.url) || !/^https:\/\/site\.(api|web\.api)\.espn\.com\//.test(row.url) || expectedDigest !== row.documentSha256 || !isEvidenceTimestamp(row.checkedAt) || Date.parse(row.checkedAt) > Date.parse(evidence.cutoffUtc)) throw new Error("Invalid, duplicate or mismatched pinned ESPN response");
     pinned.set(row.url, row.document);
   }
-  console.log(`PINNED ESPN extraction at ${evidence.cutoffUtc}; historical reproducibility only. A fresh live comparison remains mandatory before deployment.`);
+  console.log(`PINNED ESPN extraction at ${evidence.cutoffUtc}; historical reproducibility only. Publication remains unavailable pending verified source rights.`);
 }
 
 const failures = [];
@@ -48,9 +52,7 @@ async function getJson(url) {
     if (!pinned.has(url)) throw new Error(`Pinned evidence lacks ${url}; no silent network fallback`);
     return pinned.get(url);
   }
-  const res = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+  throw new Error("Item 103: missing historical evidence, no live fallback");
 }
 
 // 1. Kickoff labels against ESPN's own text -------------------------------

@@ -1,14 +1,13 @@
-/**
- * Builds the NFL dataset for DukeFantasy from ESPN's free public API.
- * Unlike CFBApex (build-time frozen), this runs at BUILD time but the
- * Worker fetches live scoreboard data at REQUEST time for real-time scores.
- *
- * Run: node scripts/build-nfl-dataset.mjs
- */
+// Historical mixed-source builder. Disabled for both pinned publication and live refresh.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { materializeVerifiedSnapshot } from "./verified-snapshot.mjs";
+
+// This CLI builds only the mixed NFL edition. Refuse before reading game-day
+// inputs, opening a socket, creating a staging directory or replacing history.
+console.error("Item 103: NFL edition refresh unavailable pending verified use rights.");
+process.exit(69);
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 if (!process.argv.includes("--live")) {
@@ -20,6 +19,10 @@ const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 /** Retrying fetch: a transient ESPN hiccup must not silently drop data from the
  * snapshot (the old per-day `catch {}` shipped a partial schedule unnoticed). */
 async function fetchJson(url, attempts = 4) {
+  if (/(^|\.)espn\.com$/i.test(new URL(String(url)).hostname)) {
+    throw new Error("ESPN refresh unavailable pending use rights");
+  }
+
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
@@ -218,6 +221,9 @@ for (const et of espnTeams) {
   const logoHref = et.logos?.find((l) => l.rel?.includes("full") || l.rel?.includes("default"))?.href ?? et.logos?.[0]?.href;
   if (!logoHref) continue;
   try {
+    if (/(^|\.)espn(?:cdn)?\.com$/i.test(new URL(logoHref).hostname)) {
+      throw new Error("Item 103: ESPN artwork unavailable");
+    }
     const res = await fetch(logoHref);
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > 1000) {

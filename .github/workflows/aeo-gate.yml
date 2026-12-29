@@ -59,14 +59,6 @@ jobs:
           node scripts/pack-release-mirrors.mjs
           node --test --test-concurrency=1 tests/aeo-release-mirrors.test.mjs
 
-      - name: Run Gemini Cosine Similarity Gate
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python scripts/aeo_cosine_gate.py \
-            --config aeo.config.json \
-            --dist-dir dist-aeo
-
       - name: Run AEO Worker unit & Miniflare integration tests
         run: |
           node --experimental-strip-types --test tests/aeo-worker.test.ts

@@ -172,7 +172,8 @@ interface GeneratedEspnInjuries {
   entries?: unknown[];
 }
 
-const espnDoc = (nfl as { espnInjuries?: GeneratedEspnInjuries }).espnInjuries ?? { entries: [] };
+// Keep independent reports. Never fall back to archived provider entries.
+const espnDoc: GeneratedEspnInjuries = { entries: [], asOf: null };
 
 export const espnInjuries: EspnInjuryEntry[] = ((espnDoc.entries ?? []) as Array<Record<string, unknown>>).map(
   (row) => ({

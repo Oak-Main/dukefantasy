@@ -1,3 +1,4 @@
+function denyNflAcquisition(){throw new Error("Item 103: NFL source acquisition unavailable pending data permission.");}
 /**
  * NFL.com week pages — the second publisher for the weekly edition.
  *
@@ -141,6 +142,7 @@ async function getHtml(url, timeoutMs) {
  * Returns the raw-body digest so the evidence file can pin what was read.
  */
 export async function fetchNflWeek({ year, week, timeoutMs = 25_000 }) {
+  denyNflAcquisition();
   const url = NFL_SCHEDULE_URL(year, week);
   const html = await getHtml(url, timeoutMs);
   const text = payloadOf(html);
@@ -227,6 +229,7 @@ export async function fetchNflWeek({ year, week, timeoutMs = 25_000 }) {
  * score is selected by the two team names that precede it.
  */
 export async function fetchNflGame({ slug, away, home, timeoutMs = 25_000 }) {
+  denyNflAcquisition();
   const url = `https://www.nfl.com/games/${slug}`;
   const html = await getHtml(url, timeoutMs);
   const plain = html.replace(/\\"/g, '"');

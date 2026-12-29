@@ -30,6 +30,11 @@ import { publicationWindow, resolveBroadcast, retimeUnpublished, selectSlate } f
 import { materializeVerifiedSnapshot } from "./verified-snapshot.mjs";
 import { isEvidenceTimestamp } from "./week7-publication-dates.mjs";
 
+// This CLI builds only the mixed NFL edition. Refuse before reading game-day
+// inputs, opening a socket, creating a staging directory or replacing history.
+console.error("Item 103: NFL edition refresh unavailable pending verified use rights.");
+process.exit(69);
+
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file) => JSON.parse(readFileSync(join(root, file), "utf8"));
 /** The repository stores JSON with non-ASCII escaped, so a rewrite leaves
@@ -164,6 +169,10 @@ const teamSlug = (name) =>
   String(name).toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replaceAll(" ", "-");
 
 async function fetchJson(url, attempts = 4) {
+  if (/(^|\.)espn\.com$/i.test(new URL(String(url)).hostname)) {
+    throw new Error("ESPN refresh unavailable pending use rights");
+  }
+
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {

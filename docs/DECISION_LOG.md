@@ -479,3 +479,15 @@ The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one
 - 2026-12-25. Christmas Day Week 16 availability adds the dated Bengals–Colts, Buccaneers–Falcons and 49ers–Chiefs team reports to the exact matchup cards, injury page, archive and fantasy desk. Later club roster updates supersede stale league designations; activated, reserve, questionable and out remain distinct from official game-day inactives. No replacement production or starting lineup is inferred.
 
 - 2026-12-29. The standard two-publisher refresh closes Week 16 with Detroit's 17–10 final and advances to Week 17. The December 28 snapshot is retained. Both clubs' complete Monday inactives enter the Week 16 game and injury archive; reported Week 17 health updates appear on their own fixture, injury and Fantasy Desk views. Detroit and Chicago retain their confirmed playoff berths, while the NFC North and East remain open at the Week 16 cutoff. The existing Home and Fantasy Desk Markdown mirrors carry the same dated results and viewing guidance, with explicit citation-row links retained by the compiler.
+
+- 2026-12-29. Production release run 52538536747 initially failed when the hidden 404 still reported the preceding source revision, then passed independent readback and the exact-release retry. Reuse the existing bounded release-response helper for the expected hidden 404, with six-second spacing to allow up to 90 seconds of waiting after the first request. Require the exact content date, publication and source revision together before accepting the response, retain the 404/noindex assertions, and surface unexpected HTTP and transport failures immediately.
+
+### 2026-12-29 · Item 103
+
+Disable supplemental responses and block ESPN requests in current dataset builders before retry. Keep release on hold until bundled, static and historical outputs have source parity and a safe rollback.
+
+Move all 170 logo files and the generated NFL edition out of the publication paths, retaining their Git blobs. The old application import and direct Vinext entry fail until there is a reviewed edition. Pinned evidence verification reads history directly.
+
+The December 29 Week 17 snapshot from #174 remains available for pinned private checks. Both mixed-edition CLIs stop before reading game-day submissions or contacting providers. A build that separates independently publishable pages is still required. Do not release this interim hold as a whole-site outage.
+
+Direct Wrangler deployment must pass the same edition check as the build. Only packaged release mirrors are eligible. Missing and failed packages cannot fall back to shared KV or unversioned files.

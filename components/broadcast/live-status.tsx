@@ -33,7 +33,7 @@ export function useLiveCheckedLabel(ids?: readonly string[]): string | null {
 /** Source label for scores that come from the live feed rather than the dataset. */
 export function LiveFreshness({ ids }: { ids?: readonly string[] }) {
   const checked = useLiveCheckedLabel(ids);
-  if (!checked) return null;
+  if (!checked) return <span className="freshness">Supplemental scores unavailable</span>;
   return (
     <span className="freshness freshness--live">
       <span aria-hidden="true" />

@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dukefantasy",
   "main": "./dist/server/index.js",
+  "build": {
+    "command": "node scripts/check-editorial-artifact.mjs"
+  },
   "compatibility_date": "2026-09-01",
   "compatibility_flags": [
     "nodejs_compat"
@@ -10,7 +13,7 @@
   "assets": {
     "directory": "./dist/client",
     "binding": "ASSETS",
-    "run_worker_first": ["/llms.txt", "/_aeo_kv", "/_aeo_kv/*"]
+    "run_worker_first": true
   },
   "kv_namespaces": [
     {
@@ -30,14 +33,14 @@
   ],
   "vars": {
     "DEMO_MODE": "false",
-    "DISABLE_LIVE_PROVIDERS": "false",
-    "DISABLE_OFFICIAL_POLLS": "false",
+    "DISABLE_LIVE_PROVIDERS": "true",
+    "DISABLE_OFFICIAL_POLLS": "true",
     "DISABLE_ODDS": "true",
     "DISABLE_ADS": "true",
     "DISABLE_AFFILIATES": "true",
     "DISABLE_EMAIL_SEND": "true",
-    "CORE_DATA_RIGHTS_APPROVED": "true",
-    "POLL_RIGHTS_APPROVED": "true",
+    "CORE_DATA_RIGHTS_APPROVED": "false",
+    "POLL_RIGHTS_APPROVED": "false",
     "MARKS_POLICY_APPROVED": "true",
     "PROVIDER_CREDENTIALS_CONFIGURED": "true",
     "ENTITY_CROSSWALK_VERIFIED": "true",
@@ -46,10 +49,11 @@
     "KILL_SWITCH_DRILL_PASSED": "true",
     "ON_CALL_OWNER_ASSIGNED": "true",
     "LEGAL_LAUNCH_APPROVED": "true",
-    "PUBLIC_LAUNCH_APPROVED": "true",
+    "PUBLIC_LAUNCH_APPROVED": "false",
     "DUKEFANTASY_HOMEPAGE_FEATURE": "401873095"
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "preview_urls": false
 }
