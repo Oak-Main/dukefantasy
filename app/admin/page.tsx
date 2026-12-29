@@ -1,5 +1,5 @@
 import { getChatGPTUser, chatGPTSignInPath } from "../chatgpt-auth";
-import { providerHealth } from "@/lib/cfb-dataset";
+
 import { getProductionGates } from "@/lib/release-readiness";
 
 export const dynamic = "force-dynamic";
@@ -44,18 +44,7 @@ export default async function AdminPage() {
           <p>Authenticated as {user?.displayName}. This surface exposes no secret values.</p>
         </div>
       </header>
-      <section className="provider-table content-section">
-        {providerHealth.map((provider) => (
-          <article key={provider.id}>
-            <span className={`provider-state provider-state--${provider.status === "operational" ? "on" : "off"}`}>
-              {provider.status.replaceAll("_", " ")}
-            </span>
-            <div><h2>{provider.label}</h2><p>{provider.note}</p></div>
-            <div><span>Mode</span><strong>{provider.mode}</strong></div>
-            <div><span>Cadence</span><strong>{provider.cadence}</strong></div>
-          </article>
-        ))}
-      </section>
+      <p>Automated sports-data features are unavailable pending permission.</p>
       <header className="page-heading content-section">
         <div>
           <span className="eyebrow">PUBLIC LIVE LAUNCH</span>

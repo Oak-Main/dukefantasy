@@ -1,9 +1,11 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
-import { movedStadiumPaths } from "../lib/home-stadiums";
-import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
+import { GET as denyScores } from "../app/api/nfl-scoreboard/route";
+import { GET as denyInjuries } from "../app/api/injuries/route";
+import { editorialRoutes, editorialMirrors, editorialDenied, normalizedEditorialPath, editorialVersion as refreshAsOf, editorialRevision as refreshRevision } from "../lib/editorial-edition";
+
 import handler from "vinext/server/app-router-entry";
-import { isProductionLaunchReady } from "../lib/release-readiness";
-import { refreshAsOf, refreshRevision } from "../lib/content-refresh";
+
+
 import { buildIdentity } from "../lib/build-identity";
 import { ANALYTICS_CHOICE_PATH } from "../lib/analytics-consent";
 import { handleAnalyticsChoice } from "./analytics-choice";
@@ -104,9 +106,21 @@ function stripSpoofableAuthHeaders(request: Request): Request {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    const launchReady = isProductionLaunchReady(
-      (env ?? {}) as unknown as Record<string, string | undefined>,
-    );
+    // The separate full-data launch remains held.
+    const launchReady = false;
+    const normalized = normalizedEditorialPath(url.pathname);
+    const mirrorRoute = normalized?.replace(/^\/aeo\//,"/").replace(/\.md$/,"");
+    const isMirror = normalized?.endsWith(".md") && editorialMirrors.has(mirrorRoute === "/index" ? "/" : mirrorRoute ?? "");
+    const isAsset = normalized && !normalized.includes("..") && (/^\/(?:assets|_next\/static)\/[A-Za-z0-9._/-]+\.(?:js|css|woff2?)$/.test(normalized) || ["/favicon.ico","/icon.png","/robots.txt","/sitemap.xml","/ads.txt","/llms.txt","/.well-known/security.txt"].includes(normalized));
+    if (normalized === "/api/nfl-scoreboard" || normalized === "/api/injuries") {
+      const denied = await (normalized === "/api/nfl-scoreboard" ? denyScores() : denyInjuries());
+      return secureResponse(request.method === "HEAD" ? new Response(null,denied) : denied,url,launchReady);
+    }
+    if (!normalized || !(editorialRoutes.has(normalized) || isMirror || isAsset || ["/admin","/api/health",ANALYTICS_CHOICE_PATH,"/_aeo/attribution"].includes(normalized))) {
+      const response = editorialDenied(normalized);
+      return secureResponse(request.method==="HEAD"?new Response(null,response):response,url,launchReady);
+    }
+
 
     if (url.hostname.toLowerCase() === "www.dukefantasy.com") {
       const canonicalUrl = new URL(request.url);
@@ -124,37 +138,6 @@ const worker = {
         url,
         launchReady,
       );
-    }
-
-    // The playoff predictor ranked NFL teams by college rules and was removed on
-    // 2026-12-24. Its address is indexed, so it leads to the bracket page.
-    // Three stadium pages were named for former homes and moved the same day.
-    const path = url.pathname.replace(/\/$/, "");
-    const movedTo = path === "/playoff-predictor" ? "/playoff-bracket" : movedStadiumPaths[path];
-    if (movedTo) {
-      return secureResponse(
-        new Response(null, {
-          status: 308,
-          headers: { "Cache-Control": "public, max-age=3600", Location: movedTo },
-        }),
-        url,
-        launchReady,
-      );
-    }
-
-    // vinext 1.2.0 answers /_next/image itself with a redirect that dot
-    // segments can point at another origin (fixed upstream in 1.2.1, which
-    // needs React 19.3). Serve it through the same asset-only optimizer.
-    if (url.pathname === "/_vinext/image" || url.pathname === "/_next/image") {
-      const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
-      const imageResponse = await handleImageOptimization(request, {
-        fetchAsset: (path) => env.ASSETS.fetch(new Request(new URL(path, request.url))),
-        transformImage: async (body, { width, format, quality }) => {
-          const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
-          return result.response();
-        },
-      }, allowedWidths);
-      return secureResponse(imageResponse, url, launchReady);
     }
 
     // robots.txt is a build-time artifact that disallows everything. Once the

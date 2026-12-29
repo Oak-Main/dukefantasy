@@ -1,8 +1,2 @@
-import { providerHealth } from "@/lib/cfb-dataset";
-
-export function GET() {
-  return Response.json({
-    environment: "dataset",
-    providers: providerHealth,
-  });
-}
+import { editorialDenied } from "@/lib/editorial-edition";
+export function GET(request:Request) { return editorialDenied(new URL(request.url).pathname); }

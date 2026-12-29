@@ -62,7 +62,7 @@ test("the runtime import cannot expose the retained edition, even without prebui
   await assert.rejects(import("../lib/nfl-generated.ts"), /Item 103: mixed NFL edition unavailable/);
   assert.throws(requirePublishableEdition, /Item 103: mixed NFL edition unavailable/);
   const vite = readFileSync(new URL("../vite.config.ts",import.meta.url),"utf8");
-  assert.match(vite, /requirePublishableEdition\(\);[\s\S]+vinext\(\)/);
+  assert.match(vite, /requireEditorialSource\(\);[\s\S]+vinext\(\)/);
 });
 
 test("retained logos and the previous edition cannot enter a public asset tree", () => {

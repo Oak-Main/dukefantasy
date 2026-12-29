@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { brand, environment } from "@/lib/config";
-import { buildGlobalStructuredData } from "@/lib/aeo-content";
+
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import "./globals.css";
 import "./broadcast.css";
@@ -10,22 +9,11 @@ import "./watch.css";
 import "./data-boards.css";
 import "./long-tail.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
   const origin = host ? `${protocol}://${host}` : environment.siteUrl;
-  const image = new URL("/og.png", origin).toString();
 
   return {
     metadataBase: new URL(origin),
@@ -40,13 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${brand.name} — ${brand.tagline}`,
       description: brand.description,
       siteName: brand.name,
-      images: [{ url: image, width: 1792, height: 896, alt: `${brand.name} command center preview` }],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: `${brand.name} — ${brand.tagline}`,
       description: brand.description,
-      images: [image],
     },
     other: {
       // TicketNetwork affiliate signup (Impact). Verification meta required in
@@ -73,17 +59,19 @@ export default async function RootLayout({
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
   const origin = host ? `${protocol}://${host}` : environment.siteUrl;
-  const structuredData = buildGlobalStructuredData(origin);
+  const structuredData = {"@context":"https://schema.org","@type":"Organization","name":"Oak and Main Developers LLC","url":origin};
 
   return (
-    <html lang="en" data-environment="dataset" className="bg-background">
+    <html lang="en" data-environment="editorial" className="bg-background">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={"font-sans antialiased"}
       >
         <script type="application/ld+json">
           {JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
         </script>
-        {children}
+        <header className="editorial-header"><a href="/">Duke Fantasy</a><nav aria-label="Main navigation"><a href="/fantasy-desk">Fantasy desk</a><a href="/data-sources">Data policy</a><a href="/about">About</a></nav></header>
+        <div className="editorial-body">{children}</div>
+        <footer className="editorial-header"><nav aria-label="Policies"><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a><a href="/terms">Terms</a><a href="/affiliate-disclosure">Disclosure</a><a href="/responsible-gaming">Responsible gaming</a><a href="/contact">Contact</a></nav></footer>
         <AnalyticsConsent />
       </body>
     </html>

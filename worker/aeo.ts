@@ -32,7 +32,6 @@ export const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
 export const MIRRORED_HTML_ROUTES: ReadonlySet<string> = new Set([
   "/",
   "/fantasy-desk",
-  "/dfs",
   "/methodology",
   "/data-sources",
   "/about",

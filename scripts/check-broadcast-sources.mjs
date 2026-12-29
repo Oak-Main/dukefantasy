@@ -1,3 +1,6 @@
+// Item 103: stop before input, acquisition or mixed-edition publication.
+console.error("Item 103: mixed edition unavailable pending data permission.");
+process.exit(69);
 // Re-capture the three published listings used for the November 8 assignment.
 // These raw body fingerprints supplement the separately reviewed and pinned ruling.
 import assert from "node:assert/strict";

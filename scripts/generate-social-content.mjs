@@ -1,3 +1,6 @@
+// Item 103: stop before input, acquisition or mixed-edition publication.
+console.error("Item 103: mixed edition unavailable pending data permission.");
+process.exit(69);
 import { mkdir, writeFile } from "node:fs/promises";
 
 const output = new URL("../artifacts/generated-social/drafts.json", import.meta.url);
