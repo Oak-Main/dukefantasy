@@ -4,7 +4,7 @@
  * Enforces Strict Zero-Telemetry Mode (no AEO_DB binding, HTTP 405 on /_aeo/attribution,
  * zero GA4 or D1 telemetry writes). Serves /llms.txt, /*.md, /aeo/*.md, and RFC 9110
  * quality-aware Accept: text/markdown from release-bound ASSETS on compiled routes.
- * Legacy KV and asset fallback remains for non-release paths and local compatibility.
+ * Neither shared KV nor unversioned static assets establish publication rights.
  */
 
 export interface AeoKvStore {
@@ -101,12 +101,6 @@ export function acceptsMarkdown(request: Request): boolean {
   return mdQ > 0 && mdQ >= htmlQ;
 }
 
-function resolveRequestHost(request: Request, url: URL): string {
-  const forwarded = request.headers.get("x-forwarded-host")?.split(",", 1)[0]?.trim();
-  const candidate = (forwarded || url.hostname || CANONICAL_HOST).toLowerCase();
-  return candidate.replace(/:\d+$/, "");
-}
-
 function releaseAssetPath(path: string): string | null {
   const canonical = path.startsWith("/aeo/") ? path.slice(4) : path;
   if (canonical === "/llms.txt" || [...MIRRORED_HTML_ROUTES].some(route => canonicalMdPathFor(route) === canonical)) {
@@ -117,7 +111,6 @@ function releaseAssetPath(path: string): string | null {
 
 async function lookupMarkdownMirror(
   env: AeoEnv,
-  host: string,
   lookupPath: string,
   assetOrigin: string,
 ): Promise<string | null> {
@@ -135,45 +128,6 @@ async function lookupMarkdownMirror(
       return null;
     }
   }
-  if (env.AEO_MD_KV) {
-    const candidates = new Set<string>();
-    const hosts = [host.toLowerCase(), normalizeHost(host), CANONICAL_HOST];
-    for (const h of hosts) {
-      if (!h) continue;
-      candidates.add(`${h}${lookupPath}`);
-      if (lookupPath !== "/llms.txt" && !lookupPath.startsWith("/aeo/")) {
-        const slug = lookupPath.replace(/^\//, "");
-        candidates.add(`${h}/aeo/${slug}`);
-      }
-    }
-    for (const key of candidates) {
-      const value = await env.AEO_MD_KV.get(key);
-      if (value !== null) return value;
-    }
-  }
-
-  if (env.ASSETS) {
-    const assetPaths = new Set<string>([`/_aeo_kv${lookupPath}`, lookupPath]);
-    if (lookupPath.startsWith("/aeo/")) {
-      const direct = `/${lookupPath.slice("/aeo/".length)}`;
-      assetPaths.add(`/_aeo_kv${direct}`);
-      assetPaths.add(direct);
-    }
-    for (const assetPath of assetPaths) {
-      try {
-        const assetRes = await env.ASSETS.fetch(
-          new Request(new URL(assetPath, assetOrigin).toString(), { method: "GET" }),
-        );
-        if (!assetRes.ok) continue;
-        const ct = (assetRes.headers.get("Content-Type") || "").toLowerCase();
-        if (ct.includes("text/html")) continue;
-        return await assetRes.text();
-      } catch {
-        // Ignore missing static asset fallback.
-      }
-    }
-  }
-
   return null;
 }
 
@@ -206,7 +160,6 @@ export async function handleAeoRequest(
   env: AeoEnv,
 ): Promise<Response | null> {
   const url = new URL(request.url);
-  const host = resolveRequestHost(request, url);
 
   // Internal build assets must only be reached via the ASSETS binding.
   if (url.pathname === "/_aeo_kv" || url.pathname.startsWith("/_aeo_kv/")) {
@@ -262,12 +215,12 @@ export async function handleAeoRequest(
   ) {
     const lookupPath = isLlms ? "/llms.txt" : canonicalMdPathFor(url.pathname);
     if (isLlms || SAFE_MD_PATH.test(lookupPath)) {
-      const content = await lookupMarkdownMirror(env, host, lookupPath, url.origin);
+      const content = await lookupMarkdownMirror(env, lookupPath, url.origin);
       if (content !== null) {
         return markdownResponse(request.method, content);
       }
-      if (env.AEO_RELEASE_MIRRORS === "true" && releaseAssetPath(lookupPath)) {
-        return new Response(null, { status: 503, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", Vary: "Accept" } });
+      if (releaseAssetPath(lookupPath)) {
+        return new Response(request.method === "HEAD" ? null : "Release mirror unavailable.", { status: 503, headers: { "Cache-Control": "no-store", "CDN-Cache-Control": "no-store", "X-Robots-Tag": "noindex", Vary: "Accept" } });
       }
     }
 

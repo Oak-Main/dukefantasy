@@ -487,3 +487,5 @@ Disable supplemental responses and block ESPN requests in current dataset builde
 Move all 170 logo files and the generated NFL edition out of the publication paths, retaining their Git blobs. The old application import and direct Vinext entry fail until there is a reviewed edition. Pinned evidence verification reads history directly.
 
 The December 29 Week 17 snapshot from #174 remains available for pinned private checks. Both mixed-edition CLIs stop before reading game-day submissions or contacting providers. A build that separates independently publishable pages is still required. Do not release this interim hold as a whole-site outage.
+
+Direct Wrangler deployment must pass the same edition check as the build. Only packaged release mirrors are eligible. Missing and failed packages cannot fall back to shared KV or unversioned files.

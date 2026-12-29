@@ -285,3 +285,5 @@ The supplemental scoreboard and injury endpoints must withhold all provider resu
 The weekly acceptance workflow now checks isolated history, denied API retries, refused refreshes and blocked direct imports before building. The normal full release checks remain mandatory. No approval for publication, old assets, mirrors, caches or rollback is implied.
 
 The December 29 Week 17 snapshot from #174 remains available for pinned private checks. Both mixed-edition CLIs stop before reading game-day submissions or contacting providers. A build that separates independently publishable pages is still required. Do not release this interim hold as a whole-site outage.
+
+Direct Wrangler deployment must pass the same edition check as the build. Only packaged release mirrors are eligible. Missing and failed packages cannot fall back to shared KV or unversioned files.

@@ -59,16 +59,18 @@ test("acceptsMarkdown enforces RFC 9110 quality weights and honors text/markdown
   );
 });
 
-test("serves GET/HEAD /llms.txt, /*.md, /aeo/*.md, and Accept: text/markdown from AEO_MD_KV", async () => {
-  const kvStore = new Map<string, string>([
-    ["dukefantasy.com/llms.txt", "# Duke Fantasy\n\n- [Home](https://dukefantasy.com/index.md)\n"],
-    ["dukefantasy.com/index.md", '---\ntitle: "Duke Fantasy"\n---\n# Duke Fantasy\n'],
-    ["dukefantasy.com/aeo/fantasy-desk.md", '---\ntitle: "Fantasy Desk"\n---\n# Fantasy Desk\n'],
+test("serves GET/HEAD /llms.txt, /*.md, /aeo/*.md, and Accept: text/markdown from release-bound ASSETS", async () => {
+  const packaged = new Map<string, string>([
+    ["/_aeo_kv/release/llms.txt", "# Duke Fantasy\n\n- [Home](https://dukefantasy.com/index.md)\n"],
+    ["/_aeo_kv/release/index.md", '---\ntitle: "Duke Fantasy"\n---\n# Duke Fantasy\n'],
+    ["/_aeo_kv/release/fantasy-desk.md", '---\ntitle: "Fantasy Desk"\n---\n# Fantasy Desk\n'],
   ]);
   const env: AeoEnv = {
-    AEO_MD_KV: {
-      async get(key: string) {
-        return kvStore.get(key) ?? null;
+    AEO_RELEASE_MIRRORS: "true",
+    ASSETS: {
+      async fetch(request) {
+        const content = packaged.get(new URL(request.url).pathname);
+        return new Response(content ?? "", {status:content ? 200 : 404, headers:{"Content-Type":"text/markdown"}});
       },
     },
   };
@@ -128,17 +130,13 @@ test("serves GET/HEAD /llms.txt, /*.md, /aeo/*.md, and Accept: text/markdown fro
   assert.equal(rejectedMd, null);
 });
 
-test("falls back to ASSETS /_aeo_kv/... when KV misses and enforces 405/404 boundaries", async () => {
+test("allows packaged assets only and enforces 405/404 boundaries", async () => {
   const env: AeoEnv = {
-    AEO_MD_KV: {
-      async get() {
-        return null;
-      },
-    },
+    AEO_RELEASE_MIRRORS: "true",
     ASSETS: {
       async fetch(req: Request) {
         const path = new URL(req.url).pathname;
-        if (path === "/_aeo_kv/methodology.md") {
+        if (path === "/_aeo_kv/release/methodology.md") {
           return new Response("# Methodology\n", {
             status: 200,
             headers: { "Content-Type": "text/markdown; charset=utf-8" },
@@ -247,4 +245,29 @@ test("appends Link alternate Markdown ONLY on compiled mirrored HTML routes and 
     }),
   );
   assert.equal(jsonRes.headers.get("Link"), null);
+});
+
+test("unreleased, absent and failed packages cannot resurrect shared or static copies",async()=>{
+  let reads=0,legacy=0;
+  for(const mode of [undefined, "false", "true"]) {
+    const env:AeoEnv={
+      AEO_RELEASE_MIRRORS:mode,
+      AEO_MD_KV:{async get(){reads++;return "old marketplace data";}},
+      ASSETS:{async fetch(req) {
+        if(mode!=="true"||!new URL(req.url).pathname.startsWith("/_aeo_kv/release/")) {
+          legacy++;
+          return new Response("old data");
+        }
+        throw new Error("offline");
+      }},
+    };
+    for(const path of ["/llms.txt","/fantasy-desk.md","/aeo/index.md","/dfs","/old.md","/aeo/old.md"]) {
+      const r=await handleAeoRequest(new Request("https://dukefantasy.com"+path,{headers:{Accept:"text/markdown"}}),env);
+      assert.ok(r);
+      assert.equal(r.status,path.endsWith("old.md")?404:503);
+      assert.doesNotMatch(await r.text(),/old data/);
+    }
+  }
+  assert.equal(reads,0);
+  assert.equal(legacy,0);
 });
