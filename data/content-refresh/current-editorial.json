@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "fetchedAt": null,
-  "week": 16,
+  "week": 17,
   "byes": [],
   "transactions": {
     "window_start": "2026-10-14",
@@ -7421,7 +7421,7 @@
     "Five film briefs are research assignments; no footage watched or tactical observation published. DFS has zero immutable pregame projections and zero gradeable picks."
   ],
   "verification": "At least two distinct publishers must corroborate factual fields. Syndicated/linked reports do not establish independent reporting. Two-publisher corroboration is the standard used, not a claim of independent upstream data collection. Editorial judgments are labeled; field-level exceptions and unsupported claims are held.",
-  "compiledAt": "2026-12-28T10:57:48.210Z",
+  "compiledAt": "2026-12-29T09:20:41.716Z",
   "collectedOn": "2026-10-20",
   "reserveStatuses": [
     {
@@ -7884,9 +7884,9 @@
   ],
   "moduleSources": {
     "schedule": {
-      "sourceAsOf": "2026-12-28",
-      "fetchedAt": "2026-12-28T10:57:48.210Z",
-      "compiledAt": "2026-12-28T10:57:48.210Z"
+      "sourceAsOf": "2026-12-29",
+      "fetchedAt": "2026-12-29T09:20:41.716Z",
+      "compiledAt": "2026-12-29T09:20:41.716Z"
     },
     "injuries": {
       "sourceAsOf": "2026-10-20",
@@ -7909,9 +7909,9 @@
       "compiledAt": "2026-10-20T19:20:03.528Z"
     },
     "inactives": {
-      "sourceAsOf": "2026-12-26",
-      "fetchedAt": "2026-12-27T07:42:30.363Z",
-      "compiledAt": "2026-12-27T07:43:23.803Z"
+      "sourceAsOf": "2026-12-29",
+      "fetchedAt": "2026-12-29T09:18:27.000Z",
+      "compiledAt": "2026-12-29T09:20:41.716Z"
     }
   },
   "inactives": [
@@ -10123,6 +10123,90 @@
         "https://www.vikings.com/news/inactives-commanders-week-16-2026",
         "https://www.nfl.com/news/week-16-saturday-inactives-cincinnati-bengals-at-indianapolis-colts-washington-commanders-at-minnesota-vikings"
       ]
+    },
+    {
+      "gameId": "401873155",
+      "teamSlug": "new-york-giants",
+      "week": 16,
+      "publishedAt": "2026-12-28T23:45:00.000Z",
+      "checkedAt": "2026-12-29T09:18:27.000Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Paulson Adebo",
+          "designation": "inactive"
+        },
+        {
+          "name": "Deonte Banks",
+          "designation": "inactive"
+        },
+        {
+          "name": "J.C. Davis",
+          "designation": "inactive"
+        },
+        {
+          "name": "Thomas Fidone II",
+          "designation": "inactive"
+        },
+        {
+          "name": "Darnell Mooney",
+          "designation": "inactive"
+        },
+        {
+          "name": "Jon Runyan Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Dominic Zvada",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.giants.com/news/monday-night-football-injury-report-detroit-lions-amon-ra-st-brown-status-deonte-banks-paulson-adebo",
+        "https://fantasy-www.nfl.com/news/week-16-monday-night-inactives-new-york-giants-at-detroit-lions"
+      ]
+    },
+    {
+      "gameId": "401873155",
+      "teamSlug": "detroit-lions",
+      "week": 16,
+      "publishedAt": "2026-12-28T23:45:00.000Z",
+      "checkedAt": "2026-12-29T09:18:27.000Z",
+      "complete": true,
+      "players": [
+        {
+          "name": "Keith Abney II",
+          "designation": "inactive"
+        },
+        {
+          "name": "Devin Cochran",
+          "designation": "inactive"
+        },
+        {
+          "name": "Blake Miller",
+          "designation": "inactive"
+        },
+        {
+          "name": "Isiah Pacheco",
+          "designation": "inactive"
+        },
+        {
+          "name": "Ennis Rakestraw Jr.",
+          "designation": "inactive"
+        },
+        {
+          "name": "Isaac TeSlaa",
+          "designation": "inactive"
+        },
+        {
+          "name": "Tyrus Wheat",
+          "designation": "inactive"
+        }
+      ],
+      "sources": [
+        "https://www.detroitlions.com/news/inactives-lions-vs-giants-stbrown-teslaa-vaki",
+        "https://fantasy-www.nfl.com/news/week-16-monday-night-inactives-new-york-giants-at-detroit-lions"
+      ]
     }
   ],
   "deskNote": {
@@ -10245,7 +10329,7 @@
       "week": 16,
       "kind": "playoff_berth",
       "heading": "Denver clinched a playoff berth",
-      "detail": "New England’s 34–0 loss to the Jets secured Denver’s postseason berth. Denver is 11–4; Kansas City is 10–5 after its Sunday win. The AFC West remains undecided.",
+      "detail": "New England\u2019s 34\u20130 loss to the Jets secured Denver\u2019s postseason berth. Denver is 11\u20134; Kansas City is 10\u20135 after its Sunday win. The AFC West remains undecided.",
       "confirmedAt": "2026-12-28T10:57:48.210Z",
       "triggerGameIds": [
         "401873151"

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 try:
     from bs4 import BeautifulSoup, Tag
@@ -119,6 +119,12 @@ def extract_article_markdown(html_text: str, canonical_url: str, route: str, fal
                 body_lines.append("")
             return
         if name == "p":
+            if "apex-citable__links" in node.get("class", []):
+                for anchor in node.find_all("a", href=True):
+                    href = anchor.get("href", "")
+                    label = normalize_ws(anchor.get_text(" ", strip=True))
+                    if label and (href.startswith("https://") or (href.startswith("/") and not href.startswith("//"))):
+                        anchor.replace_with(f"[{label}]({urljoin(canonical_url, href)})")
             txt = normalize_ws(node.get_text(" ", strip=True))
             if txt:
                 body_lines.append(txt)

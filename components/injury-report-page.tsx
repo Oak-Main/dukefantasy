@@ -5,6 +5,7 @@ import { InjuryArchiveLinks } from "./injury-archive-links";
 import { InjuryHashRedirect } from "./injury-hash-redirect";
 import { LiveInjuries } from "./live-injuries";
 import { Week16Availability } from "./week16-availability";
+import { Week17Availability } from "./week17-availability";
 
 export function InjuryReportPage() {
   return (
@@ -17,6 +18,7 @@ export function InjuryReportPage() {
       />
       <LiveInjuries view="board" />
       {refreshWeek === 16 ? <Week16Availability /> : null}
+      {refreshWeek === 17 ? <Week17Availability /> : null}
       <GameDayInactiveLists week={refreshWeek} />
       <InjuryArchiveLinks />
       <div className="apex-container"><p className="apex-data-note">

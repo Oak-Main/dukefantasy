@@ -8,7 +8,7 @@
  */
 
 import { brand, environment } from "./config.ts";
-import { resultsAsOf } from "./content-refresh.ts";
+import { refreshWeek, resultsAsOf } from "./content-refresh.ts";
 
 export const AEO_LAST_UPDATED = "2026-12-22";
 export const AEO_PUBLISHER_NAME = "Oak and Main Developers LLC";
@@ -55,7 +55,7 @@ export interface AeoPageGuide {
 }
 
 export const PRIMARY_NFL_SOURCES = {
-  nflSchedules: "https://www.nfl.com/schedules/2026/by-week/week-16",
+  nflSchedules: `https://www.nfl.com/schedules/2026/by-week/week-${refreshWeek}`,
   nflInjuries: "https://www.nfl.com/injuries/",
   nflStandings: "https://www.nfl.com/standings/",
   nflTransactions: "https://www.nfl.com/transactions/",
@@ -116,9 +116,9 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
   articleId: "duke-fantasy-home",
   eyebrow: "INDEPENDENT 2026 NFL REFERENCE · SOURCE-DATED",
   heading: "Duke Fantasy 2026 NFL Reference & Fantasy Scoring Guide",
-  lastUpdated: AEO_LAST_UPDATED,
+  lastUpdated: "2026-12-29",
   changelog:
-    "Updated for the 2026 NFL Week 16 schedule edition with verified scoring-format comparisons and explicit publication boundaries.",
+    "Added the verified Week 16 finale and linked the current schedule, injury archives, and scoring-format guide.",
   bluf:
     "Duke Fantasy (dukefantasy.com) is an independent NFL schedule, scoreboard, injury-archive, and fantasy reference utility operated by Oak and Main Developers LLC covering all 32 NFL teams across the 272-game 2026 regular season. Duke Fantasy is not affiliated with or endorsed by the NFL, the NFLPA, any NFL franchise, or any sportsbook. Every scoreboard, standings table, injury ledger, and fantasy desk module carries its own verification date, runs in Clean Mode by default, and never fabricates live scores, injury clearances, or guaranteed projections.",
   keyFacts: [
@@ -149,13 +149,24 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
   ],
   sections: [
     {
+      id: "nfl-week-16-final-results",
+      heading: "2026 NFL Week 16 final results",
+      lead:
+        "On December 28, 2026, Detroit defeated the New York Giants 17–10, completing all 16 games in Week 16. The Lions and Chicago Bears both finished the week at 12–3. The Giants finished at 8–6–1, one game ahead of Washington at 7–7–1. Both division races remained open heading into Week 17. The dated score and injury archives preserve the Week 16 results and team inactive reports.",
+      links: [
+        { label: "Official Detroit postgame recap", href: "https://www.detroitlions.com/news/recap-lions-vs-giants-gibbs-williams-stbrown-goff" },
+        { label: "Week 16 score archive", href: "/scores?week=16" },
+        { label: "Week 16 injury and inactive archive", href: "/injuries/week-16" },
+      ],
+    },
+    {
       id: "nfl-fantasy-scoring-formats-compared",
       heading: "NFL Fantasy Scoring Formats Compared",
       lead:
         "NFL fantasy football scoring rules change weekly lineup decisions by shifting how much value receptions, rushing yards, and passing touchdowns carry relative to total scrimmage output. Full PPR awards 1.0 point per reception to elevate high-target pass catchers, Half-PPR awards 0.5 points per reception to balance yardage with catch volume, and Standard Non-PPR awards 0 points per reception to emphasize rushing workload and touchdowns. Passing touchdown weight (4-point versus 6-point) and TE-Premium bonuses (1.5 points per tight end catch) further reshape quarterback and flex hierarchies across redraft leagues.",
       table: NFL_SCORING_FORMATS_TABLE,
       links: [
-        { label: "Review Week 16 Fantasy Desk coverage & status", href: "/fantasy-desk" },
+        { label: "Review the current Fantasy Desk coverage & status", href: "/fantasy-desk" },
         { label: "Inspect the DFS published-pick accountability ledger", href: "/dfs" },
       ],
     },
@@ -206,9 +217,9 @@ export const FANTASY_DESK_AEO_GUIDE: AeoPageGuide = {
   articleId: "duke-fantasy-desk",
   eyebrow: "HALF-PPR REDRAFT GOVERNANCE · SOURCE-DATED",
   heading: "Duke Fantasy Desk Scoring Baseline & Publication Standards",
-  lastUpdated: AEO_LAST_UPDATED,
+  lastUpdated: "2026-12-29",
   changelog:
-    "Aligned with the 2026 Week 16 edition; preserves honest unpublished notices for pending waiver, start/sit, rookie, and trade rails.",
+    "Added the Week 17 viewing and lineup planning guide and retained dated unpublished notices for the weekly research boards.",
   bluf:
     "Duke Fantasy (dukefantasy.com) structures its Fantasy Desk around a 12-team, one-quarterback Half-PPR (0.5 points per reception) redraft baseline with explicit publication dates for waiver wire, start/sit tiers, rookie usage, and rest-of-season trade rails. Published independently by Oak and Main Developers LLC without NFL or NFLPA affiliation, the desk separates qualitative lineup decisions from numeric projections and leaves any unverified weekly rail explicitly unpublished rather than fabricating ownership or snap-share figures.",
   keyFacts: [
@@ -238,6 +249,17 @@ export const FANTASY_DESK_AEO_GUIDE: AeoPageGuide = {
     },
   ],
   sections: [
+    ...(refreshWeek === 17 ? [{
+      id: "week-17-viewing-and-roster-locks",
+      heading: "2026 NFL Week 17 viewing and lineup planning",
+      lead:
+        "The finalized Week 17 schedule opens Thursday, December 31, with Baltimore at Cincinnati at 5:15 p.m. PT on Prime Video. Saturday, January 2 features Washington at Jacksonville at 1:30 p.m. PT on NBC and Kansas City at the Chargers at 5 p.m. PT on Peacock. Denver visits New England Sunday at 5:20 p.m. PT on NBC. The first kickoff is the earliest game lock to check; roster and contest deadlines depend on the fantasy platform.",
+      links: [
+        { label: "NFL finalized Week 17 schedule", href: "https://www.nfl.com/news/week-17-schedule-change" },
+        { label: "Current injury updates", href: "/injuries" },
+        { label: "Week 16 final inactives", href: "/injuries/week-16" },
+      ],
+    }] : []),
     {
       id: "fantasy-desk-scoring-and-cadence",
       heading: "How Scoring Formats Affect Fantasy Desk Lineup Tiers",
@@ -643,7 +665,7 @@ export function buildGlobalStructuredData(origin: string) {
         applicationCategory: "SportsApplication",
         operatingSystem: "Any",
         isAccessibleForFree: true,
-        dateModified: AEO_LAST_UPDATED,
+        dateModified: HOME_AEO_GUIDE.lastUpdated,
         publisher: { "@id": `${cleanOrigin}/#organization` },
       },
     ],
