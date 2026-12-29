@@ -39,3 +39,29 @@ test("unverified evidence cannot become a public edition or trigger refreshes", 
     assert.doesNotMatch(code,/createLiveScoreboardStore|fetch\(|ESPN_PAGE/);
   }
 });
+
+import { existsSync, readdirSync } from "node:fs";
+import { requirePublishableEdition } from "./verified-snapshot.mjs";
+
+test("the runtime import cannot expose the retained edition, even without prebuild", async () => {
+  await assert.rejects(import("../lib/nfl-generated.ts"), /Item 103: mixed NFL edition unavailable/);
+  assert.throws(requirePublishableEdition, /Item 103: mixed NFL edition unavailable/);
+  const vite = readFileSync(new URL("../vite.config.ts",import.meta.url),"utf8");
+  assert.match(vite, /requirePublishableEdition\(\);[\s\S]+vinext\(\)/);
+});
+
+test("retained logos and the previous edition cannot enter a public asset tree", () => {
+  const held = new URL("../data/rights-hold/",import.meta.url);
+  const names = readdirSync(new URL("logos/",held));
+  assert.equal(names.length,170);
+  const source = readFileSync(new URL("nfl-history.ts",held),"utf8");
+  const history = JSON.parse(source.split("export default ")[1].trim().replace(/;$/, ""));
+  const college = JSON.parse(readFileSync(new URL("logo-sources.json",import.meta.url),"utf8"));
+  const slugs = [...Object.keys(college).filter(k=>k!=="#"),...history.teams.map(team=>team.slug)];
+  assert.deepEqual(names.sort(), slugs.map(slug=>slug+".png").sort());
+  for (const tree of ["public","dist/client","dist-aeo"]) {
+    for(const path of ["logos","data/rights-hold","nfl-history.ts"]) {
+      assert.equal(existsSync(new URL("../"+tree+"/"+path,import.meta.url)),false,tree+"/"+path);
+    }
+  }
+});

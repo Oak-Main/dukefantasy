@@ -279,3 +279,5 @@ Acceptance evidence. `npm run verify` exits 0 on this change: typecheck, lint (6
 ### 2026-12-29 · Item 103
 
 The supplemental scoreboard and injury endpoints must withhold all provider results, including stale data and image fields. Run node --test scripts/item103.test.mjs on Node 24.
+
+The weekly acceptance workflow now checks isolated history, denied API retries, refused refreshes and blocked direct imports before building. The normal full release checks remain mandatory. No approval for publication, old assets, mirrors, caches or rollback is implied.

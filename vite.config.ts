@@ -1,3 +1,4 @@
+import { requirePublishableEdition } from "./scripts/verified-snapshot.mjs";
 import vinext from "vinext";
 import { execFileSync } from "node:child_process";
 import { defineConfig } from "vite";
@@ -35,6 +36,8 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async () => {
+  // Direct Vinext and Vite entry points also need a cleared edition before serving assets.
+  requirePublishableEdition();
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const dirty = execFileSync("git", ["status", "--porcelain", "--untracked-files=normal"], { encoding: "utf8" }).trim().length > 0;
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool

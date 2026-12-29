@@ -288,3 +288,5 @@ The edition was rebuilt rather than patched. The first 2026-12-07 edition had be
 ### 2026-12-29 · Item 103
 
 No endpoint-specific ESPN redistribution grant or verified shared sports feed key allocation is on file here. Preserve independently sourced material and offline history.
+
+A pinned snapshot is evidence for internal verification only. None of the 138 college or 32 NFL logo files has demonstrated publication clearance in this edition.

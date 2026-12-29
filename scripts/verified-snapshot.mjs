@@ -7,7 +7,7 @@ import { publisher } from "./week7-evidence.mjs";
 /** A release build must reproduce reviewed data, never silently replace it with
  * a single-provider pull or give old editorial inputs a new source timestamp. */
 // The existing edition mixes unverified scoreboard results, teams and logos.
-function requirePublishableEdition() {
+export function requirePublishableEdition() {
   throw new Error("Item 103: mixed NFL edition unavailable. Keep the last snapshot as private evidence.");
 }
 

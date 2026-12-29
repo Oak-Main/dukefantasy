@@ -1,5 +1,5 @@
 /**
- * Cross-source verification of the baked NFL snapshot (lib/nfl-generated.ts).
+ * Cross-source verification of the baked NFL snapshot (data/rights-hold/nfl-history.ts).
  *
  * The unit tests prove the snapshot is internally consistent and offline;
  * this script proves it still agrees with ESPN itself:
@@ -27,7 +27,7 @@ if (!process.argv.includes("--evidence")) {
   console.error("Item 103: live scoreboard verification unavailable. Pinned evidence is historical only.");
   process.exit(69);
 }
-const source = readFileSync(`${root}lib/nfl-generated.ts`, "utf8");
+const source = readFileSync(`${root}data/rights-hold/nfl-history.ts`, "utf8");
 const snapshot = JSON.parse(source.slice(source.indexOf("export default ") + "export default ".length).replace(/;\s*$/, ""));
 const evidenceFlag = process.argv.indexOf("--evidence");
 const evidence = evidenceFlag < 0 ? null : JSON.parse(readFileSync(process.argv[evidenceFlag + 1], "utf8"));

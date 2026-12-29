@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Verify denied providers and historical isolation before edition build
+        run: node --experimental-strip-types --test scripts/item103.test.mjs tests/pinned-evidence.test.mjs
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
       - run: npm run cf:types

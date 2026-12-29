@@ -481,3 +481,5 @@ The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one
 ### 2026-12-29 · Item 103
 
 Disable supplemental responses and block ESPN requests in current dataset builders before retry. Keep release on hold until bundled, static and historical outputs have source parity and a safe rollback.
+
+Move all 170 logo files and the generated NFL edition out of the publication paths, retaining their Git blobs. The old application import and direct Vinext entry fail until there is a reviewed edition. Pinned evidence verification reads history directly.

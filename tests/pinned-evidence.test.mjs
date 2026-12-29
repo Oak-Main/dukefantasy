@@ -31,7 +31,7 @@ for (const [name, change] of [
 // teams' official standings no longer match the baked rows.
 test("a game that went final after compile reads BEHIND, not a disagreement", async () => {
   const { createHash } = await import("node:crypto");
-  const source = readFileSync(new URL("../lib/nfl-generated.ts", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../data/rights-hold/nfl-history.ts", import.meta.url), "utf8");
   const snapshot = JSON.parse(source.slice(source.indexOf("export default ") + "export default ".length).replace(/;\s*$/, ""));
   const notFinal = new Set(snapshot.schedule.filter((g) => g.status !== "final").map((g) => g.id));
   const data = structuredClone(evidence);
