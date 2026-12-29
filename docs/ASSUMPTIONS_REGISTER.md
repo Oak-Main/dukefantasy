@@ -285,8 +285,12 @@ The edition was rebuilt rather than patched. The first 2026-12-07 edition had be
 
 - 2026-12-23. Practice designations are not game statuses, and a starter announcement is not a game-day inactive list. Later-week kickoffs and networks still come from ESPN alone until the edition that publishes that week, so compare them with the league's schedule after flex announcements.
 
+- 2026-12-29. Week 16 is complete and its last game has dated inactive lists from both clubs and the NFL. Week 17 health notes carry the team's reported status and the date. Further testing, concussion protocol and missed practice do not establish future game-day designations. League and contest roster-lock settings vary.
+
 ### 2026-12-29 · Item 103
 
 No endpoint-specific ESPN redistribution grant or verified shared sports feed key allocation is on file here. Preserve independently sourced material and offline history.
 
 A pinned snapshot is evidence for internal verification only. None of the 138 college or 32 NFL logo files has demonstrated publication clearance in this edition.
+
+The December 29 Week 17 snapshot from #174 remains available for pinned private checks. Both mixed-edition CLIs stop before reading game-day submissions or contacting providers. A build that separates independently publishable pages is still required. Do not release this interim hold as a whole-site outage.

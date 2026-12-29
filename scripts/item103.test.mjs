@@ -40,6 +40,21 @@ test("unverified evidence cannot become a public edition or trigger refreshes", 
   }
 });
 
+test("mixed edition CLIs refuse live, pinned, scheduled and game-day paths before any source or file input", () => {
+  for (const [name, ...args] of [
+    ["build-nfl-dataset.mjs"], ["build-nfl-dataset.mjs", "--live"],
+    ["refresh-weekly-edition.mjs", "--week="],
+    ["refresh-weekly-edition.mjs", "--week=17", "--dry-run"],
+    ["refresh-weekly-edition.mjs", "--week=17", "--game-day-review", "--inactives-file=does-not-exist.json"],
+  ]) {
+    const url = new URL(name,import.meta.url);
+    const code = "globalThis.fetch=()=>process.exit(70);await import(" + JSON.stringify(url.href) + ")";
+    const result = spawnSync(process.execPath,["--input-type=module","-e",code,"--",fileURLToPath(url),...args],{encoding:"utf8"});
+    assert.equal(result.status,69,result.stderr);
+    assert.match(result.stderr,/edition refresh unavailable/);
+  }
+});
+
 import { existsSync, readdirSync } from "node:fs";
 import { requirePublishableEdition } from "./verified-snapshot.mjs";
 

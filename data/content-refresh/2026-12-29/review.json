@@ -1,0 +1,2215 @@
+{
+  "version": 1,
+  "week": 17,
+  "cutoffUtc": "2026-12-29T09:20:41.716Z",
+  "compiledAt": "2026-12-29T09:20:41.716Z",
+  "retrievedAt": "2026-12-29T09:20:41.716Z",
+  "sourceAsOf": "2026-12-29",
+  "completedWeek": 16,
+  "baseline": {
+    "snapshot": "2026-12-28/snapshot.json",
+    "week": 16,
+    "sourceAsOf": "2026-12-28",
+    "finalsDigest": "4007365c4dfb6dcd1e887ba247363645184f66e0852c0051980eae192a4d3e2d"
+  },
+  "expected": {
+    "games": 272,
+    "teams": 32,
+    "weeks": 18
+  },
+  "totals": {
+    "finals": 240,
+    "finalsByWeek": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16,
+      "5": 15,
+      "6": 14,
+      "7": 14,
+      "8": 14,
+      "9": 15,
+      "10": 14,
+      "11": 13,
+      "12": 16,
+      "13": 14,
+      "14": 15,
+      "15": 16,
+      "16": 16
+    },
+    "weekFinals": 16,
+    "publishedWeeks": [
+      15,
+      16,
+      17
+    ],
+    "byes": []
+  },
+  "sources": [
+    {
+      "name": "espn-week-1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=1&limit=100",
+      "checkedAt": "2026-12-29T09:20:33.568Z",
+      "status": 200,
+      "bytes": 141277,
+      "sha256": "8a0006becf3fafd99539e95d8a7cf6446b022b05597b91fb129a478c712b4a50"
+    },
+    {
+      "name": "espn-week-2",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=2&limit=100",
+      "checkedAt": "2026-12-29T09:20:33.644Z",
+      "status": 200,
+      "bytes": 141141,
+      "sha256": "983302e91184f7a52cb9ac3e76c8eff1098060b93e9920c4f0758238f734f97c"
+    },
+    {
+      "name": "espn-week-3",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=3&limit=100",
+      "checkedAt": "2026-12-29T09:20:33.813Z",
+      "status": 200,
+      "bytes": 140476,
+      "sha256": "a1732e7b6d3c23d824aa7e5a847a3de97a9ff1af5d4446da34b4446107d52cb2"
+    },
+    {
+      "name": "espn-week-4",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=4&limit=100",
+      "checkedAt": "2026-12-29T09:20:33.926Z",
+      "status": 200,
+      "bytes": 142706,
+      "sha256": "74362fa013852d95f2bce143d0dd777217babad00f2f68e567adf362ef9c06d8"
+    },
+    {
+      "name": "espn-week-5",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=5&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.034Z",
+      "status": 200,
+      "bytes": 135424,
+      "sha256": "50d60265ac829852d380e7c853ef55e3b6cbd52ed885070192a5d45078197f03"
+    },
+    {
+      "name": "espn-week-6",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=6&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.107Z",
+      "status": 200,
+      "bytes": 126607,
+      "sha256": "22b52681c8dd3ccd1942f8d2f66b0213f12c3ed7112f94bd766b5fe88088e646"
+    },
+    {
+      "name": "espn-week-7",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.188Z",
+      "status": 200,
+      "bytes": 126774,
+      "sha256": "5424ba37a6726eed11eaccc7ac90aef7018771fe8ebf88f527376b4fc2d73a19"
+    },
+    {
+      "name": "espn-week-8",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=8&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.274Z",
+      "status": 200,
+      "bytes": 126134,
+      "sha256": "91a0153685af1c65ac1704a892619fe2b0c06ec957d16a7b3020ebd32483af4a"
+    },
+    {
+      "name": "espn-week-9",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=9&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.359Z",
+      "status": 200,
+      "bytes": 134039,
+      "sha256": "d65db19eef3ba481e43c280abffdcb96aff6c4d7c6c77bc8802a7d629a88573f"
+    },
+    {
+      "name": "espn-week-10",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=10&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.441Z",
+      "status": 200,
+      "bytes": 125972,
+      "sha256": "4f090a8ccd1898d43a336abf7bdb3d1c522eb7abb8f22ef9a50763d0c0231091"
+    },
+    {
+      "name": "espn-week-11",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=11&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.527Z",
+      "status": 200,
+      "bytes": 118656,
+      "sha256": "c74ef6ee2475fef7d162609aa6525fc666356265f0df7a419cc3692caf2cc4fb"
+    },
+    {
+      "name": "espn-week-12",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=12&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.598Z",
+      "status": 200,
+      "bytes": 141075,
+      "sha256": "2170e01e7e9198f1a1323f5988302ed88c29a96699afe1778e01925927f89f9d"
+    },
+    {
+      "name": "espn-week-13",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=13&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.683Z",
+      "status": 200,
+      "bytes": 126581,
+      "sha256": "50b0ab061d09fc056c99b58b6acd6fae8794b60864e9dcc287b4906079b2dac0"
+    },
+    {
+      "name": "espn-week-14",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.765Z",
+      "status": 200,
+      "bytes": 133718,
+      "sha256": "207b36a140bd85714d17e99d11ed336190bc7bc3b71c871d7f289ce939dd9d69"
+    },
+    {
+      "name": "espn-week-15",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.818Z",
+      "status": 200,
+      "bytes": 141652,
+      "sha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1"
+    },
+    {
+      "name": "espn-week-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.889Z",
+      "status": 200,
+      "bytes": 232638,
+      "sha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456"
+    },
+    {
+      "name": "espn-week-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+      "checkedAt": "2026-12-29T09:20:34.971Z",
+      "status": 200,
+      "bytes": 288468,
+      "sha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746"
+    },
+    {
+      "name": "espn-week-18",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=18&limit=100",
+      "checkedAt": "2026-12-29T09:20:35.052Z",
+      "status": 200,
+      "bytes": 179572,
+      "sha256": "8ac554732a1b74ee5e7ea89ebb6c0fb3ae418505d8ac794f9cd5d16ddf01b982"
+    },
+    {
+      "name": "espn-standings",
+      "url": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&level=3",
+      "checkedAt": "2026-12-29T09:20:35.252Z",
+      "status": 200,
+      "bytes": 168690,
+      "sha256": "668d0cae9a24afaef1a04c9f176d83af2c5ecefd9fc41f34b34908b7cd870b6f"
+    },
+    {
+      "name": "nfl-week-15",
+      "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+      "checkedAt": "2026-12-29T09:20:35.461Z",
+      "status": 200,
+      "bytes": null,
+      "sha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283"
+    },
+    {
+      "name": "nfl-week-16",
+      "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "checkedAt": "2026-12-29T09:20:35.607Z",
+      "status": 200,
+      "bytes": null,
+      "sha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301"
+    },
+    {
+      "name": "nfl-week-17",
+      "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "checkedAt": "2026-12-29T09:20:35.693Z",
+      "status": 200,
+      "bytes": null,
+      "sha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372"
+    },
+    {
+      "name": "game-401873124",
+      "url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:36.004Z",
+      "status": 200,
+      "bytes": 1211453,
+      "sha256": "11c05516bf0e62dc6153d62a0a92d2b5064906e7eecd7c02163df20a3d640726"
+    },
+    {
+      "name": "game-401873125",
+      "url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:36.316Z",
+      "status": 200,
+      "bytes": 1189625,
+      "sha256": "141777b22720e19d2b7d5016426fdcb3c97efb43938470583542435b584ceb01"
+    },
+    {
+      "name": "game-401873126",
+      "url": "https://www.nfl.com/games/bears-at-bills-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:36.423Z",
+      "status": 200,
+      "bytes": 1210065,
+      "sha256": "c5d97e3aa01a6317832c37626695fea9640031ecba65cc5abc4334be2ea030c3"
+    },
+    {
+      "name": "game-401873127",
+      "url": "https://www.nfl.com/games/falcons-at-commanders-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:36.725Z",
+      "status": 200,
+      "bytes": 1192488,
+      "sha256": "15935194b74eafa900ef3808771ac9142240d024e7c80315b60986674176ae1c"
+    },
+    {
+      "name": "game-401873128",
+      "url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:37.063Z",
+      "status": 200,
+      "bytes": 1192522,
+      "sha256": "cd4c8473f5d9b176d39ac8a523b1d41d845e99cfca7c1f5d34174751fcf180c8"
+    },
+    {
+      "name": "game-401873129",
+      "url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:37.368Z",
+      "status": 200,
+      "bytes": 1214659,
+      "sha256": "14f2a50d1174e9d0b4a891895b056af138296f9a1907e1a8c7e875a292231948"
+    },
+    {
+      "name": "game-401873130",
+      "url": "https://www.nfl.com/games/browns-at-giants-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:37.675Z",
+      "status": 200,
+      "bytes": 1178024,
+      "sha256": "eae2483411db7ea1e810c2e986ec9dbeb2da0dd582ebd69c99711e52dfe61f27"
+    },
+    {
+      "name": "game-401873131",
+      "url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:38.017Z",
+      "status": 200,
+      "bytes": 1142067,
+      "sha256": "4d04a8d59429671bbb61779502251ec2920a58045510657b41df9aa5698d7e82"
+    },
+    {
+      "name": "game-401873132",
+      "url": "https://www.nfl.com/games/jaguars-at-texans-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:38.374Z",
+      "status": 200,
+      "bytes": 1131763,
+      "sha256": "3d7e36223008184820b17b935dba4c92543079ea7316fcb085e9b29d2b7b41ab"
+    },
+    {
+      "name": "game-401873133",
+      "url": "https://www.nfl.com/games/dolphins-at-packers-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:38.476Z",
+      "status": 200,
+      "bytes": 1136181,
+      "sha256": "3458487d573ff2dd99080d1de51638d907841790ea1c298f365ff6b7778d9fab"
+    },
+    {
+      "name": "game-401873134",
+      "url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:38.764Z",
+      "status": 200,
+      "bytes": 1199263,
+      "sha256": "5ece9db4e44af871084acb672332388edc00e2570100b268fa1bc2f0ad314678"
+    },
+    {
+      "name": "game-401873135",
+      "url": "https://www.nfl.com/games/jets-at-cardinals-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:39.076Z",
+      "status": 200,
+      "bytes": 1183967,
+      "sha256": "a647cc9057bad92a95fbe5e22e732c8212d1aba7653243cf3ad7fea1b20cde84"
+    },
+    {
+      "name": "game-401873136",
+      "url": "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:39.386Z",
+      "status": 200,
+      "bytes": 1197736,
+      "sha256": "b271c865a4c0bfff6b515ff8b512136b16034b93856b9d67153f67d4616ac3c1"
+    },
+    {
+      "name": "game-401873137",
+      "url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:39.702Z",
+      "status": 200,
+      "bytes": 1209918,
+      "sha256": "6520c5c304af459f2c13fc6bef98f4aab665685ea324d5ac9c5b74b77544c947"
+    },
+    {
+      "name": "game-401873138",
+      "url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:39.829Z",
+      "status": 200,
+      "bytes": 1126292,
+      "sha256": "52fc8f56f2f4e43b01af0e7efe166bc6567da1c4fc5095577782ebabb5162154"
+    },
+    {
+      "name": "game-401873139",
+      "url": "https://www.nfl.com/games/patriots-at-chiefs-2026-reg-15",
+      "checkedAt": "2026-12-29T09:20:39.948Z",
+      "status": 200,
+      "bytes": 1184244,
+      "sha256": "460149a7c49e4cfe158749eb152ad3f85084e9baf2e8b795b00d0326c144e429"
+    },
+    {
+      "name": "game-401873140",
+      "url": "https://www.nfl.com/games/texans-at-eagles-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.055Z",
+      "status": 200,
+      "bytes": 1211381,
+      "sha256": "8e5aeb3d5a11d8db3694320d70dabcc034bf66fc4142ab84cb4f154d62ff528f"
+    },
+    {
+      "name": "game-401873141",
+      "url": "https://www.nfl.com/games/packers-at-bears-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.165Z",
+      "status": 200,
+      "bytes": 1171236,
+      "sha256": "a84e28193a2dedda64a15c035a07195450513bcc32567d2958b208411f042ec1"
+    },
+    {
+      "name": "game-401873142",
+      "url": "https://www.nfl.com/games/bills-at-broncos-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.276Z",
+      "status": 200,
+      "bytes": 1228928,
+      "sha256": "9a5017fa824ddb978ed1ddf83ac7e20b5833ce9709fbc3710d13384b4ba40fcd"
+    },
+    {
+      "name": "game-401873143",
+      "url": "https://www.nfl.com/games/rams-at-seahawks-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.384Z",
+      "status": 200,
+      "bytes": 1175891,
+      "sha256": "848d4b8a54ba0fbb749026722972c64b7c3b95a33bcc79278ef45b8722eafd90"
+    },
+    {
+      "name": "game-401873145",
+      "url": "https://www.nfl.com/games/bengals-at-colts-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.509Z",
+      "status": 200,
+      "bytes": 1246934,
+      "sha256": "8bce9db31e98c12d0a1a5a4736b767777152db870577967572371f231eaa6f58"
+    },
+    {
+      "name": "game-401873147",
+      "url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.618Z",
+      "status": 200,
+      "bytes": 1185324,
+      "sha256": "d777e7e5ec62cfe7fa948f1da1363d41d04dd69c288b8aa82b2f0452ab297969"
+    },
+    {
+      "name": "game-401873144",
+      "url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.722Z",
+      "status": 200,
+      "bytes": 1199603,
+      "sha256": "f7e488b24aaf1f799aa487124cb2173c99fee85f04c751db1aa8c8f6f855d51c"
+    },
+    {
+      "name": "game-401873146",
+      "url": "https://www.nfl.com/games/buccaneers-at-falcons-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.832Z",
+      "status": 200,
+      "bytes": 1161872,
+      "sha256": "4c74af4eaf71e9c98f85519f28ed113d4e52e952e919ef62371149adb047d663"
+    },
+    {
+      "name": "game-401873148",
+      "url": "https://www.nfl.com/games/cardinals-at-saints-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:40.949Z",
+      "status": 200,
+      "bytes": 1222902,
+      "sha256": "f1f40255624d752a3fb05ba59229126a89ba71096e38725fce5138013ecb8667"
+    },
+    {
+      "name": "game-401873149",
+      "url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.058Z",
+      "status": 200,
+      "bytes": 1234194,
+      "sha256": "e17b9e17baed4396e88546bfb15336ace176582d12d5e0ecfa5b18893934b8fa"
+    },
+    {
+      "name": "game-401873150",
+      "url": "https://www.nfl.com/games/chargers-at-dolphins-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.173Z",
+      "status": 200,
+      "bytes": 1222034,
+      "sha256": "3f16277ec21257519bcafb89cbaf27bd5657e28c188ba062d812ab82b8ccf79a"
+    },
+    {
+      "name": "game-401873151",
+      "url": "https://www.nfl.com/games/patriots-at-jets-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.281Z",
+      "status": 200,
+      "bytes": 1152649,
+      "sha256": "c6ad14854588072d2019d8f556aa28897e52801c5641fa463ec50d9ecc39db1a"
+    },
+    {
+      "name": "game-401873152",
+      "url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.415Z",
+      "status": 200,
+      "bytes": 1188029,
+      "sha256": "5fe8e20d099a66c6cd7537237b4084af5d61923336db5ad2436b0d6bd6b6b52e"
+    },
+    {
+      "name": "game-401873153",
+      "url": "https://www.nfl.com/games/49ers-at-chiefs-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.464Z",
+      "status": 200,
+      "bytes": 1204006,
+      "sha256": "a9821ed1ec7aa0f61aae8097122b5a8d3ff1c464c0c8aedad41165500663ec56"
+    },
+    {
+      "name": "game-401873154",
+      "url": "https://www.nfl.com/games/jaguars-at-cowboys-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.580Z",
+      "status": 200,
+      "bytes": 1250680,
+      "sha256": "05100a32231b726576c8c2dbcc0982eec5c4d44b55d22233a3e2321f86a6c05a"
+    },
+    {
+      "name": "game-401873155",
+      "url": "https://www.nfl.com/games/giants-at-lions-2026-reg-16",
+      "checkedAt": "2026-12-29T09:20:41.704Z",
+      "status": 200,
+      "bytes": 1172120,
+      "sha256": "7de851a0b0c0f7945872c97a0f8c1db2e7733d653629736ef7800bbcc73ca003"
+    }
+  ],
+  "sourceDiscrepancies": [],
+  "retimedUnpublished": [],
+  "gameEvidence": {
+    "401873124": {
+      "eventId": "401873124",
+      "officialWeek": 15,
+      "away": "san-francisco-49ers",
+      "home": "los-angeles-chargers",
+      "kickoffUtc": "2026-12-18T01:15Z",
+      "primaryUSNetwork": "Prime Video",
+      "networks": [
+        "Prime Video"
+      ],
+      "status": "final",
+      "awayScore": 31,
+      "homeScore": 21,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873124"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "49ers-at-chargers-2026-reg-15"
+        }
+      ]
+    },
+    "401873125": {
+      "eventId": "401873125",
+      "officialWeek": 15,
+      "away": "seattle-seahawks",
+      "home": "philadelphia-eagles",
+      "kickoffUtc": "2026-12-19T22:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 25,
+      "homeScore": 17,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873125"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "seahawks-at-eagles-2026-reg-15"
+        }
+      ]
+    },
+    "401873126": {
+      "eventId": "401873126",
+      "officialWeek": 15,
+      "away": "chicago-bears",
+      "home": "buffalo-bills",
+      "kickoffUtc": "2026-12-20T01:20Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 28,
+      "homeScore": 34,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873126"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "bears-at-bills-2026-reg-15"
+        }
+      ]
+    },
+    "401873127": {
+      "eventId": "401873127",
+      "officialWeek": 15,
+      "away": "atlanta-falcons",
+      "home": "washington-commanders",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 22,
+      "homeScore": 21,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873127"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "falcons-at-commanders-2026-reg-15"
+        }
+      ]
+    },
+    "401873128": {
+      "eventId": "401873128",
+      "officialWeek": 15,
+      "away": "baltimore-ravens",
+      "home": "pittsburgh-steelers",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 13,
+      "homeScore": 13,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873128"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "ravens-at-steelers-2026-reg-15"
+        }
+      ]
+    },
+    "401873129": {
+      "eventId": "401873129",
+      "officialWeek": 15,
+      "away": "cincinnati-bengals",
+      "home": "carolina-panthers",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 20,
+      "homeScore": 45,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873129"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "bengals-at-panthers-2026-reg-15"
+        }
+      ]
+    },
+    "401873130": {
+      "eventId": "401873130",
+      "officialWeek": 15,
+      "away": "cleveland-browns",
+      "home": "new-york-giants",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 13,
+      "homeScore": 21,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873130"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "browns-at-giants-2026-reg-15"
+        }
+      ]
+    },
+    "401873131": {
+      "eventId": "401873131",
+      "officialWeek": 15,
+      "away": "indianapolis-colts",
+      "home": "tennessee-titans",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 14,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873131"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "colts-at-titans-2026-reg-15"
+        }
+      ]
+    },
+    "401873132": {
+      "eventId": "401873132",
+      "officialWeek": 15,
+      "away": "jacksonville-jaguars",
+      "home": "houston-texans",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 16,
+      "homeScore": 10,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873132"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "jaguars-at-texans-2026-reg-15"
+        }
+      ]
+    },
+    "401873133": {
+      "eventId": "401873133",
+      "officialWeek": 15,
+      "away": "miami-dolphins",
+      "home": "green-bay-packers",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 7,
+      "homeScore": 28,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873133"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "dolphins-at-packers-2026-reg-15"
+        }
+      ]
+    },
+    "401873134": {
+      "eventId": "401873134",
+      "officialWeek": 15,
+      "away": "new-orleans-saints",
+      "home": "tampa-bay-buccaneers",
+      "kickoffUtc": "2026-12-20T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 32,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873134"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "saints-at-buccaneers-2026-reg-15"
+        }
+      ]
+    },
+    "401873135": {
+      "eventId": "401873135",
+      "officialWeek": 15,
+      "away": "new-york-jets",
+      "home": "arizona-cardinals",
+      "kickoffUtc": "2026-12-20T21:05Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 35,
+      "homeScore": 14,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873135"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "jets-at-cardinals-2026-reg-15"
+        }
+      ]
+    },
+    "401873136": {
+      "eventId": "401873136",
+      "officialWeek": 15,
+      "away": "dallas-cowboys",
+      "home": "los-angeles-rams",
+      "kickoffUtc": "2026-12-20T21:25Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 23,
+      "homeScore": 30,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873136"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "cowboys-at-rams-2026-reg-15"
+        }
+      ]
+    },
+    "401873137": {
+      "eventId": "401873137",
+      "officialWeek": 15,
+      "away": "denver-broncos",
+      "home": "las-vegas-raiders",
+      "kickoffUtc": "2026-12-20T21:25Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 31,
+      "homeScore": 30,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873137"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "broncos-at-raiders-2026-reg-15"
+        }
+      ]
+    },
+    "401873138": {
+      "eventId": "401873138",
+      "officialWeek": 15,
+      "away": "detroit-lions",
+      "home": "minnesota-vikings",
+      "kickoffUtc": "2026-12-21T01:20Z",
+      "primaryUSNetwork": "NBC",
+      "networks": [
+        "NBC"
+      ],
+      "status": "final",
+      "awayScore": 27,
+      "homeScore": 24,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873138"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "lions-at-vikings-2026-reg-15"
+        }
+      ]
+    },
+    "401873139": {
+      "eventId": "401873139",
+      "officialWeek": 15,
+      "away": "new-england-patriots",
+      "home": "kansas-city-chiefs",
+      "kickoffUtc": "2026-12-22T01:15Z",
+      "primaryUSNetwork": "ESPN",
+      "networks": [
+        "ESPN"
+      ],
+      "status": "final",
+      "awayScore": 23,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=15&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.818Z",
+          "rawSha256": "c18be0c8f2d9aaa4de6e56be248fc79ce1b29a2a13c2a847358d6c9b221971e1",
+          "record": "401873139"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-15",
+          "checkedAt": "2026-12-29T09:20:35.461Z",
+          "rawSha256": "2920bc47cac009b8254ae665592cef867e744b5e5ea8977647644afd2969b283",
+          "record": "patriots-at-chiefs-2026-reg-15"
+        }
+      ]
+    },
+    "401873140": {
+      "eventId": "401873140",
+      "officialWeek": 16,
+      "away": "houston-texans",
+      "home": "philadelphia-eagles",
+      "kickoffUtc": "2026-12-25T01:15Z",
+      "primaryUSNetwork": "Prime Video",
+      "networks": [
+        "Prime Video"
+      ],
+      "status": "final",
+      "awayScore": 17,
+      "homeScore": 13,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873140"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "texans-at-eagles-2026-reg-16"
+        }
+      ]
+    },
+    "401873141": {
+      "eventId": "401873141",
+      "officialWeek": 16,
+      "away": "green-bay-packers",
+      "home": "chicago-bears",
+      "kickoffUtc": "2026-12-25T18:00Z",
+      "primaryUSNetwork": "Netflix",
+      "networks": [
+        "Netflix"
+      ],
+      "status": "final",
+      "awayScore": 19,
+      "homeScore": 21,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873141"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "packers-at-bears-2026-reg-16"
+        }
+      ]
+    },
+    "401873142": {
+      "eventId": "401873142",
+      "officialWeek": 16,
+      "away": "buffalo-bills",
+      "home": "denver-broncos",
+      "kickoffUtc": "2026-12-25T21:30Z",
+      "primaryUSNetwork": "Netflix",
+      "networks": [
+        "Netflix"
+      ],
+      "status": "final",
+      "awayScore": 24,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873142"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "bills-at-broncos-2026-reg-16"
+        }
+      ]
+    },
+    "401873143": {
+      "eventId": "401873143",
+      "officialWeek": 16,
+      "away": "los-angeles-rams",
+      "home": "seattle-seahawks",
+      "kickoffUtc": "2026-12-26T01:15Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 13,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873143"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "rams-at-seahawks-2026-reg-16"
+        }
+      ]
+    },
+    "401873144": {
+      "eventId": "401873144",
+      "officialWeek": 16,
+      "away": "carolina-panthers",
+      "home": "pittsburgh-steelers",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 16,
+      "homeScore": 6,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873144"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "panthers-at-steelers-2026-reg-16"
+        }
+      ]
+    },
+    "401873145": {
+      "eventId": "401873145",
+      "officialWeek": 16,
+      "away": "cincinnati-bengals",
+      "home": "indianapolis-colts",
+      "kickoffUtc": "2026-12-26T21:30Z",
+      "primaryUSNetwork": "NFL Network",
+      "networks": [
+        "NFL Network"
+      ],
+      "status": "final",
+      "awayScore": 41,
+      "homeScore": 23,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873145"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "bengals-at-colts-2026-reg-16"
+        }
+      ]
+    },
+    "401873146": {
+      "eventId": "401873146",
+      "officialWeek": 16,
+      "away": "tampa-bay-buccaneers",
+      "home": "atlanta-falcons",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 26,
+      "homeScore": 9,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873146"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "buccaneers-at-falcons-2026-reg-16"
+        }
+      ]
+    },
+    "401873147": {
+      "eventId": "401873147",
+      "officialWeek": 16,
+      "away": "washington-commanders",
+      "home": "minnesota-vikings",
+      "kickoffUtc": "2026-12-27T01:00Z",
+      "primaryUSNetwork": "NFL Network",
+      "networks": [
+        "NFL Network"
+      ],
+      "status": "final",
+      "awayScore": 17,
+      "homeScore": 10,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873147"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "commanders-at-vikings-2026-reg-16"
+        }
+      ]
+    },
+    "401873148": {
+      "eventId": "401873148",
+      "officialWeek": 16,
+      "away": "arizona-cardinals",
+      "home": "new-orleans-saints",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 16,
+      "homeScore": 41,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873148"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "cardinals-at-saints-2026-reg-16"
+        }
+      ]
+    },
+    "401873149": {
+      "eventId": "401873149",
+      "officialWeek": 16,
+      "away": "cleveland-browns",
+      "home": "baltimore-ravens",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 20,
+      "homeScore": 23,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873149"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "browns-at-ravens-2026-reg-16"
+        }
+      ]
+    },
+    "401873150": {
+      "eventId": "401873150",
+      "officialWeek": 16,
+      "away": "los-angeles-chargers",
+      "home": "miami-dolphins",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 22,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873150"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "chargers-at-dolphins-2026-reg-16"
+        }
+      ]
+    },
+    "401873151": {
+      "eventId": "401873151",
+      "officialWeek": 16,
+      "away": "new-england-patriots",
+      "home": "new-york-jets",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 0,
+      "homeScore": 34,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873151"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "patriots-at-jets-2026-reg-16"
+        }
+      ]
+    },
+    "401873152": {
+      "eventId": "401873152",
+      "officialWeek": 16,
+      "away": "tennessee-titans",
+      "home": "las-vegas-raiders",
+      "kickoffUtc": "2026-12-27T21:05Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "final",
+      "awayScore": 10,
+      "homeScore": 16,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873152"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "titans-at-raiders-2026-reg-16"
+        }
+      ]
+    },
+    "401873153": {
+      "eventId": "401873153",
+      "officialWeek": 16,
+      "away": "san-francisco-49ers",
+      "home": "kansas-city-chiefs",
+      "kickoffUtc": "2026-12-27T21:25Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "final",
+      "awayScore": 9,
+      "homeScore": 20,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873153"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "49ers-at-chiefs-2026-reg-16"
+        }
+      ]
+    },
+    "401873154": {
+      "eventId": "401873154",
+      "officialWeek": 16,
+      "away": "jacksonville-jaguars",
+      "home": "dallas-cowboys",
+      "kickoffUtc": "2026-12-28T01:20Z",
+      "primaryUSNetwork": "NBC",
+      "networks": [
+        "NBC"
+      ],
+      "status": "final",
+      "awayScore": 30,
+      "homeScore": 24,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873154"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "jaguars-at-cowboys-2026-reg-16"
+        }
+      ]
+    },
+    "401873155": {
+      "eventId": "401873155",
+      "officialWeek": 16,
+      "away": "new-york-giants",
+      "home": "detroit-lions",
+      "kickoffUtc": "2026-12-29T01:15Z",
+      "primaryUSNetwork": "ESPN",
+      "networks": [
+        "ESPN"
+      ],
+      "status": "final",
+      "awayScore": 10,
+      "homeScore": 17,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network",
+        "final_status",
+        "away_score",
+        "home_score"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.889Z",
+          "rawSha256": "2a1c385f1ce8c8511212a396075d723bfd0fa79577a932263d1d45c2551f1456",
+          "record": "401873155"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-16",
+          "checkedAt": "2026-12-29T09:20:35.607Z",
+          "rawSha256": "2d5055a878d54be91a78ce8298e23021f74a15e184eb0faedbf274b57ee94301",
+          "record": "giants-at-lions-2026-reg-16"
+        }
+      ]
+    },
+    "401873156": {
+      "eventId": "401873156",
+      "officialWeek": 17,
+      "away": "baltimore-ravens",
+      "home": "cincinnati-bengals",
+      "kickoffUtc": "2027-01-01T01:15Z",
+      "primaryUSNetwork": "Prime Video",
+      "networks": [
+        "Prime Video"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873156"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "ravens-at-bengals-2026-reg-17"
+        }
+      ]
+    },
+    "401873157": {
+      "eventId": "401873157",
+      "officialWeek": 17,
+      "away": "denver-broncos",
+      "home": "new-england-patriots",
+      "kickoffUtc": "2027-01-04T01:20Z",
+      "primaryUSNetwork": "NBC",
+      "networks": [
+        "NBC"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873157"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "broncos-at-patriots-2026-reg-17"
+        }
+      ]
+    },
+    "401873158": {
+      "eventId": "401873158",
+      "officialWeek": 17,
+      "away": "kansas-city-chiefs",
+      "home": "los-angeles-chargers",
+      "kickoffUtc": "2027-01-03T01:00Z",
+      "primaryUSNetwork": "PEACOCK",
+      "networks": [
+        "PEACOCK"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873158"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "chiefs-at-chargers-2026-reg-17"
+        }
+      ]
+    },
+    "401873159": {
+      "eventId": "401873159",
+      "officialWeek": 17,
+      "away": "los-angeles-rams",
+      "home": "tampa-bay-buccaneers",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873159"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "rams-at-buccaneers-2026-reg-17"
+        }
+      ]
+    },
+    "401873160": {
+      "eventId": "401873160",
+      "officialWeek": 17,
+      "away": "washington-commanders",
+      "home": "jacksonville-jaguars",
+      "kickoffUtc": "2027-01-02T21:30Z",
+      "primaryUSNetwork": "NBC",
+      "networks": [
+        "NBC"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873160"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "commanders-at-jaguars-2026-reg-17"
+        }
+      ]
+    },
+    "401873161": {
+      "eventId": "401873161",
+      "officialWeek": 17,
+      "away": "buffalo-bills",
+      "home": "miami-dolphins",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873161"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "bills-at-dolphins-2026-reg-17"
+        }
+      ]
+    },
+    "401873162": {
+      "eventId": "401873162",
+      "officialWeek": 17,
+      "away": "indianapolis-colts",
+      "home": "cleveland-browns",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873162"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "colts-at-browns-2026-reg-17"
+        }
+      ]
+    },
+    "401873163": {
+      "eventId": "401873163",
+      "officialWeek": 17,
+      "away": "minnesota-vikings",
+      "home": "new-york-jets",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873163"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "vikings-at-jets-2026-reg-17"
+        }
+      ]
+    },
+    "401873164": {
+      "eventId": "401873164",
+      "officialWeek": 17,
+      "away": "new-orleans-saints",
+      "home": "atlanta-falcons",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873164"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "saints-at-falcons-2026-reg-17"
+        }
+      ]
+    },
+    "401873165": {
+      "eventId": "401873165",
+      "officialWeek": 17,
+      "away": "new-york-giants",
+      "home": "dallas-cowboys",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873165"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "giants-at-cowboys-2026-reg-17"
+        }
+      ]
+    },
+    "401873166": {
+      "eventId": "401873166",
+      "officialWeek": 17,
+      "away": "pittsburgh-steelers",
+      "home": "tennessee-titans",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873166"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "steelers-at-titans-2026-reg-17"
+        }
+      ]
+    },
+    "401873167": {
+      "eventId": "401873167",
+      "officialWeek": 17,
+      "away": "seattle-seahawks",
+      "home": "carolina-panthers",
+      "kickoffUtc": "2027-01-03T18:00Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873167"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "seahawks-at-panthers-2026-reg-17"
+        }
+      ]
+    },
+    "401873168": {
+      "eventId": "401873168",
+      "officialWeek": 17,
+      "away": "las-vegas-raiders",
+      "home": "arizona-cardinals",
+      "kickoffUtc": "2027-01-03T21:05Z",
+      "primaryUSNetwork": "CBS",
+      "networks": [
+        "CBS"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873168"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "raiders-at-cardinals-2026-reg-17"
+        }
+      ]
+    },
+    "401873169": {
+      "eventId": "401873169",
+      "officialWeek": 17,
+      "away": "detroit-lions",
+      "home": "chicago-bears",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873169"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "lions-at-bears-2026-reg-17"
+        }
+      ]
+    },
+    "401873170": {
+      "eventId": "401873170",
+      "officialWeek": 17,
+      "away": "philadelphia-eagles",
+      "home": "san-francisco-49ers",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "primaryUSNetwork": "FOX",
+      "networks": [
+        "FOX"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873170"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "eagles-at-49ers-2026-reg-17"
+        }
+      ]
+    },
+    "401873171": {
+      "eventId": "401873171",
+      "officialWeek": 17,
+      "away": "houston-texans",
+      "home": "green-bay-packers",
+      "kickoffUtc": "2027-01-05T01:15Z",
+      "primaryUSNetwork": "ESPN",
+      "networks": [
+        "ESPN"
+      ],
+      "status": "scheduled",
+      "awayScore": null,
+      "homeScore": null,
+      "verifiedFields": [
+        "opponents",
+        "date",
+        "kickoff",
+        "primary_network"
+      ],
+      "sources": [
+        {
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
+          "checkedAt": "2026-12-29T09:20:34.971Z",
+          "rawSha256": "fc3ccc3b55f84675dcce24ba3b27bcefd27ed4ae14eacc4f1f07a0621160c746",
+          "record": "401873171"
+        },
+        {
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-17",
+          "checkedAt": "2026-12-29T09:20:35.693Z",
+          "rawSha256": "a9a96cba905faa44f86c5035f3a7bc7ada76b6ac0321ed5594fce170cd767372",
+          "record": "texans-at-packers-2026-reg-17"
+        }
+      ]
+    }
+  },
+  "digestScope": "schedule/results/standings"
+}

@@ -18,6 +18,24 @@ interface Week16Notice {
 
 const notices: Week16Notice[] = [
   {
+    gameId: "401873155",
+    matchup: "Giants at Lions",
+    date: "2026-12-28",
+    dateLabel: "Dec. 28, 2026",
+    kind: "official game-day and postgame participation",
+    items: [
+      "Amon-Ra St. Brown was active and played for Detroit. Isiah Pacheco was inactive.",
+      "J.J. McCarthy started for New York. He left late with an injury to his throwing hand, and Jameis Winston finished the game at quarterback.",
+    ],
+    note: "John Harbaugh confirmed the hand injury after the game. Week 17 availability was pending at the time of the postgame report.",
+    sources: [
+      { label: "Lions inactives", url: "https://www.detroitlions.com/news/inactives-lions-vs-giants-stbrown-teslaa-vaki" },
+      { label: "Lions postgame recap", url: "https://www.detroitlions.com/news/recap-lions-vs-giants-gibbs-williams-stbrown-goff" },
+      { label: "Giants inactives", url: "https://www.giants.com/news/monday-night-football-injury-report-detroit-lions-amon-ra-st-brown-status-deonte-banks-paulson-adebo" },
+      { label: "NFL postgame injury report", url: "https://amp.nfl.com/news/giants-qb-j-j-mccarthy-exits-late-in-monday-night-loss-to-lions-with-unspecified-hand-injury" },
+    ],
+  },
+  {
     gameId: "401873144",
     matchup: "Panthers at Steelers",
     date: "2026-12-27",

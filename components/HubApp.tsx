@@ -46,6 +46,7 @@ import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availabili
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import { Week15Availability } from "./week15-availability";
 import { Week16Availability } from "./week16-availability";
+import { Week17Availability } from "./week17-availability";
 
 const teamFor = getTeam;
 
@@ -65,6 +66,7 @@ async function GameRoute({ gameId }: { gameId: string }) {
       injuryNotes={<>
         <LiveInjuries view="game" gameId={gameId} />
         <Week16Availability gameId={gameId} />
+        <Week17Availability gameId={gameId} />
       </>}
       weekNotes={<>
         <Week15Availability gameId={gameId} />

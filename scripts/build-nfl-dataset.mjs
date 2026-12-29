@@ -1,14 +1,13 @@
-/**
- * Builds the NFL dataset for DukeFantasy from ESPN's free public API.
- * Unlike CFBApex (build-time frozen), this runs at BUILD time but the
- * Worker fetches live scoreboard data at REQUEST time for real-time scores.
- *
- * Run: node scripts/build-nfl-dataset.mjs
- */
+// Historical mixed-source builder. Disabled for both pinned publication and live refresh.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { materializeVerifiedSnapshot } from "./verified-snapshot.mjs";
+
+// This CLI builds only the mixed NFL edition. Refuse before reading game-day
+// inputs, opening a socket, creating a staging directory or replacing history.
+console.error("Item 103: NFL edition refresh unavailable pending verified use rights.");
+process.exit(69);
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 if (!process.argv.includes("--live")) {

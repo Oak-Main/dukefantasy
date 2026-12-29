@@ -11,6 +11,7 @@ import { Week14JacksonvilleAvailability } from "./week14-jacksonville-availabili
 import { Week14SundayAvailability } from "./week14-sunday-availability";
 import { Week15Availability } from "./week15-availability";
 import { Week16Availability } from "./week16-availability";
+import { Week17Availability } from "./week17-availability";
 import { WeeklyInjuryReport } from "./weekly-injury-report";
 
 function StatusPill({ status }: { status: InjuryStatus }) {
@@ -215,6 +216,7 @@ function PracticeReports({ week, teamBySlug }: { week: number; teamBySlug: Reado
 export function InjuryArchivePage({ week, teams }: { week: number; teams: readonly BroadcastTeam[] }) {
   const teamBySlug = new Map(teams.map((team) => [team.slug, team]));
   const reports: Record<number, ReactNode> = {
+    17: <Week17Availability />,
     16: <Week16Availability />,
     15: <Week15Availability />,
     14: <><Week14SundayAvailability /><Week14JacksonvilleAvailability /></>,
