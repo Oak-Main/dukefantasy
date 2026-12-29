@@ -286,3 +286,5 @@ The edition was rebuilt rather than patched. The first 2026-12-07 edition had be
 - 2026-12-23. Practice designations are not game statuses, and a starter announcement is not a game-day inactive list. Later-week kickoffs and networks still come from ESPN alone until the edition that publishes that week, so compare them with the league's schedule after flex announcements.
 
 - 2026-12-29. Week 16 is complete and its last game has dated inactive lists from both clubs and the NFL. Week 17 health notes carry the team's reported status and the date. Further testing, concussion protocol and missed practice do not establish future game-day designations. League and contest roster-lock settings vary.
+
+- 2026-12-29. The hidden Markdown asset route can briefly return a prior Worker revision after public routes have converged. An expected 404 is eligible for up to 16 exact-release checks with six-second spacing. Continued revision mismatches, unexpected HTTP statuses and missing noindex on the accepted response fail verification.
