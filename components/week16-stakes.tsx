@@ -5,6 +5,17 @@ const saturdayRecap = "https://www.nfl.com/news/week-16-saturday-doubleheader-wh
 
 /** Dated pregame scenarios and narrowly scoped, sourced final notes. */
 export function Week16Stakes({ gameId, status }: { gameId: string; status: GameStatus }) {
+  if (gameId === "401873155" && status === "final") {
+    return (
+      <section className="content-section" aria-labelledby="week16-detroit-result">
+        <h2 id="week16-detroit-result">Detroit’s Dec. 28 final and NFC division races</h2>
+        <p>Detroit defeated New York 17–10, closing Week 16 with all 16 games final. Jahmyr Gibbs carried 24 times for 94 yards and a rushing touchdown, caught four passes for 10 yards and a receiving touchdown, and lost one fumble. Amon-Ra St. Brown caught five passes for 104 yards. Fantasy scoring depends on league settings.</p>
+        <p>Detroit and Chicago both finished Week 16 at 12–3. The winner of their Jan. 3 matchup (1:25 p.m. PT on FOX) clinches the NFC North. New York (8–6–1) leads Washington (7–7–1) by one game. A Giants win and a Washington loss in Week 17 would secure the NFC East for New York. Both division titles remained open after Monday’s final.</p>
+        <p>On Dec. 28, the NFL announced Gibbs as its first 2027 Pro Bowl selection. At the time, the remaining rosters were scheduled to be revealed on ABC at 7 p.m. PT (10 p.m. ET) on Dec. 30. The announced format calls for no alternates. <a href="https://www.nfl.com/news/lions-rb-jahmyr-gibbs-announced-as-first-player-on-2027-pro-bowl-team">NFL Pro Bowl announcement</a></p>
+        <p><a href="https://www.detroitlions.com/news/recap-lions-vs-giants-gibbs-williams-stbrown-goff">Lions recap</a>{" · "}<a href="https://www.giants.com/news/instant-analysis-giants-fall-to-lions-17-10">Giants recap</a>{" · "}<a href="https://www.nfl.com/games/giants-at-lions-2026-reg-16">NFL game center</a>{" · "}<a href="https://amp.nfl.com/news/giants-qb-j-j-mccarthy-exits-late-in-monday-night-loss-to-lions-with-unspecified-hand-injury">NFL postseason context</a>{" · "}<a href="https://www.nfl.com/news/week-17-schedule-change">Week 17 schedule</a></p>
+      </section>
+    );
+  }
   if (gameId === "401873144" && status === "final") {
     return (
       <section className="content-section" aria-labelledby="week16-carolina-result">

@@ -12,6 +12,7 @@ import { AeoReferenceGuide } from "./AeoReferenceGuide";
 import { EvidenceLinks } from "./evidence-links";
 import { LiveInjuries } from "./live-injuries";
 import { Week16Availability } from "./week16-availability";
+import { Week17Availability } from "./week17-availability";
 import { FANTASY_DESK_AEO_GUIDE } from "@/lib/aeo-content";
 import type { BroadcastTeam } from "@/lib/homepage";
 import { byeTeams, deskLead, refreshWeek, weeklyDesk } from "@/lib/content-refresh";
@@ -179,8 +180,13 @@ export function FantasyDeskPage({ teams }: { teams: BroadcastTeam[] }) {
         <p>Week 16 begins Thursday, Dec. 24 at 5:15 p.m. PT (8:15 p.m. ET). Check your own league or contest’s published roster-lock rules: individual kickoff locks, full-lineup locks and contest deadlines can differ.</p>
         <p><a href="https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16">NFL Week 16 schedule</a></p>
       </section>}
+      {refreshWeek === 17 && <section className="db-section" aria-label="Week 17 lineup planning">
+        <p>Week 17 opens Thursday, Dec. 31 at 5:15 p.m. PT (8:15 p.m. ET). Check your league or contest’s roster-lock rules before the first kickoff.</p>
+        <p><a href="https://www.nfl.com/news/week-17-schedule-change">Official Week 17 schedule</a>{" · "}<a href="/injuries/week-16">Week 16 injury and inactive archive</a></p>
+      </section>}
       <LiveInjuries view="desk" />
       {refreshWeek === 16 && <Week16Availability />}
+      {refreshWeek === 17 && <Week17Availability />}
       {weeklyDesk && <section className="db-section" aria-label="Weekly lineup notes">
         <p>Desk review · {weeklyDesk.asOf}</p>
         <div className="db-ledger-grid">

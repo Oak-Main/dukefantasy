@@ -1,9 +1,9 @@
 import { inactiveReports, practiceReports, refreshWeek } from "./content-refresh.ts";
 import { injuryResearch } from "./injury-report.ts";
 
-/** Weeks 14 to 16 have hand-written pages; the rest follow the published data. A week is archived once the site has moved past it. */
+/** Weeks 14 to 17 have hand-written pages; the rest follow the published data. A week is archived once the site has moved past it. */
 export const injuryArchiveWeeks: readonly number[] = [...new Set([
-  16, 15, 14,
+  17, 16, 15, 14,
   ...(injuryResearch.week ? [injuryResearch.week] : []),
   ...inactiveReports.map((report) => report.week),
   ...practiceReports.map((report) => report.week),

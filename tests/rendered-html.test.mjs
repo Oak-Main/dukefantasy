@@ -996,11 +996,15 @@ test("Jacksonville's dated game-day list and earlier injury report server-render
 });
 
 
+function week16ReportRoutes() {
+  return currentSnapshot().season.currentWeek > 16 ? ["/injuries/week-16"] : ["/injuries", "/fantasy-desk"];
+}
+
 test("Week 16 team announcements are dated and scoped to their exact games", async () => {
   const rams = (await (await fetchRoute("/games/401873143")).text()).replaceAll("<!-- -->", "");
   const cards = (await (await fetchRoute("/games/401873148")).text()).replaceAll("<!-- -->", "");
   const patriots = (await (await fetchRoute("/games/401873139")).text()).replaceAll("<!-- -->", "");
-  const injuries = (await (await fetchRoute("/injuries")).text()).replaceAll("<!-- -->", "");
+  const injuries = (await (await fetchRoute(week16ReportRoutes()[0])).text()).replaceAll("<!-- -->", "");
   assert.match(rams, /Davante Adams · Ruled out for Friday’s Seahawks game \(hamstring\)/);
   assert.doesNotMatch(rams, /plan to open his 21-day practice window/);
   assert.doesNotMatch(rams, /Carson Beck · Announced/);
@@ -1030,12 +1034,12 @@ test("Week 16 team announcements are dated and scoped to their exact games", asy
 });
 
 test("Christmas Week 16 availability uses final designations and preserves roster distinctions", async () => {
-  const routes = ["/games/401873145", "/games/401873146", "/games/401873153", "/injuries", "/fantasy-desk"];
+  const routes = ["/games/401873145", "/games/401873146", "/games/401873153", ...week16ReportRoutes()];
   const pages = await Promise.all(routes.map(async route => {
     const html = (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
     return html.match(/<section[^>]*id="week16-availability"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
   }));
-  const [colts, falcons, chiefs, injuries, desk] = pages;
+  const [colts, falcons, chiefs, ...weeklyPages] = pages;
   for (const section of pages) {
     assert.match(section, /dateTime="2026-12-25"/i);
   }
@@ -1052,7 +1056,7 @@ test("Christmas Week 16 availability uses final designations and preserves roste
   }
   assert.match(chiefs, /Isaac Guerendo · Questionable.*must be activated/);
   assert.match(chiefs, /Dre Greenlaw · Questionable/);
-  for (const section of [injuries, desk]) {
+  for (const section of weeklyPages) {
     assert.match(section, /Bijan Robinson · Out/);
     assert.match(section, /Chase Brown, Bengals · Questionable/);
     assert.match(section, /Mike Evans · Out/);
@@ -1070,8 +1074,8 @@ test("Week 16 shows the league's Monday simulcast and pregame clinching scenario
 });
 
 test("Week 16 Saturday finals, game-day inactives and later injury designations render on their own routes", async () => {
-  const routes = ["/games/401873145", "/games/401873147", "/games/401873153", "/injuries", "/fantasy-desk"];
-  const [bengals, commanders, chiefs, injuries, desk] = await Promise.all(routes.map(async route => {
+  const routes = ["/games/401873145", "/games/401873147", "/games/401873153", ...week16ReportRoutes()];
+  const [bengals, commanders, chiefs, ...weeklyPages] = await Promise.all(routes.map(async route => {
     return (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "");
   }));
   assert.match(bengals, /Samaje Perine totaled 166 scrimmage yards and two touchdowns/);
@@ -1079,17 +1083,17 @@ test("Week 16 Saturday finals, game-day inactives and later injury designations 
   assert.match(commanders, /Jayden Daniels completed 13 of 19 passes for 218 yards/);
   assert.match(commanders, /Carson Wentz — emergency third QB/);
   assert.doesNotMatch(commanders, /Minnesota clinched/);
-  for (const page of [chiefs, injuries, desk]) {
+  for (const page of [chiefs, ...weeklyPages]) {
     assert.match(page, /Isaac Guerendo · Downgraded to out/);
     assert.match(page, /Dre Greenlaw · Questionable/);
   }
-  for (const page of [injuries, desk]) {
+  for (const page of weeklyPages) {
     assert.match(page, /Ikem Ekwonu, Panthers · Activated from Reserve\/PUP.*remains questionable/);
     assert.match(page, /Amon-Ra St\. Brown, Lions · Questionable/);
   }
 });
 
-test("Week 16 Sunday finals, selected box scores, actual clinches and Monday pending status", async () => {
+test("Week 16 Sunday finals, selected box scores, actual clinches and the dated Sunday archive", async () => {
   const week = currentSnapshot().schedule.filter(game => game.week === 16);
   for (const [id, away, home] of [["401873144",16,6],["401873146",26,9],["401873148",16,41],["401873149",20,23],["401873150",22,20],["401873151",0,34],["401873152",10,16],["401873153",9,20],["401873154",30,24]]) {
     const game = week.find(g => g.id === id);
@@ -1104,7 +1108,7 @@ test("Week 16 Sunday finals, selected box scores, actual clinches and Monday pen
     const monday = week.find(game => game.id === "401873155");
     assert.deepEqual([monday.status, monday.awayScore, monday.homeScore], ["scheduled", null, null]);
   }
-  const routes = ["/games/401873144","/games/401873151","/games/401873153","/games/401873154","/games/401873155","/fantasy-desk"];
+  const routes = ["/games/401873144","/games/401873151","/games/401873153","/games/401873154","/games/401873155",week16ReportRoutes().at(-1)];
   const [car,den,kc,jax,det,desk] = await Promise.all(routes.map(async route => (await (await fetchRoute(route)).text()).replaceAll("<!-- -->", "")));
   assert.match(car, /lost two fumbles/);
   assert.match(car, /15\.7 non-PPR, 16\.7 half-PPR or 17\.7 full-PPR/);
@@ -1118,6 +1122,55 @@ test("Week 16 Sunday finals, selected box scores, actual clinches and Monday pen
   assert.match(det, /Detroit clinched a playoff berth/);
   assert.match(det, /Amon-Ra St\. Brown, Lions · Questionable/);
   assert.match(desk, /Trevor Lawrence returned and played against Dallas/);
+});
+
+test("Week 16 Monday final, scoreboard counts and both official inactive lists are archived", async () => {
+  const week = currentSnapshot().schedule.filter(game => game.week === 16);
+  const monday = week.find(game => game.id === "401873155");
+  assert.deepEqual([monday.status, monday.awayScore, monday.homeScore], ["final", 10, 17]);
+  assert.equal(week.filter(game => game.status === "final").length, 16);
+  const board = (await (await fetchRoute("/scores?week=16")).text()).replaceAll("<!-- -->", "");
+  assert.match(board, /<span>16<\/span><small>FINAL<\/small>/);
+  assert.match(board, /<span>0<\/span><small>SCHEDULED<\/small>/);
+  const game = (await (await fetchRoute("/games/401873155")).text()).replaceAll("<!-- -->", "");
+  assert.match(game, /status--final/);
+  assert.match(game, /four passes for 10 yards and a receiving touchdown, and lost one fumble/);
+  assert.match(game, /Amon-Ra St\. Brown caught five passes for 104 yards/);
+  assert.match(game, /Jameis Winston finished the game/);
+  assert.match(game, /Both division titles remained open/);
+  assert.match(game, /first 2027 Pro Bowl selection/);
+  const archive = (await (await fetchRoute("/injuries/week-16")).text()).replaceAll("<!-- -->", "");
+  for (const page of [game, archive]) {
+    const lists = page.match(/<section[^>]*id="inactives"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+    for (const player of ["Paulson Adebo", "Deonte Banks", "J.C. Davis", "Thomas Fidone II", "Darnell Mooney", "Jon Runyan Jr.", "Dominic Zvada", "Keith Abney II", "Devin Cochran", "Blake Miller", "Isiah Pacheco", "Ennis Rakestraw Jr.", "Isaac TeSlaa", "Tyrus Wheat"]) {
+      assert.ok(lists.includes(`${player} — inactive`), player);
+    }
+  }
+});
+
+test("Week 17 schedule and dated health notices keep pending statuses distinct", async () => {
+  const week = currentSnapshot().schedule.filter(game => game.week === 17);
+  for (const [id, kickoff, network] of [["401873156", "2027-01-01T01:15Z", "Prime Video"], ["401873160", "2027-01-02T21:30Z", "NBC"], ["401873158", "2027-01-03T01:00Z", "Peacock"], ["401873169", "2027-01-03T21:25Z", "FOX"], ["401873157", "2027-01-04T01:20Z", "NBC"]]) {
+    const game = week.find(row => row.id === id);
+    assert.equal(Date.parse(game.kickoffUtc), Date.parse(kickoff));
+    assert.equal(game.broadcast, network);
+  }
+  const current = currentSnapshot().season.currentWeek === 17;
+  const injuries = (await (await fetchRoute(current ? "/injuries" : "/injuries/week-17")).text()).replaceAll("<!-- -->", "");
+  assert.match(injuries, /head coach Jesse Minter confirmed|Head coach Jesse Minter confirmed/);
+  assert.match(injuries, /will not practice this week/);
+  assert.match(injuries, /Smith remains the starter if healthy/);
+  assert.match(injuries, /Lamb entered concussion protocol/);
+  assert.match(injuries, /No diagnosis or Week 17 starter change had been confirmed/);
+  if (current) {
+    assert.doesNotMatch(injuries, /id="week16-availability"/);
+    const desk = (await (await fetchRoute("/fantasy-desk")).text()).replaceAll("<!-- -->", "");
+    assert.match(desk, /Week 17 opens Thursday, Dec\. 31 at 5:15 p\.m\. PT/);
+    assert.match(desk, /id="week-17-lineup-planning"/);
+    assert.doesNotMatch(desk, /id="week16-availability"/);
+  }
+  const unrelated = await (await fetchRoute("/games/401873158")).text();
+  assert.doesNotMatch(unrelated, /id="week17-availability"/);
 });
 
 test("team pages carry NFL content only, and every sitemap page has its own title and description", async () => {
