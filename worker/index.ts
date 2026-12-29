@@ -109,6 +109,7 @@ const worker = {
     // The separate full-data launch remains held.
     const launchReady = false;
     const normalized = normalizedEditorialPath(url.pathname);
+    if (normalized === "/_aeo_kv" || normalized?.startsWith("/_aeo_kv/")) return secureResponse(new Response(null,{status:404,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}}),url,launchReady);
     const mirrorRoute = normalized?.replace(/^\/aeo\//,"/").replace(/\.md$/,"");
     const isMirror = normalized?.endsWith(".md") && editorialMirrors.has(mirrorRoute === "/index" ? "/" : mirrorRoute ?? "");
     const isAsset = normalized && !normalized.includes("..") && (/^\/(?:assets|_next\/static)\/[A-Za-z0-9._/-]+\.(?:js|css|woff2?)$/.test(normalized) || ["/favicon.ico","/icon.png","/robots.txt","/sitemap.xml","/ads.txt","/llms.txt","/.well-known/security.txt"].includes(normalized));

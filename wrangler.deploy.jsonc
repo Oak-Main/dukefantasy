@@ -3,7 +3,7 @@
   "name": "dukefantasy",
   "main": "./dist/server/index.js",
   "build": {
-    "command": "node scripts/check-edition-rights.mjs"
+    "command": "node scripts/check-editorial-artifact.mjs"
   },
   "compatibility_date": "2026-09-01",
   "compatibility_flags": [
@@ -54,5 +54,6 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "preview_urls": false
 }

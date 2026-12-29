@@ -7,8 +7,8 @@ import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { expectedMirrors, sha256 } from "../scripts/pack-release-mirrors.mjs";
 const config = JSON.parse(readFileSync(new URL("../wrangler.deploy.jsonc", import.meta.url), "utf8"));
 assert.equal(config.vars.AEO_RELEASE_MIRRORS, undefined, "unpackaged manual deployments retain the legacy path");
-assert.ok(config.assets.run_worker_first.includes("/_aeo_kv/*"));
-assert.ok(config.assets.run_worker_first.includes("/llms.txt"), "the root static llms.txt must not shadow the release-bound Worker response");
+assert.equal(config.assets.run_worker_first, true);
+assert.equal(config.assets.run_worker_first, true, "no static path may shadow the rights guard");
 const modulesRoot = fileURLToPath(new URL("../dist/server", import.meta.url));
 const assets = fileURLToPath(new URL("../dist/client/_aeo_kv/release/", import.meta.url));
 const scripts = readdirSync(modulesRoot, { recursive: true }).filter(entry => /\.m?js$/.test(String(entry)) && entry !== "index.js");
@@ -59,13 +59,16 @@ test("release-bound canonical, alias, negotiation and HEAD mirror bytes override
     assert.equal(internal.headers.get(header), expected, header);
   }
   const homeMarkdown = await homeResponse.text();
-  assert.match(homeMarkdown, /Detroit defeated the New York Giants 17–10/);
-  assert.ok(homeMarkdown.includes("[Week 16 score archive](https://dukefantasy.com/scores?week=16)"));
-  const editorial = JSON.parse(readFileSync(new URL("../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
-  if (editorial.week === 17) {
-    const deskMarkdown = await (await request("/fantasy-desk.md")).text();
-    assert.match(deskMarkdown, /December 31, with Baltimore at Cincinnati at 5:15 p\.m\. PT/);
-    assert.ok(deskMarkdown.includes("[NFL finalized Week 17 schedule](https://www.nfl.com/news/week-17-schedule-change)"));
+  assert.match(homeMarkdown, /unavailable pending data permission/i);
+  assert.doesNotMatch(homeMarkdown, /Detroit defeated|score archive|Week 16/);
+  const deskMarkdown = await (await request("/fantasy-desk.md")).text();
+  assert.match(deskMarkdown, /Fantasy football basics/i);
+  for (const path of ["/dfs.md","/aeo/dfs.md","/scores","/api/nfl-scoreboard","/logos/nyg.png"]) {
+    await kv.put("dukefantasy.com"+path,"STALE_PROTECTED");
+    const denied = await request(path);
+    assert.equal(denied.status,503,path);
+    assert.match(denied.headers.get("cache-control"),/no-store/);
+    assert.doesNotMatch(await denied.text(),/STALE_PROTECTED/);
   }
   missing = "index.md";
   try {

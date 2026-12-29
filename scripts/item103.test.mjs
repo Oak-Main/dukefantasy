@@ -81,10 +81,10 @@ test("retained logos and the previous edition cannot enter a public asset tree",
   }
 });
 
-test("the direct Wrangler deploy path rejects a retained pre-hold dist", () => {
-  const cfg = JSON.parse(readFileSync(new URL("../wrangler.deploy.jsonc", import.meta.url), "utf8"));
-  assert.equal(cfg.build.command,"node scripts/check-edition-rights.mjs");
-  const result=spawnSync(process.execPath,[fileURLToPath(new URL("check-edition-rights.mjs",import.meta.url))],{encoding:"utf8"});
-  assert.equal(result.status,1);
-  assert.match(result.stderr,/Item 103: mixed NFL edition unavailable/);
+test("the direct Wrangler deploy path requires a sealed independent build", () => {
+  const cfg=JSON.parse(readFileSync(new URL("../wrangler.deploy.jsonc",import.meta.url),"utf8"));
+  assert.equal(cfg.build.command,"node scripts/check-editorial-artifact.mjs");
+  assert.equal(cfg.assets.run_worker_first,true);
+  assert.equal(cfg.preview_urls,false);
+  assert.throws(requirePublishableEdition,/Item 103: mixed NFL edition unavailable/);
 });

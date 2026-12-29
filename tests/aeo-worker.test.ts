@@ -261,10 +261,10 @@ test("unreleased, absent and failed packages cannot resurrect shared or static c
         throw new Error("offline");
       }},
     };
-    for(const path of ["/llms.txt","/fantasy-desk.md","/aeo/index.md","/dfs","/old.md","/aeo/old.md"]) {
+    for(const path of ["/llms.txt","/fantasy-desk.md","/aeo/index.md","/dfs.md","/old.md","/aeo/old.md"]) {
       const r=await handleAeoRequest(new Request("https://dukefantasy.com"+path,{headers:{Accept:"text/markdown"}}),env);
       assert.ok(r);
-      assert.equal(r.status,path.endsWith("old.md")?404:503);
+      assert.equal(r.status,(path.endsWith("old.md")||path==="/dfs.md")?404:503);
       assert.doesNotMatch(await r.text(),/old data/);
     }
   }

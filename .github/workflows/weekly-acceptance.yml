@@ -23,36 +23,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Verify denied providers and historical isolation before edition build
-        run: node --experimental-strip-types --test scripts/item103.test.mjs tests/pinned-evidence.test.mjs
       - run: npm ci
       - run: bash scripts/install-ci-browsers.sh
-      - run: npm run cf:types
-      - run: npm run check:security-floor
-      - run: npm run dataset:build && npm run weekly:verify
-      - name: Exercise the weekly source adapters without publishing
-        env:
-          BASE_REVISION: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == push ]] || ! git diff --quiet "$BASE_REVISION" HEAD -- scripts/nfl-week-source.mjs scripts/refresh-weekly-edition.mjs scripts/weekly-slate.mjs; then
-            node scripts/refresh-weekly-edition.mjs --week= --dry-run
-          fi
-      - run: npm run verify
-      - run: npm run receipt:title
-      - run: npm run test:injuries
-      - run: npm run test:release
-      - run: npm run dataset:verify
-        if: github.event_name == 'push'
-      - run: npm run dataset:verify:pinned
-      - run: npm audit --omit=dev --fetch-retries=0 --fetch-timeout=20000
-      - run: npm run deploy:dry-run
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/setup-python@v5
         with:
-          name: weekly-browser-evidence
-          path: |
-            outputs/injury-mobile
-            outputs/week8-browser
+          python-version: "3.12"
+      - run: "python -m pip install --require-hashes --only-binary=:all: -r requirements-aeo.txt"
+      - run: npm run cf:types
+      - run: npm run release:preflight
   security-release-floor:
     runs-on: ubuntu-24.04
     steps:

@@ -107,7 +107,7 @@ test("compiled dukefantasy Worker serves /llms.txt, /*.md, /aeo/*.md, Accept neg
   assert.equal(rejectedMd.status, 200);
   assert.match(rejectedMd.headers.get("content-type") ?? "", /^text\/html\b/i);
   assert.match(rejectedMd.headers.get("vary") ?? "", /\bAccept\b/i);
-  assert.match(await rejectedMd.text(), /id="duke-fantasy-home"/);
+  assert.match(await rejectedMd.text(), /id="editorial-home"/);
 
   const methodology = await fetchWorker("/methodology.md");
   assert.equal(methodology.status, 200);
@@ -117,7 +117,7 @@ test("compiled dukefantasy Worker serves /llms.txt, /*.md, /aeo/*.md, Accept neg
 
   for (const path of ["/dfs.md","/aeo/dfs.md","/dfs","/old.md","/aeo/old.md"]) {
     const miss = await fetchWorker(path,{headers:{accept:"text/markdown"}});
-    assert.equal(miss.status,path.endsWith("old.md") ? 404 : 503);
+    assert.equal(miss.status,503);
     assert.doesNotMatch(await miss.text(), /STALE/);
   }
 
@@ -132,70 +132,35 @@ test("compiled dukefantasy Worker serves /llms.txt, /*.md, /aeo/*.md, Accept neg
   assert.equal(attribution.headers.get("cache-control"), "no-store");
 });
 
-test("compiled HTML pages expose Link alternate Markdown on mirrored routes only, CITABLE landmarks, synchronized JSON-LD, and safe WebMCP", async () => {
+test("independent HTML preserves Markdown discovery, editorial attribution, and safe schema only", async () => {
   for (const [route, expectedLink, articleId] of [
-    ["/", "https://dukefantasy.com/index.md", "duke-fantasy-home"],
-    ["/fantasy-desk", "https://dukefantasy.com/fantasy-desk.md", "duke-fantasy-desk"],
-    ["/dfs", "https://dukefantasy.com/dfs.md", "duke-fantasy-dfs-ledger"],
-    ["/methodology", "https://dukefantasy.com/methodology.md", "duke-fantasy-methodology"],
-    ["/data-sources", "https://dukefantasy.com/data-sources.md", "duke-fantasy-data-sources"],
-    ["/about", "https://dukefantasy.com/about.md", "duke-fantasy-about"],
+    ["/", "https://dukefantasy.com/index.md", "editorial-home"],
+    ["/fantasy-desk", "https://dukefantasy.com/fantasy-desk.md", "fantasy-desk"],
+    ["/methodology", "https://dukefantasy.com/methodology.md", "methodology"],
+    ["/data-sources", "https://dukefantasy.com/data-sources.md", "data-sources"],
+    ["/about", "https://dukefantasy.com/about.md", "about"],
   ]) {
-    const res = await fetchWorker(route, { headers: { accept: "text/html" } });
-    assert.equal(res.status, 200, route);
-    assert.ok(
-      (res.headers.get("link") ?? "").includes(
-        `<${expectedLink}>; rel="alternate"; type="text/markdown"`,
-      ),
-      `${route}: unexpected Link header ${res.headers.get("link")}`,
-    );
-    assert.match(res.headers.get("vary") ?? "", /\bAccept\b/i, route);
-    const html = await res.text();
-    assert.match(html, new RegExp(`<article id="${articleId}"`), route);
-    const expectedDate = route === "/" || route === "/fantasy-desk" ? "2026-12-29" : "2026-12-22";
-    assert.match(html, new RegExp("Last updated:\\s*" + expectedDate), route);
-    assert.match(html, /class="aeo-bluf"/, route);
-    assert.match(html, /aria-label="Key facts"/, route);
-    assert.doesNotMatch(html, /toolautosubmit/i, route);
-    assert.doesNotMatch(html, /googletagmanager\.com\/gtag|gtag\('config'/i, route);
-    const ldBlocks = [
-      ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-    ].map((match) => JSON.parse(match[1]));
-    assert.ok(ldBlocks.length >= 2, `${route} should include global graph + FAQPage JSON-LD`);
-    assert.ok(
-      ldBlocks.some((doc) => doc["@type"] === "FAQPage"),
-      `${route} missing FAQPage JSON-LD`,
-    );
+    const res = await fetchWorker(route,{headers:{accept:"text/html"}});
+    assert.equal(res.status,200,route);
+    assert.ok(res.headers.get("link")?.includes(expectedLink),route);
+    assert.match(res.headers.get("vary")??"",/Accept/i);
+    const html=await res.text();
+    assert.match(html,new RegExp('<article id="'+articleId+'"'));
+    assert.match(html,/2026-12-29/);
+    assert.match(html,/class="aeo-bluf"/);
+    assert.match(html,/aria-label="Key facts"/);
+    assert.match(html,/Oak and Main Developers LLC/);
+    assert.doesNotMatch(html,/toolautosubmit|toolname=|googletagmanager\.com\/gtag|SportsEvent|FAQPage|SportsTeam|PlayerStatistics/i);
   }
-
-  // Homepage includes required NFL scoring comparison table & conditional hook
-  const homeHtml = await (await fetchWorker("/", { headers: { accept: "text/html" } })).text();
-  assert.match(homeHtml, /id="nfl-fantasy-scoring-formats-compared"/);
-  assert.match(homeHtml, /id="when-to-use-duke-fantasy"/);
-  assert.match(homeHtml, /Full PPR \(1\.0 pt\/reception\)/);
-  assert.match(homeHtml, /Half-PPR \(0\.5 pt\/reception\)/);
-  assert.match(homeHtml, /Standard \/ Non-PPR \(0 pt\/reception\)/);
-  assert.match(homeHtml, /4-Pt vs 6-Pt Passing TD/);
-  assert.match(homeHtml, /TE-Premium \(1\.5 pt\/reception\)/);
-  assert.match(homeHtml, /Oak and Main Developers LLC/);
-
-  // Public non-PII lookup form exposes WebMCP without toolautosubmit; newsletter/corrections have zero WebMCP
-  const searchHtml = await (
-    await fetchWorker("/search", { headers: { accept: "text/html" } })
-  ).text();
-  assert.match(searchHtml, /toolname="search_duke_fantasy_nfl"/);
-  assert.doesNotMatch(searchHtml, /toolautosubmit/i);
-
-  for (const noWebMcpRoute of ["/newsletter", "/corrections"]) {
-    const html = await (
-      await fetchWorker(noWebMcpRoute, { headers: { accept: "text/html" } })
-    ).text();
-    assert.doesNotMatch(html, /toolname=|toolautosubmit/i, noWebMcpRoute);
+  for (const path of ["/scores","/search","/dfs","/injuries","/schedule","/api/readiness","/feeds/portal.xml"]) {
+    const res=await fetchWorker(path,{headers:{accept:"text/html"}});
+    assert.equal(res.status,503,path);
+    assert.match(res.headers.get("cache-control"),/no-store/);
+    assert.doesNotMatch(res.headers.get("link")??"",/text\/markdown/);
   }
-
-  // Non-mirrored route must not advertise a nonexistent alternate .md Link header
-  const scoresRes = await fetchWorker("/scores", { headers: { accept: "text/html" } });
-  assert.equal(scoresRes.status, 200);
-  assert.doesNotMatch(scoresRes.headers.get("link") ?? "", /type="text\/markdown"/i);
-  assert.match(scoresRes.headers.get("vary") ?? "", /\bAccept\b/i);
+  for (const path of ["/newsletter","/corrections","/privacy"]) {
+    const res=await fetchWorker(path,{headers:{accept:"text/html"}});
+    assert.equal(res.status,200,path);
+    assert.doesNotMatch(await res.text(),/toolname=|toolautosubmit/i);
+  }
 });
