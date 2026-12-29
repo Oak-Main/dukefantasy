@@ -20,6 +20,10 @@ const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 /** Retrying fetch: a transient ESPN hiccup must not silently drop data from the
  * snapshot (the old per-day `catch {}` shipped a partial schedule unnoticed). */
 async function fetchJson(url, attempts = 4) {
+  if (/(^|\.)espn\.com$/i.test(new URL(String(url)).hostname)) {
+    throw new Error("ESPN refresh unavailable pending use rights");
+  }
+
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {

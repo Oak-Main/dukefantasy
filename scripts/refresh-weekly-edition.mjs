@@ -164,6 +164,10 @@ const teamSlug = (name) =>
   String(name).toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replaceAll(" ", "-");
 
 async function fetchJson(url, attempts = 4) {
+  if (/(^|\.)espn\.com$/i.test(new URL(String(url)).hostname)) {
+    throw new Error("ESPN refresh unavailable pending use rights");
+  }
+
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {

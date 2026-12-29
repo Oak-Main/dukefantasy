@@ -477,3 +477,7 @@ The TheSportsDB-only fallback (finals when ESPN answers nothing) is removed: one
 - 2026-12-24. Week 16 availability now carries the final game statuses: Packers and Bears from the Dec. 24 report with the Dec. 22 practice designations kept beside them, and Davante Adams ruled out per the Rams on Dec. 23. Coby Bryant and Zavier Scott are not named because the Packers’ article lists them as questionable and both teams’ report pages list them as out.
 
 - 2026-12-25. Christmas Day Week 16 availability adds the dated Bengals–Colts, Buccaneers–Falcons and 49ers–Chiefs team reports to the exact matchup cards, injury page, archive and fantasy desk. Later club roster updates supersede stale league designations; activated, reserve, questionable and out remain distinct from official game-day inactives. No replacement production or starting lineup is inferred.
+
+### 2026-12-29 · Item 103
+
+Disable supplemental responses and block ESPN requests in current dataset builders before retry. Keep release on hold until bundled, static and historical outputs have source parity and a safe rollback.

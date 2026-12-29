@@ -284,3 +284,7 @@ The edition was rebuilt rather than patched. The first 2026-12-07 edition had be
 - 2026-12-22. Keep dated Week 15 pregame and actual game-day evidence independently visible. Week 16 notices are dated announcements, not confirmed game-day activation or future starting decisions; fantasy deadlines remain league/contest-specific.
 
 - 2026-12-23. Practice designations are not game statuses, and a starter announcement is not a game-day inactive list. Later-week kickoffs and networks still come from ESPN alone until the edition that publishes that week, so compare them with the league's schedule after flex announcements.
+
+### 2026-12-29 · Item 103
+
+No endpoint-specific ESPN redistribution grant or verified shared sports feed key allocation is on file here. Preserve independently sourced material and offline history.
