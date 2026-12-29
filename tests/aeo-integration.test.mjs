@@ -15,6 +15,13 @@ const scripts = readdirSync(modulesRoot, { recursive: true }).filter(
   (entry) => /\.m?js$/.test(String(entry)) && entry !== "index.js",
 );
 
+const packaged = new Map([
+  ["/_aeo_kv/release/llms.txt", "# Duke Fantasy\n\n- [Home](https://dukefantasy.com/index.md)\n"],
+  ["/_aeo_kv/release/index.md", '---\ntitle: "Duke Fantasy"\ncanonical_url: "https://dukefantasy.com/"\n---\n# Duke Fantasy\n'],
+  ["/_aeo_kv/release/fantasy-desk.md", '---\ntitle: "Duke Fantasy Desk"\n---\n# Duke Fantasy Desk\n'],
+  ["/_aeo_kv/release/methodology.md", "# Methodology\n"],
+  ["/_aeo_kv/dfs.md", "STALE unversioned asset"],
+]);
 const runtime = new Miniflare(
   convertV4MiniflareOptions({
     modulesRoot,
@@ -24,14 +31,15 @@ const runtime = new Miniflare(
     })),
     compatibilityDate,
     compatibilityFlags,
+    bindings: { AEO_RELEASE_MIRRORS: "true" },
     kvNamespaces: ["AEO_MD_KV"],
     outboundService: () =>
       new Response("Outbound requests are disabled in AEO integration tests", { status: 503 }),
     serviceBindings: {
       ASSETS: (request) => {
         const path = new URL(request.url).pathname;
-        if (path === "/_aeo_kv/methodology.md") {
-          return new Response('---\ntitle: "Methodology"\n---\n# Methodology\n', {
+        if (packaged.has(path)) {
+          return new Response(packaged.get(path), {
             status: 200,
             headers: { "Content-Type": "text/markdown; charset=utf-8" },
           });
@@ -46,18 +54,10 @@ after(() => runtime.dispose());
 
 async function seedKv() {
   const kv = await runtime.getKVNamespace("AEO_MD_KV");
-  await kv.put(
-    "dukefantasy.com/llms.txt",
-    "# Duke Fantasy\n\n> Independent 2026 NFL workspace.\n\n- [Home](https://dukefantasy.com/index.md)\n",
-  );
-  await kv.put(
-    "dukefantasy.com/index.md",
-    '---\ntitle: "Duke Fantasy"\ncanonical_url: "https://dukefantasy.com/"\n---\n# Duke Fantasy\n',
-  );
-  await kv.put(
-    "dukefantasy.com/aeo/fantasy-desk.md",
-    '---\ntitle: "Duke Fantasy Desk"\n---\n# Duke Fantasy Desk\n',
-  );
+  for (const name of ["llms.txt","index.md","fantasy-desk.md","methodology.md","dfs.md","old.md"]) {
+    await kv.put("dukefantasy.com/" + name, "STALE");
+    await kv.put("dukefantasy.com/aeo/" + name, "STALE");
+  }
 }
 
 async function fetchWorker(path, init = {}) {
@@ -72,7 +72,7 @@ async function fetchWorker(path, init = {}) {
   return runtime.dispatchFetch(request.url, request);
 }
 
-test("compiled dukefantasy Worker serves /llms.txt, /*.md, /aeo/*.md, Accept negotiation, ASSETS fallback, and strict 405 zero-telemetry", async () => {
+test("compiled dukefantasy Worker serves /llms.txt, /*.md, /aeo/*.md, Accept negotiation, release assets, and strict 405 zero-telemetry", async () => {
   await seedKv();
 
   const llms = await fetchWorker("/llms.txt");
@@ -109,11 +109,17 @@ test("compiled dukefantasy Worker serves /llms.txt, /*.md, /aeo/*.md, Accept neg
   assert.match(rejectedMd.headers.get("vary") ?? "", /\bAccept\b/i);
   assert.match(await rejectedMd.text(), /id="duke-fantasy-home"/);
 
-  const assetFallback = await fetchWorker("/methodology.md");
-  assert.equal(assetFallback.status, 200);
-  assert.equal(assetFallback.headers.get("content-type"), "text/markdown; charset=utf-8");
-  assert.equal(assetFallback.headers.get("x-robots-tag"), "noindex");
-  assert.match(await assetFallback.text(), /# Methodology/);
+  const methodology = await fetchWorker("/methodology.md");
+  assert.equal(methodology.status, 200);
+  assert.equal(methodology.headers.get("content-type"), "text/markdown; charset=utf-8");
+  assert.equal(methodology.headers.get("x-robots-tag"), "noindex");
+  assert.match(await methodology.text(), /# Methodology/);
+
+  for (const path of ["/dfs.md","/aeo/dfs.md","/dfs","/old.md","/aeo/old.md"]) {
+    const miss = await fetchWorker(path,{headers:{accept:"text/markdown"}});
+    assert.equal(miss.status,path.endsWith("old.md") ? 404 : 503);
+    assert.doesNotMatch(await miss.text(), /STALE/);
+  }
 
   // Strict Zero-Telemetry Mode: /_aeo/attribution returns HTTP 405
   const attribution = await fetchWorker("/_aeo/attribution", {
