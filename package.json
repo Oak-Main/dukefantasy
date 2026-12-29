@@ -21,7 +21,7 @@
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
     "check:security-floor": "node scripts/check-security-floor.mjs",
-    "test": "node --experimental-strip-types --test scripts/item103.test.mjs tests/analytics-consent.test.ts tests/release-response.test.mjs tests/security-floor.test.mjs tests/pinned-evidence.test.mjs tests/verify-cloudflare-deploy-access.test.mjs tests/aeo-worker.test.ts tests/live-data.test.ts tests/week7-evidence.test.mjs tests/week7-publication-dates.test.mjs tests/live-scoreboard-store.test.ts tests/live-scoreboard.test.ts",
+    "test": "node --experimental-strip-types --test scripts/item103.test.mjs tests/analytics-consent.test.ts tests/release-response.test.mjs tests/security-floor.test.mjs tests/pinned-evidence.test.mjs tests/verify-cloudflare-deploy-access.test.mjs tests/aeo-worker.test.ts tests/live-data.test.ts tests/week7-evidence.test.mjs tests/week7-publication-dates.test.mjs tests/live-scoreboard-store.test.ts",
     "test:integration": "node --test --test-concurrency=1 tests/aeo-integration.test.mjs tests/aeo-release-mirrors.test.mjs",
     "test:e2e": "node --test tests/rendered-html.test.mjs",
     "test:a11y": "node --test tests/a11y.test.mjs",
