@@ -250,7 +250,7 @@ export const FANTASY_DESK_AEO_GUIDE: AeoPageGuide = {
   ],
   sections: [
     ...(refreshWeek === 17 ? [{
-      id: "week-17-lineup-planning",
+      id: "week-17-viewing-and-roster-locks",
       heading: "2026 NFL Week 17 viewing and lineup planning",
       lead:
         "The finalized Week 17 schedule opens Thursday, December 31, with Baltimore at Cincinnati at 5:15 p.m. PT on Prime Video. Saturday, January 2 features Washington at Jacksonville at 1:30 p.m. PT on NBC and Kansas City at the Chargers at 5 p.m. PT on Peacock. Denver visits New England Sunday at 5:20 p.m. PT on NBC. The first kickoff is the earliest game lock to check; roster and contest deadlines depend on the fantasy platform.",

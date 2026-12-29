@@ -1134,6 +1134,7 @@ test("Week 16 Monday final, scoreboard counts and both official inactive lists a
   assert.match(board, /<span>0<\/span><small>SCHEDULED<\/small>/);
   const game = (await (await fetchRoute("/games/401873155")).text()).replaceAll("<!-- -->", "");
   assert.match(game, /status--final/);
+  assert.match(game, /Jahmyr Gibbs carried 25 times for 94 yards and a rushing touchdown/);
   assert.match(game, /four passes for 10 yards and a receiving touchdown, and lost one fumble/);
   assert.match(game, /Amon-Ra St\. Brown caught five passes for 104 yards/);
   assert.match(game, /Jameis Winston finished the game/);
@@ -1166,7 +1167,9 @@ test("Week 17 schedule and dated health notices keep pending statuses distinct",
     assert.doesNotMatch(injuries, /id="week16-availability"/);
     const desk = (await (await fetchRoute("/fantasy-desk")).text()).replaceAll("<!-- -->", "");
     assert.match(desk, /Week 17 opens Thursday, Dec\. 31 at 5:15 p\.m\. PT/);
-    assert.match(desk, /id="week-17-lineup-planning"/);
+    assert.match(desk, /<section[^>]*id="week-17-lineup-planning"[^>]*aria-label="Week 17 lineup planning"/);
+    assert.equal((desk.match(/id="week-17-lineup-planning"/g) ?? []).length, 1);
+    assert.match(desk, /id="week-17-viewing-and-roster-locks"/);
     assert.doesNotMatch(desk, /id="week16-availability"/);
   }
   const unrelated = await (await fetchRoute("/games/401873158")).text();

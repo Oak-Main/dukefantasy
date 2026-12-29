@@ -732,7 +732,7 @@ Refreshed schedule, results and standings for the ${seasonYear} NFL season. This
 - Later-week kickoffs or networks updated from ESPN (flexed since the compile): ${retimedGames.length ? retimedGames.map((row) => `${row.eventId} (Week ${row.week}) ${row.from} ${row.fromNetwork ?? "TBD"} -> ${row.to} ${row.toNetwork ?? "TBD"}`).join("; ") : "none"}
 - Season finals now published: ${finals.length}
 - Week ${completedWeek} finals backfilled: ${finalsByWeek[completedWeek] ?? 0}
-- Byes in Week ${editionWeek}: ${byes.join(", ")}
+- Byes in Week ${editionWeek}: ${byes.join(", ") || "none"}
 
 ### Sources read (URL and UTC retrieval time)
 

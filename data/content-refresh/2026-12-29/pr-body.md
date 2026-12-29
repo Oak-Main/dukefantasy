@@ -7,7 +7,7 @@ Refreshed schedule, results and standings for the 2026 NFL season. This is a dra
 - Later-week kickoffs or networks updated from ESPN (flexed since the compile): none
 - Season finals now published: 240
 - Week 16 finals backfilled: 16
-- Byes in Week 17: 
+- Byes in Week 17: none
 
 ### Sources read (URL and UTC retrieval time)
 
