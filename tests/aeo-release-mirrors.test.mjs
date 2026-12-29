@@ -54,12 +54,12 @@ test("release-bound canonical, alias, negotiation and HEAD mirror bytes override
   assert.equal(internal.status, 404); assert.equal(internal.headers.get("x-robots-tag"), "noindex");
   const homeMarkdown = await (await request("/index.md")).text();
   assert.match(homeMarkdown, /Detroit defeated the New York Giants 17–10/);
-  assert.match(homeMarkdown, /\/scores\?week=16/);
+  assert.ok(homeMarkdown.includes("[Week 16 score archive](https://dukefantasy.com/scores?week=16)"));
   const editorial = JSON.parse(readFileSync(new URL("../data/content-refresh/current-editorial.json", import.meta.url), "utf8"));
   if (editorial.week === 17) {
     const deskMarkdown = await (await request("/fantasy-desk.md")).text();
     assert.match(deskMarkdown, /December 31, with Baltimore at Cincinnati at 5:15 p\.m\. PT/);
-    assert.match(deskMarkdown, /week-17-schedule-change/);
+    assert.ok(deskMarkdown.includes("[NFL finalized Week 17 schedule](https://www.nfl.com/news/week-17-schedule-change)"));
   }
   missing = "index.md";
   try {

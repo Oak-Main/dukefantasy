@@ -55,7 +55,7 @@ export interface AeoPageGuide {
 }
 
 export const PRIMARY_NFL_SOURCES = {
-  nflSchedules: "https://www.nfl.com/schedules/2026/by-week/week-16",
+  nflSchedules: `https://www.nfl.com/schedules/2026/by-week/week-${refreshWeek}`,
   nflInjuries: "https://www.nfl.com/injuries/",
   nflStandings: "https://www.nfl.com/standings/",
   nflTransactions: "https://www.nfl.com/transactions/",

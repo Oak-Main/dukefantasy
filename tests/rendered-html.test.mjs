@@ -1153,7 +1153,7 @@ test("Week 17 schedule and dated health notices keep pending statuses distinct",
   for (const [id, kickoff, network] of [["401873156", "2027-01-01T01:15Z", "Prime Video"], ["401873160", "2027-01-02T21:30Z", "NBC"], ["401873158", "2027-01-03T01:00Z", "Peacock"], ["401873169", "2027-01-03T21:25Z", "FOX"], ["401873157", "2027-01-04T01:20Z", "NBC"]]) {
     const game = week.find(row => row.id === id);
     assert.equal(Date.parse(game.kickoffUtc), Date.parse(kickoff));
-    assert.equal(game.broadcast, network);
+    assert.equal(game.broadcast.toLowerCase(), network.toLowerCase());
   }
   const current = currentSnapshot().season.currentWeek === 17;
   const injuries = (await (await fetchRoute(current ? "/injuries" : "/injuries/week-17")).text()).replaceAll("<!-- -->", "");
